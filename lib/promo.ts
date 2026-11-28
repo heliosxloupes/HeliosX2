@@ -1,17 +1,17 @@
 /**
  * Seasonal promotion. It changes no prices and adds no codes: the current
- * catalogue prices ARE the Black Friday prices, and the regular price is
+ * catalogue prices ARE the Cyber Monday prices, and the regular price is
  * `regularMarkupPercent` higher. Display only; checkout still charges
  * lib/pricing.json. Everything (badge, sitewide dock, struck regular prices)
  * removes itself at `endsAt`.
  */
 export const PROMO = {
-  name: 'Early-Bird Black Friday',
+  name: 'Cyber Monday',
   /** First moment the promotion is gone: midnight starting 1 Dec 2026, US Eastern. */
   endsAt: '2026-12-01T00:00:00-05:00',
   /** Last day of pricing, as shown to customers. */
   lastDay: 'Nov 30',
-  /** The regular price is this much above the current (Black Friday) price. */
+  /** The regular price is this much above the current (Cyber Monday) price. */
   regularMarkupPercent: 20,
 }
 
@@ -30,7 +30,7 @@ export function promoCountdown(now = Date.now()) {
 }
 
 /**
- * Regular price for a Black Friday price: +20%, rounded to the nearest $5 so it
+ * Regular price for a Cyber Monday price: +20%, rounded to the nearest $5 so it
  * reads like the rest of the catalogue (1695 -> 2035, 810 -> 970).
  */
 export function regularPrice(price: number) {

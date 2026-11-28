@@ -1,7 +1,7 @@
-/* Sitewide Black Friday dock. One motion language: a slow beam of loupe light
-   across black glass, an iris that turns inside a knurled lens barrel, digits
-   that roll. Transform and opacity only; everything still stops under
-   prefers-reduced-motion. */
+/* Sitewide Cyber Monday dock. A live field of ASCII characters (GradientASCII,
+   WebGL, lazy-loaded, capped at 30fps) drifts behind the copy in the site's
+   sky blue and teal. A scrim keeps the words readable over it. The field is
+   off on cart/checkout, when collapsed, and still under reduced motion. */
 
 .wrap {
   position: fixed;
@@ -27,150 +27,133 @@
 }
 
 .dock {
+  --mono: ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace;
   pointer-events: auto;
   position: relative;
   isolation: isolate;
   overflow: hidden;
   display: flex;
   align-items: center;
-  gap: 12px;
+  gap: clamp(8px, 2.6vw, 12px);
   width: 100%;
   max-width: 480px;
-  padding: 8px;
-  border-radius: 26px;
-  background:
-    radial-gradient(120% 140% at 0% 50%, rgb(255 163 58 / 0.12), transparent 55%),
-    linear-gradient(180deg, rgb(14 16 22 / 0.96), rgb(3 4 8 / 0.96));
-  border: 1px solid rgb(255 255 255 / 0.08);
+  min-height: 64px;
+  padding: 8px 6px 8px clamp(16px, 4.6vw, 20px);
+  border-radius: 22px;
+  /* Fallback without backdrop-filter: near-opaque. */
+  background: rgb(5 8 16 / 0.94);
+  border: 0;
+  /* The glow leaks past the edge, so the dock reads as a light source sitting
+     on the page rather than a shape cut out of it. */
   box-shadow:
-    0 24px 60px -16px rgb(0 0 0 / 0.75),
-    0 10px 28px -10px rgb(255 163 58 / 0.22),
-    inset 0 1px 0 rgb(255 255 255 / 0.07),
-    inset 0 -1px 0 rgb(0 0 0 / 0.6);
-  backdrop-filter: blur(16px) saturate(1.2);
-  -webkit-backdrop-filter: blur(16px) saturate(1.2);
-  color: #f4f1ea;
+    0 0 0 1px rgb(150 190 255 / 0.1),
+    0 -2px 28px -6px rgb(120 170 255 / 0.35),
+    0 18px 50px -20px rgb(30 63 216 / 0.7),
+    0 30px 60px -30px rgb(0 0 0 / 0.6);
+  color: #eef4ff;
+}
+
+@supports ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  .dock {
+    background: rgb(5 8 18 / 0.82);
+    backdrop-filter: blur(20px) saturate(1.5);
+    -webkit-backdrop-filter: blur(20px) saturate(1.5);
+  }
 }
 
 @media (min-width: 768px) {
   .dock {
     width: auto;
     max-width: none;
+    min-height: 76px;
     gap: 20px;
-    padding: 10px 10px 10px 10px;
+    padding: 10px 10px 10px 30px;
     border-radius: 999px;
   }
 }
 
-/* Amber hairline that fades in from the left, like light catching an edge. */
+/* The ASCII field fills the dock behind everything, feathered out at every
+   edge so it glows from inside the glass instead of looking cut to shape. */
+.field {
+  position: absolute;
+  inset: 0;
+  z-index: -2;
+  pointer-events: none;
+  -webkit-mask-image:
+    linear-gradient(90deg, transparent 0%, #000 12%, #000 88%, transparent 100%),
+    linear-gradient(180deg, transparent 0%, #000 16%, #000 84%, transparent 100%);
+  -webkit-mask-composite: source-in;
+  mask-image:
+    linear-gradient(90deg, transparent 0%, #000 12%, #000 88%, transparent 100%),
+    linear-gradient(180deg, transparent 0%, #000 16%, #000 84%, transparent 100%);
+  mask-composite: intersect;
+}
+
+/* Glass rim: light catches the top edge and fades toward the bottom. */
 .dock::before {
   content: '';
   position: absolute;
   inset: 0;
-  z-index: -1;
+  z-index: 0;
   border-radius: inherit;
   padding: 1px;
-  background: linear-gradient(90deg, rgb(255 178 90 / 0.8), rgb(255 163 58 / 0.12) 40%, rgb(255 255 255 / 0.05) 70%, rgb(255 255 255 / 0.12));
+  background: linear-gradient(180deg, rgb(255 255 255 / 0.22), rgb(255 255 255 / 0) 55%);
   -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
   -webkit-mask-composite: xor;
   mask-composite: exclude;
   pointer-events: none;
 }
 
-/* The beam: a soft band of warm light crossing the glass every few seconds. */
-.dock::after {
-  content: '';
+/* Darkens the field where text sits: strongest under the title, lighter in
+   the open middle, firm again under the button. */
+.scrim {
   position: absolute;
-  inset: -20% auto -20% 0;
+  inset: 0;
   z-index: -1;
-  width: 34%;
-  background: linear-gradient(100deg, transparent, rgb(255 205 140 / 0.12) 42%, rgb(255 240 220 / 0.22) 50%, rgb(255 205 140 / 0.12) 58%, transparent);
-  transform: translateX(-120%) skewX(-14deg);
-  animation: beam 7s cubic-bezier(0.77, 0, 0.175, 1) 1.8s infinite;
   pointer-events: none;
+  border-radius: inherit;
+  background: linear-gradient(
+    90deg,
+    rgb(4 7 15 / 0.6) 0%,
+    rgb(4 7 15 / 0.3) 28%,
+    rgb(4 7 15 / 0) 48%
+  );
 }
 
-.quiet::after {
-  animation: none;
-  display: none;
-}
-
-@keyframes beam {
-  0% { transform: translateX(-120%) skewX(-14deg); }
-  30%, 100% { transform: translateX(340%) skewX(-14deg); }
-}
-
-/* Iris: the visual anchor. An amber lens with a turning aperture, seated in a
-   knurled barrel that turns the other way, slower. */
+/* Iris: only used by the collapsed chip now. */
 .iris {
   position: relative;
   flex: none;
   display: grid;
   place-items: center;
-  width: 48px;
-  height: 48px;
-  margin: 3px;
+  width: 46px;
+  height: 46px;
   border-radius: 999px;
-  background: radial-gradient(circle at 34% 28%, #ffe0ad, #ffa33a 52%, #c9620f 100%);
-  color: #1a0d02;
+  background: radial-gradient(circle at 34% 28%, #e4f0ff, #6ea8ff 48%, #1f4fd1 100%);
+  color: #041232;
   box-shadow:
-    inset 0 -3px 6px rgb(120 50 0 / 0.45),
-    inset 0 2px 2px rgb(255 255 255 / 0.45),
-    0 10px 24px -8px rgb(255 163 58 / 0.7);
-}
-
-@media (min-width: 768px) {
-  .iris {
-    width: 56px;
-    height: 56px;
-    margin: 4px;
-  }
-}
-
-/* Specular glint on the glass. */
-.iris::after {
-  content: '';
-  position: absolute;
-  top: 12%;
-  left: 18%;
-  width: 34%;
-  height: 22%;
-  border-radius: 999px;
-  background: radial-gradient(closest-side, rgb(255 255 255 / 0.7), transparent);
-  transform: rotate(-28deg);
-  pointer-events: none;
+    inset 0 -3px 6px rgb(10 30 110 / 0.5),
+    inset 0 2px 2px rgb(255 255 255 / 0.5),
+    0 10px 24px -8px rgb(72 136 255 / 0.75);
 }
 
 .irisRing {
   position: absolute;
   inset: -4px;
   border-radius: 999px;
-  background: repeating-conic-gradient(rgb(255 200 140 / 0.55) 0deg 2deg, rgb(255 200 140 / 0) 2deg 10deg);
+  background: repeating-conic-gradient(rgb(150 200 255 / 0.6) 0deg 2deg, rgb(150 200 255 / 0) 2deg 10deg);
   -webkit-mask: radial-gradient(closest-side, transparent calc(100% - 3px), #000 calc(100% - 2.5px));
   mask: radial-gradient(closest-side, transparent calc(100% - 3px), #000 calc(100% - 2.5px));
   animation: turn 40s linear infinite reverse;
   pointer-events: none;
 }
 
-@media (min-width: 768px) {
-  .irisRing {
-    inset: -5px;
-  }
-}
-
 .irisIcon {
   position: relative;
   z-index: 1;
-  width: 25px;
-  height: 25px;
+  width: 24px;
+  height: 24px;
   animation: turn 14s linear infinite;
-}
-
-@media (min-width: 768px) {
-  .irisIcon {
-    width: 29px;
-    height: 29px;
-  }
 }
 
 .quiet .irisIcon,
@@ -187,38 +170,45 @@
   flex: 1 1 auto;
   display: flex;
   flex-direction: column;
-  gap: 4px;
+  gap: 5px;
 }
 
 @media (min-width: 768px) {
   .copy {
     flex: none;
-    gap: 5px;
+    gap: 6px;
   }
 }
 
+/* Phones: Syne is too wide for "Cyber Monday" beside the button, so the
+   title uses the body face there and Syne from tablet up. */
 .title {
-  font-family: var(--font-syne), system-ui, sans-serif;
   font-weight: 800;
-  font-size: 15px;
+  font-size: clamp(12.5px, 3.75vw, 14px);
   line-height: 1.05;
-  letter-spacing: 0.12em;
+  letter-spacing: clamp(0.02em, 1.6vw - 0.1em, 0.08em);
   text-transform: uppercase;
   color: #fff;
+  text-shadow: 0 1px 10px rgb(4 7 15 / 0.9), 0 0 2px rgb(4 7 15 / 0.8);
   white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
 }
 
 @media (min-width: 768px) {
   .title {
-    font-size: 18px;
+    font-family: var(--font-syne), system-ui, sans-serif;
+    font-size: 19px;
+    letter-spacing: 0.12em;
   }
 }
 
 .save {
-  font-size: 13px;
+  font-size: clamp(12px, 3.5vw, 13px);
   font-weight: 600;
   line-height: 1.25;
-  color: #ffc98a;
+  color: #cfe3ff;
+  text-shadow: 0 1px 8px rgb(4 7 15 / 0.95), 0 0 2px rgb(4 7 15 / 0.9);
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
@@ -233,23 +223,14 @@
 
 .rule {
   display: none;
-  width: 1px;
-  align-self: stretch;
-  margin: 8px 0;
-  background: linear-gradient(180deg, transparent, rgb(255 255 255 / 0.14), transparent);
 }
 
-@media (min-width: 768px) {
-  .rule {
-    display: block;
-  }
-}
-
-/* Countdown */
+/* Countdown: monospace, because it is live data and sits in an ASCII field. */
 .clock {
   display: flex;
   align-items: center;
   gap: 2px;
+  font-family: var(--mono);
   font-variant-numeric: tabular-nums;
 }
 
@@ -257,10 +238,10 @@
   display: none;
   margin-right: 10px;
   font-size: 11px;
-  font-weight: 700;
-  letter-spacing: 0.12em;
+  font-weight: 600;
+  letter-spacing: 0.14em;
   text-transform: uppercase;
-  color: rgb(244 241 234 / 0.55);
+  color: rgb(214 228 255 / 0.75);
   white-space: nowrap;
 }
 
@@ -279,16 +260,15 @@
   margin-left: 6px;
 }
 
-/* On desktop each unit sits in a recessed tile, like a mechanical counter. */
+/* Desktop: each unit in a dark readout tile that holds its own over the field. */
 @media (min-width: 768px) {
   .cell {
-    padding: 6px 8px 5px;
+    padding: 7px 9px 6px;
     border-radius: 10px;
-    background: linear-gradient(180deg, rgb(255 255 255 / 0.03), rgb(255 255 255 / 0.07));
+    background: rgb(4 7 15 / 0.8);
     box-shadow:
-      inset 0 1px 2px rgb(0 0 0 / 0.6),
-      inset 0 0 0 1px rgb(255 255 255 / 0.06),
-      0 1px 0 rgb(255 255 255 / 0.05);
+      inset 0 0 0 1px rgb(130 175 255 / 0.22),
+      0 6px 14px -8px rgb(0 0 0 / 0.7);
   }
   .cell + .cell {
     margin-left: 5px;
@@ -301,22 +281,21 @@
   overflow: hidden;
   height: 1.15em;
   line-height: 1.15em;
-  font-family: var(--font-syne), system-ui, sans-serif;
-  font-weight: 700;
+  font-weight: 600;
   font-size: 14px;
   color: #fff;
 }
 
 @media (min-width: 768px) {
   .digits {
-    font-size: 23px;
+    font-size: 22px;
   }
 }
 
 .slot {
   position: relative;
   display: inline-block;
-  width: 0.68em;
+  width: 0.62em;
   text-align: center;
 }
 
@@ -328,8 +307,8 @@
 .unit {
   margin-left: 2px;
   font-size: 10.5px;
-  font-weight: 700;
-  color: rgb(255 201 138 / 0.75);
+  font-weight: 600;
+  color: #4fd8b4;
 }
 
 @media (min-width: 768px) {
@@ -359,36 +338,75 @@
   }
 }
 
-/* Actions */
+/* Actions. The button is a terminal selection: no fill, four corner ticks
+   frame a monospace label that decodes out of the field's ASCII characters.
+   Hover (or press, on touch) opens the ticks out and fills the frame faintly. */
 .cta {
+  --tick: 8px;
+  --ink: rgb(220 235 255 / 0.95);
+  position: relative;
   flex: none;
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: 10px;
-  height: 48px;
-  min-width: 48px;
-  padding: 0 14px;
-  border-radius: 999px;
-  background: linear-gradient(180deg, #ffffff, #ece8e1);
-  color: #050608;
-  font-size: 15px;
-  font-weight: 700;
+  gap: clamp(6px, 2vw, 9px);
+  /* Phones: a 40px frame sits inside the 64px dock with room above and below;
+     the ::before below keeps the tap target at 48px. */
+  height: 40px;
+  padding: 0 clamp(10px, 3.2vw, 14px);
+  border-radius: 2px;
+  line-height: 1;
+  background:
+    linear-gradient(var(--ink), var(--ink)) top left / var(--tick) 1.5px,
+    linear-gradient(var(--ink), var(--ink)) top left / 1.5px var(--tick),
+    linear-gradient(var(--ink), var(--ink)) top right / var(--tick) 1.5px,
+    linear-gradient(var(--ink), var(--ink)) top right / 1.5px var(--tick),
+    linear-gradient(var(--ink), var(--ink)) bottom left / var(--tick) 1.5px,
+    linear-gradient(var(--ink), var(--ink)) bottom left / 1.5px var(--tick),
+    linear-gradient(var(--ink), var(--ink)) bottom right / var(--tick) 1.5px,
+    linear-gradient(var(--ink), var(--ink)) bottom right / 1.5px var(--tick),
+    rgb(4 7 15 / 0.4);
+  background-repeat: no-repeat;
+  color: #fff;
+  font-family: var(--mono);
+  font-size: clamp(11.5px, 3.3vw, 13px);
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
   white-space: nowrap;
-  box-shadow:
-    inset 0 1px 0 rgb(255 255 255 / 0.9),
-    0 8px 22px -8px rgb(255 255 255 / 0.45);
   transition:
-    box-shadow 200ms ease,
+    background-size 200ms cubic-bezier(0.23, 1, 0.32, 1),
+    background-color 200ms ease,
     transform 160ms cubic-bezier(0.23, 1, 0.32, 1);
   -webkit-tap-highlight-color: transparent;
 }
 
 @media (min-width: 768px) {
   .cta {
-    height: 56px;
-    padding: 0 22px 0 26px;
+    height: 50px;
+    margin-right: 6px;
+    line-height: 1;
+    padding: 0 22px 0 24px;
+    gap: 12px;
+    font-size: 13px;
+    letter-spacing: 0.14em;
+    --tick: 9px;
   }
+}
+
+.cta::before {
+  content: '';
+  position: absolute;
+  inset: -4px;
+}
+
+/* Caps-only label: trim the line box to the cap height so it centers
+   optically against the arrow, not against invisible descender space. */
+.ctaText,
+.ctaShort {
+  display: block;
+  line-height: 1;
+  text-box: trim-both cap alphabetic;
 }
 
 .ctaText {
@@ -397,25 +415,35 @@
 
 @media (min-width: 768px) {
   .ctaText {
-    display: inline;
+    display: block;
+  }
+  .ctaShort {
+    display: none;
   }
 }
 
+.ctaIcon {
+  display: grid;
+  place-items: center;
+}
+
 .ctaArrow {
-  width: 18px;
-  height: 18px;
+  width: clamp(15px, 4.4vw, 17px);
+  height: clamp(15px, 4.4vw, 17px);
   transition: transform 200ms cubic-bezier(0.23, 1, 0.32, 1);
 }
 
+/* Touch has no hover, so the press itself opens the ticks. */
 .cta:active {
+  --tick: 14px;
+  background-color: rgb(255 255 255 / 0.12);
   transform: scale(0.97);
 }
 
 @media (hover: hover) and (pointer: fine) {
   .cta:hover {
-    box-shadow:
-      inset 0 1px 0 rgb(255 255 255 / 0.9),
-      0 10px 30px -6px rgb(255 163 58 / 0.6);
+    --tick: 14px;
+    background-color: rgb(255 255 255 / 0.1);
   }
   .cta:hover .ctaArrow {
     transform: translateX(3px);
@@ -426,13 +454,20 @@
   flex: none;
   display: grid;
   place-items: center;
-  width: 44px;
+  width: 36px;
   height: 44px;
-  margin-left: -6px;
+  margin-left: -4px;
   border-radius: 999px;
-  color: rgb(244 241 234 / 0.55);
+  color: rgb(214 228 255 / 0.65);
   transition: color 160ms ease, background-color 160ms ease;
   -webkit-tap-highlight-color: transparent;
+}
+
+@media (min-width: 768px) {
+  .min {
+    width: 44px;
+    margin-left: -6px;
+  }
 }
 
 @media (hover: hover) and (pointer: fine) {
@@ -445,7 +480,7 @@
 .cta:focus-visible,
 .min:focus-visible,
 .chip:focus-visible {
-  outline: 2px solid #ffa33a;
+  outline: 2px solid #8fb6ff;
   outline-offset: 3px;
 }
 
@@ -458,21 +493,14 @@
   width: 66px;
   height: 66px;
   border-radius: 999px;
-  background: linear-gradient(180deg, rgb(14 16 22 / 0.96), rgb(3 4 8 / 0.96));
-  border: 1px solid rgb(255 163 58 / 0.35);
-  box-shadow: 0 16px 38px -10px rgb(0 0 0 / 0.75), 0 8px 20px -8px rgb(255 163 58 / 0.4);
+  background: rgb(5 8 18 / 0.85);
+  backdrop-filter: blur(16px) saturate(1.5);
+  -webkit-backdrop-filter: blur(16px) saturate(1.5);
+  border: 1px solid rgb(150 190 255 / 0.25);
+  box-shadow:
+    0 16px 38px -10px rgb(0 0 0 / 0.75),
+    0 8px 20px -8px rgb(47 107 255 / 0.45);
   -webkit-tap-highlight-color: transparent;
-}
-
-.chip .iris {
-  width: 46px;
-  height: 46px;
-  margin: 0;
-}
-
-.chip .irisIcon {
-  width: 24px;
-  height: 24px;
 }
 
 .chipTag {
@@ -483,8 +511,9 @@
   border-radius: 999px;
   background: #fff;
   color: #050608;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
   font-size: 10.5px;
-  font-weight: 800;
+  font-weight: 700;
   line-height: 1.3;
   font-variant-numeric: tabular-nums;
   white-space: nowrap;
@@ -496,10 +525,6 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .dock::after {
-    animation: none;
-    display: none;
-  }
   .irisIcon,
   .irisRing {
     animation: none;

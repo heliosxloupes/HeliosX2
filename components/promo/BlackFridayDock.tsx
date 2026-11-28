@@ -1,8 +1,9 @@
 'use client'
 
+import dynamic from 'next/dynamic'
 import Link from 'next/link'
 import { usePathname } from 'next/navigation'
-import { useEffect, useState } from 'react'
+import { useCallback, useEffect, useRef, useState } from 'react'
 import { AnimatePresence, motion, useReducedMotion } from 'framer-motion'
 import { Aperture, ArrowRight, ChevronDown } from 'lucide-react'
 
@@ -12,19 +13,24 @@ import { PROMO, promoActive, promoTimeLeft, regularPrice } from '@/lib/promo'
 
 import styles from './BlackFridayDock.module.css'
 
+// The ASCII field is decoration: load it after the page, in its own chunk, and
+// never on the server. Until it arrives the dock shows its plain dark glass.
+const GradientASCII = dynamic(() => import('./GradientASCII/GradientASCII'), { ssr: false })
+
+
 /**
- * Sitewide Black Friday dock, mounted once in the root layout so it stays on
+ * Sitewide Cyber Monday dock, mounted once in the root layout so it stays on
  * every page and survives client navigation. It only labels prices: the
- * current catalogue price is the Black Friday price, no code is involved.
+ * current catalogue price is the Cyber Monday price, no code is involved.
  * Collapses to a chip; never fully dismissible while the sale runs. Removes
  * itself at PROMO.endsAt.
  */
 
 const EASE_OUT = [0.23, 1, 0.32, 1] as const
-const SEEN_KEY = 'hx-bf-seen'
-const COLLAPSED_KEY = 'hx-bf-collapsed'
+const SEEN_KEY = 'hx-cm-seen'
+const COLLAPSED_KEY = 'hx-cm-collapsed'
 
-/** The biggest dollar gap between a loupe's regular and Black Friday price. */
+/** The biggest dollar gap between a loupe's regular and Cyber Monday price. */
 const MAX_SAVING = Math.max(
   ...Object.values(magnificationPriceByProduct).flatMap((prices) =>
     Object.values(prices).map((price) => regularPrice(price) - price),
@@ -34,31 +40,34 @@ const usd = (value: number) => `$${value.toLocaleString('en-US')}`
 
 const COPY = {
   en: {
-    title: 'Black Friday',
+    title: 'Cyber Monday',
     save: `Save up to ${usd(MAX_SAVING)} on loupes`,
     endsIn: 'Ends in',
     cta: 'Shop the sale',
-    minimize: 'Minimize the Black Friday offer',
-    expand: 'Show the Black Friday offer',
-    ends: `Black Friday pricing ends ${PROMO.lastDay}.`,
+    ctaShort: 'Shop',
+    minimize: 'Minimize the Cyber Monday offer',
+    expand: 'Show the Cyber Monday offer',
+    ends: `Cyber Monday pricing ends ${PROMO.lastDay}.`,
   },
   es: {
-    title: 'Black Friday',
+    title: 'Cyber Monday',
     save: `Ahorra hasta ${usd(MAX_SAVING)} en lupas`,
     endsIn: 'Termina en',
     cta: 'Ver la oferta',
-    minimize: 'Minimizar la oferta de Black Friday',
-    expand: 'Mostrar la oferta de Black Friday',
-    ends: 'Los precios de Black Friday terminan el 30 de noviembre.',
+    ctaShort: 'Ver',
+    minimize: 'Minimizar la oferta de Cyber Monday',
+    expand: 'Mostrar la oferta de Cyber Monday',
+    ends: 'Los precios de Cyber Monday terminan el 30 de noviembre.',
   },
   pt: {
-    title: 'Black Friday',
+    title: 'Cyber Monday',
     save: `Economize até ${usd(MAX_SAVING)} em lupas`,
     endsIn: 'Termina em',
     cta: 'Ver a oferta',
-    minimize: 'Minimizar a oferta de Black Friday',
-    expand: 'Mostrar a oferta de Black Friday',
-    ends: 'Os preços de Black Friday terminam em 30 de novembro.',
+    ctaShort: 'Ver',
+    minimize: 'Minimizar a oferta de Cyber Monday',
+    expand: 'Mostrar a oferta de Cyber Monday',
+    ends: 'Os preços de Cyber Monday terminam em 30 de novembro.',
   },
 } as const
 
@@ -116,6 +125,48 @@ function Clock({ left, reduce, label }: { left: Left; reduce: boolean; label: st
   )
 }
 
+/** Same character ramp the ASCII field draws with, so the button speaks its language. */
+const SCRAMBLE_CHARS = '=+xX0S8#@'
+
+/**
+ * Text that decodes itself: every letter flickers through ASCII characters and
+ * settles left to right. Monospace keeps the width fixed while it runs.
+ * Plays once when the dock appears and again on hover or keyboard focus.
+ */
+function DecodeText({ text, reduce, trigger }: { text: string; reduce: boolean; trigger: number }) {
+  const [shown, setShown] = useState(text)
+  const timer = useRef<number | null>(null)
+
+  useEffect(() => {
+    setShown(text)
+    if (reduce || trigger === 0) return
+    let frame = 0
+    const total = text.length * 1.4 + 6
+    timer.current = window.setInterval(() => {
+      frame += 1
+      setShown(
+        text
+          .split('')
+          .map((char, i) => {
+            if (char === ' ' || frame > i * 1.4 + 6) return char
+            return SCRAMBLE_CHARS[Math.floor(Math.random() * SCRAMBLE_CHARS.length)]
+          })
+          .join(''),
+      )
+      if (frame >= total && timer.current) {
+        window.clearInterval(timer.current)
+        timer.current = null
+      }
+    }, 32)
+    return () => {
+      if (timer.current) window.clearInterval(timer.current)
+      timer.current = null
+    }
+  }, [text, reduce, trigger])
+
+  return <>{shown}</>
+}
+
 export default function BlackFridayDock() {
   const pathname = usePathname() ?? '/'
   const reduce = useReducedMotion() ?? false
@@ -160,6 +211,16 @@ export default function BlackFridayDock() {
     const timer = window.setInterval(() => setShowClock((v) => !v), 4000)
     return () => window.clearInterval(timer)
   }, [reduce])
+
+  // Bumping this replays the decode on the button label.
+  const [decode, setDecode] = useState(0)
+  const replayDecode = useCallback(() => setDecode((n) => n + 1), [])
+  useEffect(() => {
+    if (collapsed || quiet) return
+    const t = window.setTimeout(replayDecode, firstVisit ? 1900 : 300)
+    return () => window.clearTimeout(t)
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [collapsed, quiet])
 
   const finishEntrance = () => {
     if (!firstVisit) return
@@ -226,10 +287,28 @@ export default function BlackFridayDock() {
               }
               onAnimationComplete={finishEntrance}
             >
-              <span className={styles.iris}>
-                <span className={styles.irisRing} aria-hidden="true" />
-                <Aperture className={styles.irisIcon} strokeWidth={2.2} aria-hidden="true" />
-              </span>
+              {!quiet && (
+                <span className={styles.field} aria-hidden="true">
+                  <GradientASCII
+                    shape="horizon"
+                    cellSize={12}
+                    density={0.8}
+                    glyphOpacity={0.85}
+                    glow={0.2}
+                    flicker={0.2}
+                    softness={0.5}
+                    scale={0.55}
+                    flow={0.5}
+                    gradientOpacity={0.9}
+                    grain={0.05}
+                    clickEffect="none"
+                    dpr={1.5}
+                    maxFps={30}
+                    style={undefined}
+                  />
+                </span>
+              )}
+              <span className={styles.scrim} aria-hidden="true" />
 
               <span className={styles.copy}>
                 <span className={styles.title}>{copy.title}</span>
@@ -257,9 +336,22 @@ export default function BlackFridayDock() {
                 {copy.save}. {copy.ends}
               </span>
 
-              <Link href="/product" className={styles.cta} aria-label={copy.cta}>
-                <span className={styles.ctaText}>{copy.cta}</span>
-                <ArrowRight className={styles.ctaArrow} strokeWidth={2.4} aria-hidden="true" />
+              <Link
+                href="/product"
+                className={styles.cta}
+                aria-label={copy.cta}
+                onMouseEnter={replayDecode}
+                onFocus={replayDecode}
+              >
+                <span className={styles.ctaText} aria-hidden="true">
+                  <DecodeText text={copy.cta} reduce={reduce} trigger={decode} />
+                </span>
+                <span className={styles.ctaShort} aria-hidden="true">
+                  <DecodeText text={copy.ctaShort} reduce={reduce} trigger={decode} />
+                </span>
+                <span className={styles.ctaIcon} aria-hidden="true">
+                  <ArrowRight className={styles.ctaArrow} strokeWidth={2.4} />
+                </span>
               </Link>
               <button
                 type="button"

@@ -55,6 +55,7 @@ const LINK_TEXT: Record<string, string> = {
   '/best-loupes': 'Loupes by specialty and budget',
   '/education/best-loupes-for-residents': 'Loupes for residents',
   '/education/best-loupes-for-plastic-surgery': 'Loupes for plastic surgery',
+  '/ttl-vs-flip-up-loupes': 'TTL vs flip-up loupes',
 }
 
 function linkText(path: string) {

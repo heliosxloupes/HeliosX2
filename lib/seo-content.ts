@@ -5,6 +5,7 @@ import { oct28NewPages } from './seo-round-2026-10-28'
 import { beautyPagesNov2026 } from './seo-beauty-pages'
 import { bofuPagesNov2026 } from './seo-bofu-pages'
 import { bofuPagesNov16 } from './seo-bofu-pages-2026-11-16'
+import { ttlFlipUpPage } from './seo-ttl-flip-up-2026-11-28'
 import { magnificationPriceByProduct, TRAINEE_PERCENT_OFF } from './pricing'
 import seoRedirects from './seo-redirects.json'
 
@@ -2842,7 +2843,7 @@ export const allSeoLandingPages: SeoLandingPage[] = [
         body:
           'This is the decision that cannot be undone cheaply. Loupe lights clamp or bolt to a specific frame or bridge, and a mount made for one brand rarely transfers to another. If you already own a light, tell us which one before ordering so we can confirm the fit rather than guess at it.',
         bullets: [
-          'Through-the-lens frames and flip-up frames mount lights differently.',
+          'Through-the-lens frames and flip-up frames mount lights differently: /ttl-vs-flip-up-loupes.',
           'A light bought separately may need an adapter that adds its own weight.',
           'Ask what happens to the mount if the loupe needs a fit correction later.',
         ],
@@ -8507,6 +8508,8 @@ allSeoLandingPages.push(...oct28NewPages)
 allSeoLandingPages.push(...beautyPagesNov2026)
 allSeoLandingPages.push(...bofuPagesNov2026)
 allSeoLandingPages.push(...bofuPagesNov16)
+// Nov 28 2026: educational TTL vs flip-up guide (owns ttl / flip-up loupes searches).
+allSeoLandingPages.push(ttlFlipUpPage)
 
 applyEditorialRevisions(allSeoLandingPages, educationGuides)
 // Nov 18 2026: the merged ergonomic page goes on last, over every earlier layer.

@@ -5,7 +5,7 @@ import Link from 'next/link'
 import { usePathname } from 'next/navigation'
 import { useCallback, useEffect, useRef, useState } from 'react'
 import { AnimatePresence, motion, useReducedMotion } from 'framer-motion'
-import { Aperture, ArrowRight, ChevronDown } from 'lucide-react'
+import { ArrowRight, ChevronDown, Snowflake } from 'lucide-react'
 
 import { localeOfPath } from '@/lib/i18n'
 import { magnificationPriceByProduct } from '@/lib/pricing'
@@ -13,24 +13,24 @@ import { PROMO, promoActive, promoTimeLeft, regularPrice } from '@/lib/promo'
 
 import styles from './BlackFridayDock.module.css'
 
-// The ASCII field is decoration: load it after the page, in its own chunk, and
+// The snowfall is decoration: load it after the page, in its own chunk, and
 // never on the server. Until it arrives the dock shows its plain dark glass.
-const GradientASCII = dynamic(() => import('./GradientASCII/GradientASCII'), { ssr: false })
+const SnowField = dynamic(() => import('./SnowField'), { ssr: false })
 
 
 /**
- * Sitewide Cyber Monday dock, mounted once in the root layout so it stays on
+ * Sitewide December Sale dock, mounted once in the root layout so it stays on
  * every page and survives client navigation. It only labels prices: the
- * current catalogue price is the Cyber Monday price, no code is involved.
+ * current catalogue price is the December Sale price, no code is involved.
  * Collapses to a chip; never fully dismissible while the sale runs. Removes
  * itself at PROMO.endsAt.
  */
 
 const EASE_OUT = [0.23, 1, 0.32, 1] as const
-const SEEN_KEY = 'hx-cm-seen'
-const COLLAPSED_KEY = 'hx-cm-collapsed'
+const SEEN_KEY = 'hx-dec-seen'
+const COLLAPSED_KEY = 'hx-dec-collapsed'
 
-/** The biggest dollar gap between a loupe's regular and Cyber Monday price. */
+/** The biggest dollar gap between a loupe's regular and December Sale price. */
 const MAX_SAVING = Math.max(
   ...Object.values(magnificationPriceByProduct).flatMap((prices) =>
     Object.values(prices).map((price) => regularPrice(price) - price),
@@ -40,34 +40,34 @@ const usd = (value: number) => `$${value.toLocaleString('en-US')}`
 
 const COPY = {
   en: {
-    title: 'Cyber Monday',
+    title: 'December Sale',
     save: `Save up to ${usd(MAX_SAVING)} on loupes`,
     endsIn: 'Ends in',
     cta: 'Shop the sale',
     ctaShort: 'Shop',
-    minimize: 'Minimize the Cyber Monday offer',
-    expand: 'Show the Cyber Monday offer',
-    ends: `Cyber Monday pricing ends ${PROMO.lastDay}.`,
+    minimize: 'Minimize the December Sale offer',
+    expand: 'Show the December Sale offer',
+    ends: `December Sale pricing ends ${PROMO.lastDay}.`,
   },
   es: {
-    title: 'Cyber Monday',
+    title: 'Oferta de diciembre',
     save: `Ahorra hasta ${usd(MAX_SAVING)} en lupas`,
     endsIn: 'Termina en',
     cta: 'Ver la oferta',
     ctaShort: 'Ver',
-    minimize: 'Minimizar la oferta de Cyber Monday',
-    expand: 'Mostrar la oferta de Cyber Monday',
-    ends: 'Los precios de Cyber Monday terminan el 30 de noviembre.',
+    minimize: 'Minimizar la oferta de diciembre',
+    expand: 'Mostrar la oferta de diciembre',
+    ends: 'Los precios de la oferta de diciembre terminan el 3 de enero.',
   },
   pt: {
-    title: 'Cyber Monday',
+    title: 'Oferta de dezembro',
     save: `Economize até ${usd(MAX_SAVING)} em lupas`,
     endsIn: 'Termina em',
     cta: 'Ver a oferta',
     ctaShort: 'Ver',
-    minimize: 'Minimizar a oferta de Cyber Monday',
-    expand: 'Mostrar a oferta de Cyber Monday',
-    ends: 'Os preços de Cyber Monday terminam em 30 de novembro.',
+    minimize: 'Minimizar a oferta de dezembro',
+    expand: 'Mostrar a oferta de dezembro',
+    ends: 'Os preços da oferta de dezembro terminam em 3 de janeiro.',
   },
 } as const
 
@@ -266,7 +266,7 @@ export default function BlackFridayDock() {
             >
               <span className={`${styles.iris} ${quiet ? styles.quiet : ''}`}>
                 <span className={styles.irisRing} aria-hidden="true" />
-                <Aperture className={styles.irisIcon} strokeWidth={2.2} aria-hidden="true" />
+                <Snowflake className={styles.irisIcon} strokeWidth={2.2} aria-hidden="true" />
               </span>
               <span className={styles.chipTag} aria-hidden="true">
                 {left.days > 0 ? `${left.days}d ${pad(left.hours)}h` : `${pad(left.hours)}:${pad(left.minutes)}`}
@@ -289,23 +289,8 @@ export default function BlackFridayDock() {
             >
               {!quiet && (
                 <span className={styles.field} aria-hidden="true">
-                  <GradientASCII
-                    shape="horizon"
-                    cellSize={12}
-                    density={0.8}
-                    glyphOpacity={0.85}
-                    glow={0.2}
-                    flicker={0.2}
-                    softness={0.5}
-                    scale={0.55}
-                    flow={0.5}
-                    gradientOpacity={0.9}
-                    grain={0.05}
-                    clickEffect="none"
-                    dpr={1.5}
-                    maxFps={30}
-                    style={undefined}
-                  />
+                  <span className={styles.aurora} />
+                  <SnowField still={reduce} />
                 </span>
               )}
               <span className={styles.scrim} aria-hidden="true" />

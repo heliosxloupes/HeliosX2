@@ -1,7 +1,8 @@
-/* Sitewide Cyber Monday dock. A live field of ASCII characters (GradientASCII,
-   WebGL, lazy-loaded, capped at 30fps) drifts behind the copy in the site's
-   sky blue and teal. A scrim keeps the words readable over it. The field is
-   off on cart/checkout, when collapsed, and still under reduced motion. */
+/* Sitewide December Sale dock. ASCII snow (SnowField, canvas, lazy-loaded,
+   capped at 30fps) falls behind the copy and piles into a drift along the
+   bottom edge, over a slow teal and sky-blue aurora. A scrim keeps the words
+   readable. The field is off on cart/checkout, when collapsed, and still under
+   reduced motion. */
 
 .wrap {
   position: fixed;
@@ -46,8 +47,8 @@
   /* The glow leaks past the edge, so the dock reads as a light source sitting
      on the page rather than a shape cut out of it. */
   box-shadow:
-    0 0 0 1px rgb(150 190 255 / 0.1),
-    0 -2px 28px -6px rgb(120 170 255 / 0.35),
+    0 0 0 1px rgb(200 225 255 / 0.14),
+    0 -2px 28px -6px rgb(190 220 255 / 0.4),
     0 18px 50px -20px rgb(30 63 216 / 0.7),
     0 30px 60px -30px rgb(0 0 0 / 0.6);
   color: #eef4ff;
@@ -81,12 +82,32 @@
   pointer-events: none;
   -webkit-mask-image:
     linear-gradient(90deg, transparent 0%, #000 12%, #000 88%, transparent 100%),
-    linear-gradient(180deg, transparent 0%, #000 16%, #000 84%, transparent 100%);
+    linear-gradient(180deg, transparent 0%, #000 22%);
   -webkit-mask-composite: source-in;
   mask-image:
     linear-gradient(90deg, transparent 0%, #000 12%, #000 88%, transparent 100%),
-    linear-gradient(180deg, transparent 0%, #000 16%, #000 84%, transparent 100%);
+    linear-gradient(180deg, transparent 0%, #000 22%);
   mask-composite: intersect;
+}
+
+/* Northern light behind the snow: two soft glows in the site's teal and sky
+   blue that drift slowly across the dock. */
+.aurora {
+  position: absolute;
+  inset: -40% -10%;
+  background:
+    radial-gradient(40% 60% at 30% 70%, rgb(34 197 156 / 0.28), transparent 70%),
+    radial-gradient(45% 70% at 70% 40%, rgb(72 136 255 / 0.32), transparent 70%);
+  animation: aurora 18s ease-in-out infinite alternate;
+}
+
+@keyframes aurora {
+  from { transform: translate3d(-12%, 4%, 0); }
+  to { transform: translate3d(12%, -4%, 0); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .aurora { animation: none; }
 }
 
 /* Glass rim: light catches the top edge and fades toward the bottom. */
@@ -129,7 +150,7 @@
   width: 46px;
   height: 46px;
   border-radius: 999px;
-  background: radial-gradient(circle at 34% 28%, #e4f0ff, #6ea8ff 48%, #1f4fd1 100%);
+  background: radial-gradient(circle at 34% 28%, #ffffff, #b9dcff 45%, #3f7fe6 100%);
   color: #041232;
   box-shadow:
     inset 0 -3px 6px rgb(10 30 110 / 0.5),
@@ -180,7 +201,7 @@
   }
 }
 
-/* Phones: Syne is too wide for "Cyber Monday" beside the button, so the
+/* Phones: Syne is too wide for "December Sale" beside the button, so the
    title uses the body face there and Syne from tablet up. */
 .title {
   font-weight: 800;

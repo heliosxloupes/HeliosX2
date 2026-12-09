@@ -4,6 +4,9 @@ import { Truck, Clock, PackageCheck, Wallet } from 'lucide-react'
 import Header from '@/components/Header'
 import { buildMetadata } from '@/lib/seo'
 
+const linkClass =
+  'text-emerald-200 underline decoration-emerald-200/40 underline-offset-4 transition hover:text-white'
+
 export const metadata: Metadata = buildMetadata({
   title: 'Free Shipping & Delivery Times | HeliosX Loupes',
   description: 'Worldwide shipping, production times, transit estimates, and order tracking for HeliosX surgical and dental loupes.',
@@ -36,8 +39,13 @@ export default function ShippingPage() {
               <Clock className="h-5 w-5 shrink-0 text-emerald-300" strokeWidth={1.75} aria-hidden="true" />
               Production and transit time
             </h2>
+            <ul className="list-disc space-y-2 pl-5 text-neutral-300">
+              <li><strong className="text-white">Production:</strong> an estimated 7–14 business days after your measurements and prescription information, when applicable, are received and approved. Prescription orders add an estimated 5–7 business days.</li>
+              <li><strong className="text-white">Shipping:</strong> an estimated 7–14 business days after your order leaves us, depending on destination, carrier service, and customs processing.</li>
+            </ul>
             <p className="text-neutral-300">
-              Custom production typically takes 1–2 weeks after your measurements and prescription information, when applicable, are received and approved. Shipping time begins after production and varies by destination, carrier service, and customs processing.
+              All production and delivery times are estimates and can vary. An order is not late until it falls outside these estimated windows. Requests to cancel or return an order while it is in production or in transit within these windows are not accepted. Once your pair is delivered, our 30-day return window applies. See our{' '}
+              <a href="/returns" className={linkClass}>returns policy</a> for details.
             </p>
           </section>
 

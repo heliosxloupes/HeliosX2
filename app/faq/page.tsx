@@ -191,7 +191,7 @@ const faqSections = [
       },
       {
         q: 'How long do production and shipping take?',
-        a: 'Custom production typically takes 1–2 weeks after your measurements and prescription information, when applicable, are approved. Standard worldwide shipping is included in the listed product price; transit time varies by destination, carrier service, and customs processing.',
+        a: 'Custom production typically takes 7–14 business days after your measurements and prescription information, when applicable, are approved. Standard worldwide shipping is included in the listed product price; transit time varies by destination, carrier service, and customs processing.',
       },
       {
         q: 'Can I pay in installments?',

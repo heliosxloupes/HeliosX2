@@ -6,7 +6,7 @@ import { TRAINEE_PERCENT_OFF } from '@/lib/pricing'
 const steps = [
   ['Pay securely', 'Card, Affirm or Klarna through Stripe.'],
   ['Send two measurements', 'Pupillary and working distance, measured at home. We walk you through it.'],
-  ['We confirm, then build', 'We review your numbers before production (usually 1–2 weeks), then ship free worldwide.'],
+  ['We confirm, then build', 'We review your numbers before production (usually 7–14 business days), then ship free worldwide.'],
 ] as const
 
 // A bag of lights only: nothing is custom, so there is nothing to measure.

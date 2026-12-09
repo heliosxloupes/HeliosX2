@@ -112,7 +112,7 @@ const allModels = ['newton', 'galileo', 'kepler', 'apollo', 'medusa']
 
 const bundle = `${LIGHT_BUNDLE_PERCENT_OFF}% off any light ordered with a pair of loupes`
 const returns = 'Non-prescription pairs can be returned within 30 days of delivery for a full refund; prescription pairs are fully refundable until production begins.'
-const leadTime = 'Custom production typically takes 1–2 weeks after your measurements are approved, plus 5–7 business days for prescription orders.'
+const leadTime = 'Custom production typically takes 7–14 business days after your measurements are approved, plus 5–7 business days for prescription orders.'
 const shipping = 'Standard worldwide shipping is included in the listed price.'
 
 // Hygiene setups: Polaris on the 6 hr slim pack lasts a hygiene day better than the 4 hr clip.

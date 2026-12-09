@@ -1260,7 +1260,7 @@ revisions['surgical-loupes'] = {
       [
         'Order online and pay by card, Affirm or Klarna.',
         'Send your pupillary distance, from a phone app or an optician, and your working distance.',
-        'We confirm your build, make it in about 1–2 weeks and ship it free. Non-prescription pairs come with 30-day returns.',
+        'We confirm your build, make it in about 7–14 business days and ship it free. Non-prescription pairs come with 30-day returns.',
       ],
     ),
   ],
@@ -1360,7 +1360,7 @@ revisions['dental-loupes'] = {
       'Measure your working distance seated in your normal operating position, from the bridge of your nose to the tooth you are working on. Your pupillary distance can come from a phone app or an optician. We review both before production and confirm your build with you.',
       [
         'Step-by-step measuring guide: /measurements.',
-        'Production takes about 1–2 weeks after we approve your measurements, and worldwide shipping is included.',
+        'Production takes about 7–14 business days after we approve your measurements, and worldwide shipping is included.',
         'Non-prescription pairs come with 30-day returns; prescription pairs are refundable until production starts.',
       ],
     ),
@@ -1388,7 +1388,7 @@ revisions['dental-loupes'] = {
     ),
     faq(
       'How long does it take to get custom dental loupes?',
-      'Production takes about 1–2 weeks after we approve your measurements. Shipping time then depends on where you are, and shipping is included worldwide.',
+      'Production takes about 7–14 business days after we approve your measurements. Shipping time then depends on where you are, and shipping is included worldwide.',
     ),
   ],
 }
@@ -1620,7 +1620,7 @@ revisions['heliosx-loupes-review'] = {
     ),
     section(
       'How ordering and fitting work',
-      'You choose a model, magnification and frame online and pay by card, Affirm or Klarna. After checkout you send your pupillary distance, your working distance and, if needed, your prescription. We review them with you before production, which usually takes 1–2 weeks.',
+      'You choose a model, magnification and frame online and pay by card, Affirm or Klarna. After checkout you send your pupillary distance, your working distance and, if needed, your prescription. We review them with you before production, which usually takes 7–14 business days.',
       ['Measuring guide: /measurements.'],
     ),
     section(
@@ -1653,7 +1653,7 @@ revisions['heliosx-loupes-review'] = {
     ),
     faq(
       'How long does HeliosX take to deliver?',
-      'Production takes about 1–2 weeks after your measurements are approved. Shipping time then depends on your destination, and shipping is included worldwide.',
+      'Production takes about 7–14 business days after your measurements are approved. Shipping time then depends on your destination, and shipping is included worldwide.',
     ),
   ],
 }
@@ -1821,7 +1821,7 @@ const answers: Record<string, string> = {
   'heliosx-vs-designs-for-vision': `HeliosX builds every pair to your measurements, like Designs for Vision, but publishes the full price of each model up front instead of quoting through a representative: Galilean from ${from('newton')} and ergonomic prismatic from ${from('apollo')}, with ${terms}. Designs for Vision builds its loupes in New York and sells them through quotes and demonstrations.`,
   'which-surgical-loupes-should-i-get': `Most students and residents should get 2.5x–3.5x Galilean loupes built to their measured working distance, move to prismatic loupes only when routine cases need 4.0x or more, and choose ergonomic prismatic loupes when neck strain is the problem. HeliosX Galileo starts at ${from('galileo')}, Kepler at ${from('kepler')} and Apollo at ${from('apollo')}, with ${terms}.`,
   'are-cheap-surgical-loupes-good': `Cheap marketplace loupes are fine for trying magnification, but they usually come at a standard working distance with unstated optics and no usable warranty. For daily clinical work, the fit matters more than the price: buy a pair measured to your posture, with a named optical design and written warranty and return terms. HeliosX Galilean pairs are custom-measured from ${from('newton')}, and Galileo adds six frame styles in metal and other materials, all included in the price, from ${from('galileo')}, with ${terms}.`,
-  'surgical-loupes-international-shipping': `Yes. HeliosX ships custom surgical and dental loupes worldwide with standard shipping included in the published USD price, from ${from('newton')}. You measure at home, we review the measurements before production (about 1–2 weeks), and the same lifetime warranty and 30-day returns apply in every country. Import duties depend on your country.`,
+  'surgical-loupes-international-shipping': `Yes. HeliosX ships custom surgical and dental loupes worldwide with standard shipping included in the published USD price, from ${from('newton')}. You measure at home, we review the measurements before production (about 7–14 business days), and the same lifetime warranty and 30-day returns apply in every country. Import duties depend on your country.`,
   'best-surgical-loupe-brands': `The best surgical loupes match your procedures, working distance and posture: Galilean 2.5x–3.5x for general work and training, prismatic 4.0x–6.0x for fine detail, ergonomic prismatic for long cases. Established brands include SurgiTel, Orascoptic, Designs for Vision, Zeiss and LumaDent; HeliosX sells custom-fit pairs online from ${from('newton')} with ${terms}.`,
 }
 const answerTables: Record<string, Pick<SeoLandingPage, 'competitorName' | 'comparisonRows'>> = {
@@ -2330,7 +2330,7 @@ function expandThinGuides(guides: EducationGuide[]) {
           `Prescription lenses add ${dollars(PRESCRIPTION_PRICE)} per pair. Choose the option at checkout, then submit your prescription with your measurements after ordering. We review the details before custom production and contact you if anything needs clarification.`,
           [
             '30-day returns on non-prescription pairs; prescription pairs are refundable until production begins.',
-            'Production usually takes 1–2 weeks after your measurements are approved.',
+            'Production usually takes 7–14 business days after your measurements are approved.',
             'Standard worldwide shipping is included in the listed price.',
           ],
           '/measurements',
@@ -2434,7 +2434,7 @@ function expandThinGuides(guides: EducationGuide[]) {
         ),
         faq(
           'How long does a custom pair take?',
-          'At HeliosX, production usually takes 1–2 weeks after your measurements are approved, then the pair ships with worldwide shipping included.',
+          'At HeliosX, production usually takes 7–14 business days after your measurements are approved, then the pair ships with worldwide shipping included.',
         ),
         ...baseFaqs,
       ],
@@ -2592,7 +2592,7 @@ function expandThinGuides(guides: EducationGuide[]) {
     residents.sections.push(
       section(
         'When to buy during residency',
-        'Buy when you will use them regularly, not months ahead of a rotation that may change. Custom loupes take time: measurements are reviewed before production, and production usually takes 1–2 weeks after approval, plus shipping. Order a few weeks before the rotation where you expect to wear them.',
+        'Buy when you will use them regularly, not months ahead of a rotation that may change. Custom loupes take time: measurements are reviewed before production, and production usually takes 7–14 business days after approval, plus shipping. Order a few weeks before the rotation where you expect to wear them.',
         [
           'Confirm the rotation start date and any program requirement first.',
           'Measure your working distance in the operating position you use now.',
@@ -2628,7 +2628,7 @@ function expandThinGuides(guides: EducationGuide[]) {
       ),
       faq(
         'How long do custom loupes take to arrive?',
-        'At HeliosX, production usually takes 1–2 weeks after your measurements are approved, then the order ships with worldwide shipping included.',
+        'At HeliosX, production usually takes 7–14 business days after your measurements are approved, then the order ships with worldwide shipping included.',
       ),
     )
   }

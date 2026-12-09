@@ -136,7 +136,7 @@ const summaryPages: Record<string, { title: string; summary: string }> = {
   },
   '/shipping': {
     title: 'Shipping',
-    summary: 'HeliosX ships worldwide. Standard worldwide shipping is included in the listed price. Production usually takes 1–2 weeks after your measurements are approved, then delivery time depends on the destination.',
+    summary: 'HeliosX ships worldwide. Standard worldwide shipping is included in the listed price. Production usually takes 7–14 business days after your measurements are approved, then delivery time depends on the destination.',
   },
   '/returns': {
     title: 'Returns and refunds',

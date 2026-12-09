@@ -32,7 +32,7 @@ export const faqSchemaItems: { question: string; answer: string }[] = [
   {
     question: 'How long do production and shipping take?',
     answer:
-      'Custom production typically takes 1–2 weeks after measurements and prescription information, when applicable, are approved. Standard worldwide shipping is included in the listed product price; transit time varies by destination, carrier service, and customs processing.',
+      'Custom production typically takes 7–14 business days after measurements and prescription information, when applicable, are approved. Standard worldwide shipping is included in the listed product price; transit time varies by destination, carrier service, and customs processing.',
   },
   {
     question: 'What is the warranty on HeliosX loupes?',

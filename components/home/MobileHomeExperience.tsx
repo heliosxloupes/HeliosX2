@@ -45,14 +45,14 @@ const GUIDES = [
 const STEPS: ReadonlyArray<readonly [string, string, string, CustomHairlineName]> = [
   ['01', 'Choose your optics', 'Pick your model, magnification, and frame. Your price stays clear while you configure.', 'optics'],
   ['02', 'Send your measurements', 'After checkout, share your pupillary distance, working distance, and prescription if needed.', 'caliper'],
-  ['03', 'Made for your work', 'We review your fit before production. Custom production usually takes 1–2 weeks after approval.', 'case'],
+  ['03', 'Made for your work', 'We review your fit before production. Custom production usually takes 7–14 business days after approval.', 'case'],
 ]
 
 const FAQS = [
   ['Why is HeliosX more accessible?', 'Our direct-to-clinician model and online fitting process reduce traditional dealer overhead while keeping pricing published and clear.'],
   ['Are these customized to me?', 'Yes. Your frame, pupillary distance, working distance, and prescription information—when applicable—are reviewed before custom production.'],
   ['Which model has adjustable working distance?', 'Medusa is the only adjustable-working-distance model. Apollo, Galileo, Kepler, and Newton use a fixed working distance customized from your measurements.'],
-  ['When will my loupes arrive?', 'Custom production usually takes 1–2 weeks after your measurements are approved. Standard worldwide shipping is included; transit time varies by destination.'],
+  ['When will my loupes arrive?', 'Custom production usually takes 7–14 business days after your measurements are approved. Standard worldwide shipping is included; transit time varies by destination.'],
   ['What does the warranty cover?', 'A limited lifetime warranty covers manufacturer-related defects in materials and workmanship. Normal wear, accidental damage, misuse, and unauthorized modifications are excluded.'],
 ] as const
 

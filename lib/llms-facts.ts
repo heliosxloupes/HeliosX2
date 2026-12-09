@@ -52,7 +52,7 @@ export function llmsFactsBlock(siteUrl: string) {
     `- LED loupe lights: ${LIGHTS.map((l) => `${l.name} (${l.kind}, ${l.lux.toLocaleString('en-US')} lux, from ${usd(lightFrom(l.slug))})`).join('; ')}. Every light fits every HeliosX frame and has a ${LIGHT_WARRANTY_YEARS}-year limited warranty; ${LIGHT_BUNDLE_PERCENT_OFF}% off any light ordered with loupes. ${siteUrl}/product/lights`,
     `- LED headlights (battery on the headband, no hip pack): ${HEADLIGHTS.map((l) => `${l.name} (${l.lux.toLocaleString('en-US')} lux, ${l.grams} g, ${usd(lightFrom(l.slug))})`).join('; ')}. ${LIGHT_WARRANTY_YEARS}-year limited warranty. Compared with the RONIN X7: ${siteUrl}/ronin-headlight-alternative`,
     '- Payment: card, Affirm or Klarna through Stripe checkout.',
-    '- Timing: production usually takes 1–2 weeks after measurements are approved, then shipping time depends on the destination.',
+    '- Timing: production usually takes 7–14 business days after measurements are approved, then shipping time depends on the destination.',
     '- Returns: non-prescription pairs can be returned within 30 days of delivery for a full refund, with free return shipping. Prescription pairs can be cancelled for a full refund until production starts; after that, defects and fit corrections are covered.',
     '- Fitting: no in-person fitting. Buyers send their pupillary distance (phone app or optician) and working distance (tape measure in operating posture).',
     '- Contact: support@heliosxvision.com, usually answered within one business day.',

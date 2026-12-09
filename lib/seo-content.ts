@@ -730,12 +730,12 @@ export const allSeoLandingPages: SeoLandingPage[] = [
       {
         title: 'The fit and buying process',
         body:
-          'The order flow is short on purpose. You select a model and magnification on the product page, pay, and receive a measurement email within the day. The measurement step walks you through pupillary distance, working distance, prescription details, and posture preferences. Orders remain fully refundable until custom production begins. Production typically takes 1–2 weeks after measurements and prescription information, when applicable, are approved; shipping time then varies by destination.',
+          'The order flow is short on purpose. You select a model and magnification on the product page, pay, and receive a measurement email within the day. The measurement step walks you through pupillary distance, working distance, prescription details, and posture preferences. Orders remain fully refundable until custom production begins. Production typically takes 7–14 business days after measurements and prescription information, when applicable, are approved; shipping time then varies by destination.',
         bullets: [
           'Step 1: choose model and magnification; pay; receive measurement email.',
           'Step 2: submit PD, working distance, prescription, posture notes via the linked form.',
           'Step 3: HeliosX confirms the fit detail; production begins.',
-          'Step 4: production typically takes 1–2 weeks, followed by destination-dependent shipping.',
+          'Step 4: production typically takes 7–14 business days, followed by destination-dependent shipping.',
           'Refund and modification policy: 30-day returns on non-prescription pairs; prescription pairs fully refundable until custom production begins, with fit corrections after delivery.',
         ],
       },
@@ -5353,7 +5353,7 @@ const buyerQuestionPages: SeoLandingPage[] = [
       {
         title: 'Timeline from order to delivery',
         body:
-          'After checkout, we collect and review your measurements. Custom production typically takes 1–2 weeks once measurements, and prescription details when applicable, are approved. Prescription orders usually need an extra 5–7 business days. Transit time then depends on your destination, the carrier service, and customs processing.',
+          'After checkout, we collect and review your measurements. Custom production typically takes 7–14 business days once measurements, and prescription details when applicable, are approved. Prescription orders usually need an extra 5–7 business days. Transit time then depends on your destination, the carrier service, and customs processing.',
         bullets: [
           'You receive carrier and tracking details by email when your order ships.',
           'Address changes are possible until the carrier takes the package.',
@@ -5405,7 +5405,7 @@ const buyerQuestionPages: SeoLandingPage[] = [
       {
         question: 'How long does international delivery take?',
         answer:
-          'Custom production typically takes 1–2 weeks after your measurements are approved, plus 5–7 business days for prescription orders. Transit time then varies by destination, carrier service, and customs processing.',
+          'Custom production typically takes 7–14 business days after your measurements are approved, plus 5–7 business days for prescription orders. Transit time then varies by destination, carrier service, and customs processing.',
       },
       {
         question: 'What currency are HeliosX prices in?',

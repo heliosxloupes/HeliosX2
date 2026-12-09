@@ -395,7 +395,7 @@ export const ergonomicHub: Partial<SeoLandingPage> = {
       'Most ergonomic brands sell through representatives, dealers or school fairs, and the price arrives after a fitting appointment. HeliosX sells directly, with the price of every ergonomic model and magnification published.',
       [
         'Order online, then send your measurements; they are reviewed before production: /measurements.',
-        'Custom production typically takes 1–2 weeks after your measurements are approved. Standard worldwide shipping is included.',
+        'Custom production typically takes 7–14 business days after your measurements are approved. Standard worldwide shipping is included.',
         'Non-prescription pairs can be returned within 30 days of delivery for a full refund. Every pair has a lifetime warranty.',
       ],
     ),

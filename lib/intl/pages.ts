@@ -173,7 +173,7 @@ const esLanding: IntlPageContent = {
       items: [
         'Elige modelo y aumento en nuestra tienda y paga con tarjeta internacional en dólares.',
         'Envíanos tu distancia interpupilar y tu distancia de trabajo. Te guiamos paso a paso.',
-        'Revisamos las medidas contigo y fabricamos tus lupas en 1 a 2 semanas.',
+        'Revisamos las medidas contigo y fabricamos tus lupas en 7 a 14 días hábiles.',
         'Enviamos con seguimiento. El tiempo de tránsito y los impuestos de importación dependen de tu país.',
       ],
     },
@@ -285,7 +285,7 @@ const esDental: IntlPageContent = {
       items: [
         'Elige modelo y aumento en nuestra tienda y paga con tarjeta internacional en dólares.',
         'Envíanos tu distancia interpupilar y tu distancia de trabajo. Te guiamos paso a paso.',
-        'Revisamos las medidas contigo y fabricamos tus lupas en 1 a 2 semanas.',
+        'Revisamos las medidas contigo y fabricamos tus lupas en 7 a 14 días hábiles.',
         'Enviamos con seguimiento. El tiempo de tránsito y los impuestos de importación dependen de tu país.',
       ],
     },
@@ -407,7 +407,7 @@ const ptLanding: IntlPageContent = {
       items: [
         'Escolha o modelo e o aumento na nossa loja e pague com cartão internacional em dólares.',
         'Envie a sua distância interpupilar e a sua distância de trabalho. Orientamos você passo a passo.',
-        'Revisamos as medidas com você e fabricamos as suas lupas em 1 a 2 semanas.',
+        'Revisamos as medidas com você e fabricamos as suas lupas em 7 a 14 dias úteis.',
         'Enviamos com rastreamento. O prazo de entrega e os impostos de importação dependem da alfândega.',
       ],
     },
@@ -518,7 +518,7 @@ const ptDental: IntlPageContent = {
       items: [
         'Escolha o modelo e o aumento na nossa loja e pague com cartão internacional em dólares.',
         'Envie a sua distância interpupilar e a sua distância de trabalho. Orientamos você passo a passo.',
-        'Revisamos as medidas com você e fabricamos as suas lupas em 1 a 2 semanas.',
+        'Revisamos as medidas com você e fabricamos as suas lupas em 7 a 14 dias úteis.',
         'Enviamos com rastreamento. O prazo de entrega e os impostos de importação dependem da alfândega.',
       ],
     },

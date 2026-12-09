@@ -191,7 +191,7 @@ export default function LatinAmericaPage() {
             <ol className="list-decimal space-y-2 pl-5 text-neutral-300">
               <li>Choose a model and magnification in our store, and pay by international card in USD.</li>
               <li>Send us your pupillary distance and working distance. We walk you through it.</li>
-              <li>We review your measurements with you and build your loupes in 1 to 2 weeks.</li>
+              <li>We review your measurements with you and build your loupes in 7 to 14 business days.</li>
               <li>We ship with tracking. Transit time and any import taxes depend on your country.</li>
             </ol>
             <p className="text-neutral-300">

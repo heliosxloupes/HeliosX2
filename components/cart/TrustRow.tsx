@@ -19,7 +19,7 @@ const items = [
   {
     key: 'build',
     icon: Hammer,
-    text: 'Built to your measurements, typically in 1–2 weeks',
+    text: 'Built to your measurements, typically in 7–14 business days',
     href: '/shipping',
   },
 ] as const

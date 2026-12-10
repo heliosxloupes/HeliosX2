@@ -124,3 +124,65 @@ export function OrderStatusForm({
     </form>
   )
 }
+
+export function ReceiptActions({
+  orderId,
+  customerEmail,
+}: {
+  orderId: string
+  customerEmail: string
+}) {
+  const [institutionName, setInstitutionName] = useState('')
+  const [sending, setSending] = useState(false)
+  const [message, setMessage] = useState('')
+
+  const downloadHref = institutionName.trim()
+    ? `/api/admin/orders/${orderId}/receipt?institution=${encodeURIComponent(institutionName.trim())}`
+    : `/api/admin/orders/${orderId}/receipt`
+
+  const sendReceipt = async () => {
+    setSending(true)
+    setMessage('Sending PDF receipt...')
+    const response = await fetch(`/api/admin/orders/${orderId}/receipt`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        recipientEmail: customerEmail,
+        institutionName: institutionName.trim() || undefined,
+      }),
+    })
+    const payload = await response.json().catch(() => null)
+    setSending(false)
+    setMessage(
+      response.ok
+        ? `PDF receipt emailed to ${customerEmail}.`
+        : payload?.error ?? 'Could not send receipt.'
+    )
+  }
+
+  return (
+    <div className="mt-3 grid gap-2 md:grid-cols-[1fr,auto,auto]">
+      <input
+        value={institutionName}
+        onChange={(event) => setInstitutionName(event.target.value)}
+        placeholder="Optional institution / GME program for PDF receipt"
+        className="rounded-full border border-white/10 bg-black/70 px-3 py-2 text-xs outline-none transition focus:border-emerald-300/50"
+      />
+      <a
+        href={downloadHref}
+        className="inline-flex items-center justify-center rounded-full border border-white/15 px-3 py-2 text-xs font-semibold text-neutral-200 transition hover:border-emerald-300/50 hover:text-white"
+      >
+        Download PDF receipt
+      </a>
+      <button
+        type="button"
+        onClick={sendReceipt}
+        disabled={sending}
+        className="rounded-full border border-emerald-400/40 bg-emerald-500/15 px-3 py-2 text-xs font-semibold text-emerald-200 transition hover:bg-emerald-500/25 disabled:opacity-50"
+      >
+        {sending ? 'Sending...' : 'Email PDF receipt'}
+      </button>
+      {message && <p className="text-xs text-neutral-400 md:col-span-3">{message}</p>}
+    </div>
+  )
+}

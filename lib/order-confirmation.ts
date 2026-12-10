@@ -14,7 +14,7 @@ import { upsertCrmContact } from '@/lib/commerce'
 import { getSiteUrl } from '@/lib/site-url'
 import { getSupplierSeries } from '@/lib/supplier-series'
 
-const DEFAULT_POST_PURCHASE_SUBJECT = 'Your HeliosX order is confirmed'
+const DEFAULT_POST_PURCHASE_SUBJECT = '✅ Your HeliosX order is confirmed 👓'
 const DEFAULT_POST_PURCHASE_BODY = `Thanks for your order. We have received your payment and reserved your HeliosX loupe configuration.
 
 Your receipt and shipping details are below. Before production begins, we need your custom fit measurements so we can build your loupes around the way you work.
@@ -80,12 +80,60 @@ function isLightsOnly(lineItems: Stripe.ApiList<Stripe.LineItem>) {
   return products.length > 0 && products.every((metadata) => metadata.isLight === 'true')
 }
 
+function formatPaymentMethod(charge: Stripe.Charge | null | undefined): string {
+  const details = charge?.payment_method_details
+  if (!details) return 'Stripe'
+  if (details.type === 'card' && details.card) {
+    const brand = details.card.brand
+      ? details.card.brand.charAt(0).toUpperCase() + details.card.brand.slice(1)
+      : 'Card'
+    const last4 = details.card.last4 ? ` **** ${details.card.last4}` : ''
+    const wallet = details.card.wallet?.type
+    if (wallet === 'apple_pay') return `Apple Pay (${brand}${last4})`
+    if (wallet === 'google_pay') return `Google Pay (${brand}${last4})`
+    return `${brand}${last4}`
+  }
+  if (details.type === 'link') return 'Stripe Link'
+  if (details.type === 'us_bank_account') return 'US Bank Account'
+  return details.type.replaceAll('_', ' ').replace(/\b\w/g, (c) => c.toUpperCase())
+}
+
+async function fetchStripePaymentDetails(
+  stripe: Stripe,
+  session: Stripe.Checkout.Session
+): Promise<{ paymentMethod?: string; transactionId?: string }> {
+  const piId =
+    typeof session.payment_intent === 'string'
+      ? session.payment_intent
+      : session.payment_intent?.id
+  if (!piId) return {}
+  try {
+    const pi = await stripe.paymentIntents.retrieve(piId, {
+      expand: ['latest_charge'],
+    })
+    const charge =
+      pi.latest_charge && typeof pi.latest_charge === 'object'
+        ? (pi.latest_charge as Stripe.Charge)
+        : null
+    return {
+      paymentMethod: formatPaymentMethod(charge),
+      transactionId: charge?.id ?? pi.id,
+    }
+  } catch {
+    return { transactionId: piId }
+  }
+}
+
 function buildOrderSummary({
   session,
   lineItems,
+  paymentMethod,
+  transactionId,
 }: {
   session: Stripe.Checkout.Session
   lineItems: Stripe.ApiList<Stripe.LineItem>
+  paymentMethod?: string
+  transactionId?: string
 }) {
   const email =
     session.customer_details?.email ??
@@ -112,6 +160,8 @@ function buildOrderSummary({
       currency: session.currency ?? 'usd',
       paymentStatus: session.payment_status ?? 'paid',
       paidAt: new Date().toISOString(),
+      paymentMethod,
+      transactionId,
       items: lineItems.data.map((item) => {
         const metadata = getProductMetadata(item)
         return {
@@ -193,6 +243,7 @@ async function sendPostPurchaseEmail({
   customerName,
   orderSummary,
   measurementUrl,
+  receiptUrl,
   needsMeasurements = true,
 }: {
   to: string
@@ -201,17 +252,18 @@ async function sendPostPurchaseEmail({
   customerName: string
   orderSummary: OrderEmailSummary
   measurementUrl?: string
+  receiptUrl?: string
   needsMeasurements?: boolean
 }) {
   return sendEmail({
     to,
     subject,
     body,
-    preview: `${customerName ? `${customerName}, y` : 'Y'}our HeliosX order is confirmed. Receipt and next steps are inside.`,
+    preview: `${customerName ? `${customerName}, y` : 'Y'}our HeliosX order is confirmed. Official PDF receipt and next steps are inside.`,
     eyebrow: 'Order confirmed',
     title: 'Your HeliosX order is confirmed',
     orderSummary,
-    confirmation: { customerName, needsMeasurements, measurementUrl },
+    confirmation: { customerName, needsMeasurements, measurementUrl, receiptUrl },
   })
 }
 
@@ -288,10 +340,17 @@ export async function sendStandaloneCheckoutConfirmation({
 
   if (!email) return { emailed: false, reason: 'missing_email' }
 
-  const lineItems = await stripe.checkout.sessions.listLineItems(session.id, {
-    expand: ['data.price.product'],
+  const [lineItems, paymentDetails] = await Promise.all([
+    stripe.checkout.sessions.listLineItems(session.id, {
+      expand: ['data.price.product'],
+    }),
+    fetchStripePaymentDetails(stripe, session),
+  ])
+  const { customerName, orderSummary } = buildOrderSummary({
+    session,
+    lineItems,
+    ...paymentDetails,
   })
-  const { customerName, orderSummary } = buildOrderSummary({ session, lineItems })
   const needsMeasurements = !isLightsOnly(lineItems)
   const body = renderTemplate(needsMeasurements ? DEFAULT_POST_PURCHASE_BODY : LIGHTS_ONLY_POST_PURCHASE_BODY, {
     measurement_url: `mailto:${HELIOSX_SUPPORT_EMAIL}`,
@@ -387,9 +446,12 @@ export async function processCheckoutSessionCompleted({
     metadata: { stripeSessionId: session.id },
   })
 
-  const lineItems = await stripe.checkout.sessions.listLineItems(session.id, {
-    expand: ['data.price.product'],
-  })
+  const [lineItems, paymentDetails] = await Promise.all([
+    stripe.checkout.sessions.listLineItems(session.id, {
+      expand: ['data.price.product'],
+    }),
+    fetchStripePaymentDetails(stripe, session),
+  ])
 
   const items = lineItems.data.map((item) => ({
     description: item.description,
@@ -402,6 +464,7 @@ export async function processCheckoutSessionCompleted({
   const { customerName, shippingAddress, billingAddress, orderSummary } = buildOrderSummary({
     session,
     lineItems,
+    ...paymentDetails,
   })
   // Lights are stock items: nothing to measure, so they go straight to fulfilment.
   const needsMeasurements = !isLightsOnly(lineItems)
@@ -490,6 +553,9 @@ export async function processCheckoutSessionCompleted({
 
   const baseUrl = getSiteUrl('http://localhost:3000')
   const measurementUrl = `${baseUrl}/measurements/${order.measurement_token}`
+  const receiptUrl = order.measurement_token
+    ? `${baseUrl}/api/orders/receipt/${order.measurement_token}`
+    : undefined
   const templateValues = {
     measurement_url: measurementUrl,
     pd_guide_url: PD_GUIDE_URL,
@@ -510,6 +576,7 @@ export async function processCheckoutSessionCompleted({
     customerName,
     orderSummary,
     measurementUrl: needsMeasurements ? measurementUrl : undefined,
+    receiptUrl,
     needsMeasurements,
   })
 

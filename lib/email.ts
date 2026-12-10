@@ -1,5 +1,7 @@
 import { Resend } from 'resend'
 
+import { generateReceiptPdf, receiptFilename } from '@/lib/receipt-pdf'
+
 let resend: Resend | null = null
 
 const HELIOSX_SITE_URL = 'https://heliosxvision.com'
@@ -27,6 +29,8 @@ export type OrderEmailSummary = {
   currency?: string | null
   paymentStatus?: string | null
   paidAt?: string | null
+  paymentMethod?: string
+  transactionId?: string
   items?: OrderEmailItem[]
 }
 
@@ -103,6 +107,7 @@ export async function sendEmail({
   recoverySummary,
   supplierInvoice,
   confirmation,
+  extraAttachments,
   bcc,
   replyTo = HELIOSX_SUPPORT_EMAIL,
 }: {
@@ -127,6 +132,8 @@ export async function sendEmail({
   supplierInvoice?: SupplierInvoice
   /** Customer order confirmation: renders the dedicated receipt layout. */
   confirmation?: OrderConfirmationContent
+  /** Additional file attachments (e.g. a custom PDF receipt sent from admin). */
+  extraAttachments?: Array<{ filename: string; content: Buffer }>
   bcc?: string | string[]
 }) {
   const client = getResend()
@@ -154,7 +161,22 @@ export async function sendEmail({
   const confirmationContent = confirmation
     ? { ...confirmation, imageSrc: Object.fromEntries(inline.map((image) => [image.filename, `cid:${image.contentId}`])) }
     : undefined
+  let receiptAttachment: { filename: string; content: Buffer } | null = null
+  if (confirmation && orderSummary) {
+    try {
+      const pdfBuffer = await generateReceiptPdf(orderSummary)
+      receiptAttachment = {
+        filename: receiptFilename(orderSummary.orderNumber),
+        content: pdfBuffer,
+      }
+    } catch (err) {
+      console.error('[receipt-pdf] failed to generate PDF attachment', err)
+    }
+  }
+
   const attachments = [
+    ...(receiptAttachment ? [receiptAttachment] : []),
+    ...(extraAttachments ?? []),
     ...(supplierInvoice
       ? [
           {
@@ -696,6 +718,8 @@ export type OrderConfirmationContent = {
   needsMeasurements: boolean
   /** Secure per-order measurement page. Without it, the customer replies by email. */
   measurementUrl?: string
+  /** Secure per-order PDF receipt download URL. */
+  receiptUrl?: string
 }
 
 const FONT_STACK = `-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif`
@@ -934,8 +958,8 @@ export function renderOrderConfirmationEmail({
   const welcome =
     'Thank you for trusting us with your vision. HeliosX exists to bring elite surgical loupes and instruments to clinicians around the world at a fair price, with no gatekeeping and no sales-chain markup. We will be here for you long after your pair arrives.'
   const intro = content.needsMeasurements
-    ? 'Your payment is in and your configuration is held for you. Only one small step remains before we start building your pair.'
-    : 'Your payment is in and your light is being prepared for shipping. Lights are not custom-built, so there is nothing you need to send us. We will email you a tracking number as soon as it is on its way.'
+    ? 'Your payment is in, your configuration is held for you, and your official PDF receipt is attached to this email. Only one small step remains before we start building your pair.'
+    : 'Your payment is in, your official PDF receipt is attached to this email, and your light is being prepared for shipping. Lights are not custom-built, so there is nothing you need to send us. We will email you a tracking number as soon as it is on its way.'
   const reassurance = content.needsMeasurements
     ? prescription
       ? 'Your order stays fully refundable until custom production begins.'
@@ -1045,6 +1069,7 @@ export function renderOrderConfirmationText(summary: OrderEmailSummary, content:
       return `- ${item.name}${details}${qty}: ${formatMoney(item.amountTotal, currency)}`
     }),
     summary.total != null ? `Total paid: ${formatMoney(summary.total, currency)}` : '',
+    'Your official PDF receipt is attached to this email.',
     '',
     summary.shippingAddress ? `Shipping to:\n${summary.shippingAddress}` : '',
     !summary.shippingAddress && summary.billingAddress ? `Billing address:\n${summary.billingAddress}` : '',

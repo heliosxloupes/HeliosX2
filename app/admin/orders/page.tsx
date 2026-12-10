@@ -1,4 +1,4 @@
-import { OrderStatusForm, TrackingForm } from '@/components/AdminForms'
+import { OrderStatusForm, ReceiptActions, TrackingForm } from '@/components/AdminForms'
 import { requireAdmin } from '@/lib/admin-auth'
 import { getSupabaseServiceClient } from '@/lib/supabase/server'
 import type { AdminOrderStatus } from '@/lib/ecommerce-types'
@@ -300,6 +300,10 @@ export default async function AdminOrdersPage() {
                 currentStatus={order.status as AdminOrderStatus}
               />
               <TrackingForm orderId={order.id} />
+              <ReceiptActions
+                orderId={order.id}
+                customerEmail={asString(order.customer_email, '')}
+              />
 
               <section className="mt-4 rounded-2xl border border-white/10 bg-black/40 p-3">
                 <p className="text-xs font-semibold uppercase tracking-[0.18em] text-neutral-500">

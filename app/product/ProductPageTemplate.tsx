@@ -231,6 +231,11 @@ export const defaultFrameConfigs: FrameConfig[] = [
   },
 ]
 
+/** JJ20 is made only for the Galilean Galileo; Medusa and Kepler get the rest. */
+export const prismaticFrameConfigs: FrameConfig[] = defaultFrameConfigs.filter(
+  (frame) => frame.id !== 'JJ20B'
+)
+
 /** Rectangular semi-rimless Apollo frame - 5 colorways (apollof1.x) */
 export const apolloFrameConfigs: FrameConfig[] = [
   {
@@ -350,7 +355,9 @@ export default function ProductPageTemplate({ config }: { config: ProductPageCon
       ? newtonFrameConfigs
       : config.slug === 'apollo'
         ? apolloFrameConfigs
-        : defaultFrameConfigs
+        : config.slug === 'galileo'
+          ? defaultFrameConfigs
+          : prismaticFrameConfigs
   const defaultFrameId =
     config.slug === 'newton'
       ? 'H1Black'

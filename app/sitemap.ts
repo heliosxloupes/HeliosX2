@@ -38,7 +38,7 @@ const staticPathLastModified: Record<string, string> = {
   '/returns': '2026-09-09',
   '/warranty': '2026-09-09',
   '/privacy': '2026-04-01',
-  '/about': '2026-10-30',
+  '/about': '2026-12-10',
   '/missions': '2026-10-30',
   '/hospitals-and-universities': '2026-10-30',
   '/contact': '2026-10-13',

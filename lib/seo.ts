@@ -192,6 +192,7 @@ export function webPageJsonLd({
   dateModified,
   isPartOfWebSite = true,
   breadcrumb,
+  type = 'WebPage',
 }: {
   title: string
   description: string
@@ -200,11 +201,12 @@ export function webPageJsonLd({
   dateModified?: string
   isPartOfWebSite?: boolean
   breadcrumb?: { name: string; path: string }[]
+  type?: 'WebPage' | 'AboutPage' | 'ContactPage'
 }) {
   const url = absoluteUrl(path)
   const node: Record<string, unknown> = {
     '@context': 'https://schema.org',
-    '@type': 'WebPage',
+    '@type': type,
     '@id': `${url}#webpage`,
     name: title,
     description,

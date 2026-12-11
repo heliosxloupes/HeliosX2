@@ -77,7 +77,7 @@ export function GET() {
     ...['medusa', 'apollo', 'kepler', 'galileo', 'newton'].map((slug) => `- [${slug[0].toUpperCase()}${slug.slice(1)}](${siteUrl}/product/${slug})`),
     `- [Measuring guide](${siteUrl}/measurements)`,
     `- [FAQ](${siteUrl}/faq)`,
-    `- [About](${siteUrl}/about)`,
+    `- [About HeliosX](${siteUrl}/about): who started HeliosX (US-trained surgeons and dentists), every model with its published price, shipping, warranty and returns`,
     `- [Hospitals, universities and training programs](${siteUrl}/hospitals-and-universities)`,
     `- [Surgical missions](${siteUrl}/missions)`,
     `- [Contact](${siteUrl}/contact)`,

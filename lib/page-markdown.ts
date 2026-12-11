@@ -110,7 +110,9 @@ function trustMarkdown(page: TrustPage) {
     '',
     page.intro,
     '',
+    ...(page.facts?.length ? ['## At a glance', '', ...page.facts.map((f) => `- ${f.label}: ${f.value}`), ''] : []),
     ...page.sections.flatMap((s) => [`## ${s.title}`, '', s.body, '', ...(s.bullets?.map((b) => `- ${b}`) ?? []), ...(s.bullets ? [''] : [])]),
+    ...(page.faqs?.length ? ['## Questions about HeliosX', '', ...page.faqs.flatMap((f) => [`### ${f.question}`, '', f.answer, ''])] : []),
   ].join('\n')
 }
 

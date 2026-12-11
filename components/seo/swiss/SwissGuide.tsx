@@ -8,7 +8,7 @@ import SeoAnalytics from '@/components/SeoAnalytics'
 import AuthorityBand from '@/components/seo/AuthorityBand'
 import { POSTURE, type Guide } from './content'
 import * as X from './Sections'
-import { CalloutPlate, ChapterRail, Parallax, PicksPhoto, PostureScroller, PriceChart, TopProgress, WeightChart } from './motion'
+import { CalloutPlate, ChapterRail, Parallax, PairChart, PicksPhoto, PostureScroller, PriceChart, TopProgress, WeightChart } from './motion'
 import { HeroStage, Rise, Settle, SwissMotion } from './Client'
 import { heroPhotoFor } from './heroPhotos'
 import s from './swiss.module.css'
@@ -119,7 +119,11 @@ export default function SwissGuide({ g }: { g: Guide }) {
               {page.specTable ? (
                 <Block id="models-prices" n={num('models-prices')}>
                   <Rise><X.SpecHead g={g} s={s} /></Rise>
-                  {g.prices.length > 1 ? <Rise className={s.chart}><PriceChart rows={g.prices} /></Rise> : null}
+                  {g.pairs.length > 1 ? (
+                    <Rise className={s.chart}><PairChart rows={g.pairs} brand={g.pairBrand} /></Rise>
+                  ) : g.prices.length > 1 ? (
+                    <Rise className={s.chart}><PriceChart rows={g.prices} /></Rise>
+                  ) : null}
                   <Rise><div data-rows><X.SpecTable g={g} s={s} /></div></Rise>
                 </Block>
               ) : null}

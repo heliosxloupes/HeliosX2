@@ -145,6 +145,21 @@ export function getGuide(pageSlug = 'ergonomic-loupes') {
       return { name: head, ours: head.startsWith('HeliosX'), cell, segs }
     })
     .filter((r) => r.segs.length)
+  // Brand price pages carry two price columns (theirs, then HeliosX): pair them per row.
+  const priceCols = cols.map((c, i) => (i > 0 && /price/i.test(c) ? i : -1)).filter((i) => i > 0)
+  const oursCol = priceCols.find((i) => /heliosx/i.test(cols[i]))
+  const theirsCol = priceCols.find((i) => i !== oursCol)
+  const pairBrand = theirsCol !== undefined ? cols[theirsCol].replace(/\s*price.*$/i, '').trim() : ''
+  const pairs =
+    oursCol !== undefined && theirsCol !== undefined
+      ? (page.specTable?.rows ?? [])
+          .map(([head, ...cells]) => {
+            const theirs = dollars(cells[theirsCol - 1] ?? '')[0]
+            const ours = dollars(cells[oursCol - 1] ?? '')[0]
+            return theirs && ours ? { name: head, theirs, ours } : null
+          })
+          .filter((x): x is { name: string; theirs: number; ours: number } => !!x)
+      : []
   const weights = (page.specTable?.rows ?? [])
     .map(([head, ...cells]) => {
       const m = (cells[weightCol - 1] ?? '').match(/(\d+)–(\d+)\s*g/)
@@ -166,6 +181,8 @@ export function getGuide(pageSlug = 'ergonomic-loupes') {
     entryAnchor,
     callouts,
     prices,
+    pairs,
+    pairBrand,
     weights,
     email,
     related: getRelatedPages(page.slug),

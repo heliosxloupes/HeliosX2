@@ -987,8 +987,8 @@ export const bofuPagesNov2026: SeoLandingPage[] = [
   {
     slug: 'q-optics-loupes-price',
     title: 'Q-Optics loupes price, side by side with HeliosX',
-    metaTitle: 'Q-Optics Loupes Price + Side-by-Side Chart | HeliosX',
-    description: `Q-Optics retail prices for Galilean, ErgoAngle and Prismatic loupes and lights, next to the closest HeliosX pair. Galilean from ${usd(qo.galilean['2.5x'])} vs ${from('newton')}.`,
+    metaTitle: 'Q-Optics Loupes Price: See What the Same Loupe Costs for Less',
+    description: `Every Q-Optics model next to its HeliosX match. Galilean: ${usd(qo.galilean['2.5x'])} vs ${from('newton')}. Ergonomic loupes and lights compared too, with a lifetime warranty.`,
     heroKicker: 'Q-Optics price',
     why: {
       title: 'Why a price-to-price comparison is possible here',

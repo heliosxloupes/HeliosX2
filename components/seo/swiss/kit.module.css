@@ -79,6 +79,32 @@
   color: #fff; white-space: nowrap; font-variant-numeric: tabular-nums;
 }
 
+/* paired price bars: their price vs HeliosX */
+.pair { display: grid; gap: 14px; font-family: var(--k-label-font, inherit); }
+.pairKey { display: flex; gap: 18px; font-size: 12px; font-weight: 600; color: var(--k-steel, #59646a); }
+.pairKey span { display: inline-flex; align-items: center; gap: 6px; }
+.pairKey i { width: 12px; height: 12px; border-radius: 3px; background: var(--pair-theirs, #d9893b); }
+.pairKey .pairOurs i { background: var(--k-acc, #0b6b51); }
+.pairRow {
+  display: grid; grid-template-columns: var(--chart-name, 170px) minmax(0, 1fr) 96px; align-items: center;
+  gap: 12px; padding-bottom: 14px; border-bottom: 1px solid var(--k-rule, #dcd8d0);
+}
+.pairRow:last-child { border-bottom: 0; padding-bottom: 0; }
+.pairName { font-size: 13px; font-weight: 650; color: var(--k-text, #2a3134); line-height: 1.25; }
+.pairBars { display: grid; gap: 5px; }
+.pairBar { display: flex; align-items: center; gap: 8px; height: 18px; }
+.pairBar i { display: block; height: 100%; min-width: 6px; border-radius: 3px; background: var(--pair-theirs, #d9893b); }
+.pairBar b { font-size: 12px; font-weight: 650; color: var(--pair-theirs-text, #8a4f16); white-space: nowrap; font-variant-numeric: tabular-nums; }
+.pairBar.pairOurs i { background: var(--k-acc, #0b6b51); }
+.pairBar.pairOurs b { color: var(--k-ink, #15191b); font-weight: 750; }
+.pairSave { font-size: 13px; font-weight: 750; color: var(--k-acc, #0b6b51); text-align: right; white-space: nowrap; font-variant-numeric: tabular-nums; }
+@media (max-width: 640px) {
+  .pairRow { grid-template-columns: minmax(0, 1fr) auto; row-gap: 8px; }
+  .pairName { grid-column: 1; }
+  .pairSave { grid-column: 2; grid-row: 1; }
+  .pairBars { grid-column: 1 / -1; }
+}
+
 /* elastic carousel */
 .elastic { margin-inline: calc(var(--gutter, 20px) * -1); }
 .elasticView { overflow: hidden; padding-inline: var(--gutter, 20px); }

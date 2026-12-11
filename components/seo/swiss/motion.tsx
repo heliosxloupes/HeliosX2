@@ -303,6 +303,52 @@ export function PriceChart({ rows, className, min = 1000, max = 3500 }: { rows: 
   )
 }
 
+type PairRow = { name: string; theirs: number; ours: number }
+const money = (v: number) => `$${v.toLocaleString('en-US')}`
+/** Their price vs the HeliosX price, one pair of bars per row, both from $0. */
+export function PairChart({ rows, brand, className }: { rows: PairRow[]; brand: string; className?: string }) {
+  const ref = useRef<HTMLDivElement>(null)
+  const inView = useInView(ref, { once: true, amount: 0.25 })
+  const reduce = useReducedMotion()
+  const max = Math.max(...rows.map((r) => Math.max(r.theirs, r.ours)))
+  const w = (v: number) => `calc(${((v / max) * 100).toFixed(2)}% * 0.8)`
+  const bar = (v: number, ours: boolean, delay: number) => (
+    <span className={`${k.pairBar} ${ours ? k.pairOurs : ''}`}>
+      <motion.i
+        style={{ width: w(v), transformOrigin: 'left center' }}
+        initial={reduce ? false : { scaleX: 0 }}
+        animate={inView ? { scaleX: 1 } : undefined}
+        transition={{ duration: 0.8, delay, ease: EASE }}
+      />
+      <motion.b
+        initial={reduce ? false : { opacity: 0 }}
+        animate={inView ? { opacity: 1 } : undefined}
+        transition={{ duration: 0.3, delay: delay + 0.6 }}
+      >
+        {money(v)}
+      </motion.b>
+    </span>
+  )
+  return (
+    <div ref={ref} className={`${k.pair} ${className ?? ''}`} aria-hidden="true">
+      <div className={k.pairKey}>
+        <span><i /> {brand}</span>
+        <span className={k.pairOurs}><i /> HeliosX</span>
+      </div>
+      {rows.map((r, i) => (
+        <div key={r.name} className={k.pairRow}>
+          <span className={k.pairName}>{r.name}</span>
+          <span className={k.pairBars}>
+            {bar(r.theirs, false, 0.1 + i * 0.07)}
+            {bar(r.ours, true, 0.2 + i * 0.07)}
+          </span>
+          <span className={k.pairSave}>{r.theirs > r.ours ? `Save ${money(r.theirs - r.ours)}` : ''}</span>
+        </div>
+      ))}
+    </div>
+  )
+}
+
 type WeightRow = { name: string; lo: number; hi: number; ours: boolean }
 export function WeightChart({ rows, className, min = 40, max = 90 }: { rows: WeightRow[]; className?: string; min?: number; max?: number }) {
   const ref = useRef<HTMLDivElement>(null)

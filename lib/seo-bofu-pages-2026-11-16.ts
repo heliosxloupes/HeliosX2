@@ -611,20 +611,20 @@ export const bofuPagesNov16: SeoLandingPage[] = [
     slug: 'surgical-loupes-uk',
     title: 'Surgical and Dental Loupes in the UK: Prices and Delivery',
     metaTitle: 'Surgical Loupes UK: Price Chart, VAT & Delivery | HeliosX',
-    description: `Custom surgical and dental loupes delivered to the UK from ${from('newton')} USD, shipping included. Import VAT, duty, delivery and warranty, with every price shown.`,
+    description: `Custom surgical and dental loupes delivered to the UK from ${from('newton')} USD, shipping included. Delivered duty paid: import VAT and duty are covered. Every price shown.`,
     heroKicker: 'Loupes UK',
     heroImage: { src: photo.apollo.src, alt: 'Surgical loupes UK: HeliosX Apollo ergonomic loupes', caption: `Apollo · From ${from('apollo')} USD` },
     primaryKeyword: 'surgical loupes uk',
     relatedKeywords: ['best surgical loupes uk', 'dental loupes uk', 'dental loupes uk prices', 'buy loupes uk'],
     audience: 'Surgeons, dentists, hygienists and trainees in the UK, including NHS clinicians',
     intro:
-      'HeliosX builds every pair to your measurements and ships to the UK, with standard shipping included in the price. Prices are in US dollars and your card converts them. Here is what each model costs, how import VAT and duty apply, and how delivery, returns and warranty work from the UK.',
-    answer: `HeliosX loupes cost ${from('newton')}–${top('medusa')} USD with shipping to the UK included. Goods over £135 pay import VAT (20%) and any customs duty at the border, usually collected by the carrier with a handling fee, per HMRC. ${leadTime}`,
+      'HeliosX builds every pair to your measurements and ships to the UK, with shipping, import VAT and duty included in the price (delivered duty paid). Prices are in US dollars and your card converts them. Here is what each model costs, how import VAT and duty are handled, and how delivery, returns and warranty work from the UK.',
+    answer: `HeliosX loupes cost ${from('newton')}–${top('medusa')} USD with shipping to the UK included. Orders ship delivered duty paid (DDP), so the 20% import VAT and any customs duty are covered by HeliosX and nothing is due at the door. ${leadTime}`,
     why: {
       title: 'Why the landed cost matters in the UK',
       body: [
-        'UK clinicians often buy loupes through dealers or at course stands. Buying direct can cost less, but only if you know the landed total: price, exchange rate, import VAT and the carrier’s handling fee.',
-        'This page shows every price in US dollars and how VAT at import works, so you can work out the total before you order.',
+        'UK clinicians often buy loupes through dealers or at course stands. Buying direct can cost less, and with HeliosX the landed total is the price you see: shipping, import VAT and duty are included.',
+        'This page shows every price in US dollars and what is included, so you know the total before you order.',
       ],
     },
     tierChart: { title: 'Loupes price chart for UK buyers', lead: 'Prices in USD, shipping to the UK included. Tap a model to jump to it.', scale: priceScale, tiers: priceTiers(allModels) },
@@ -634,11 +634,11 @@ export const bofuPagesNov16: SeoLandingPage[] = [
       rows: [
         ['Loupes', 'Published USD price; your card converts to GBP', `${from('newton')}–${top('medusa')} USD`],
         ['Shipping', 'Standard shipping included', 'Included'],
-        ['Import VAT', 'Charged at the border on goods over £135', '20%'],
-        ['Customs duty and handling', 'Assessed at import; the carrier may add a handling fee', 'Depends on the goods'],
+        ['Import VAT (20%)', 'Covered by HeliosX: orders ship delivered duty paid (DDP)', 'Included'],
+        ['Customs duty and handling', 'Covered by HeliosX; nothing to pay on delivery', 'Included'],
         ['Prescription lenses', 'Optional', `${usd(PRESCRIPTION_PRICE)} USD`],
       ],
-      note: `Import VAT and duty: HM Revenue & Customs, goods sent from abroad. Your card issuer sets the exchange rate and any foreign transaction fee. ${checked}`,
+      note: `Your card issuer sets the exchange rate and any foreign transaction fee. ${checked}`,
     },
     quickPicks: {
       title: 'Quick picks: which pair for UK practice?',
@@ -662,13 +662,13 @@ export const bofuPagesNov16: SeoLandingPage[] = [
     tips: {
       title: 'Tips for buying loupes from overseas in the UK',
       items: [
-        { title: 'Budget for import VAT.', body: 'Add 20% VAT on top of the converted price, plus any duty and handling fee.' },
-        { title: 'Ship loupes and light together.', body: 'One order means one import and one handling fee.' },
+        { title: 'Nothing to pay at the door.', body: 'Orders ship delivered duty paid (DDP): import VAT and duty are covered, so the converted price is your total.' },
+        { title: 'Ship loupes and light together.', body: 'One order, one delivery, and the light bundle discount.' },
         { title: 'Check your card’s foreign transaction fee.', body: 'Prices are in USD; your card issuer sets the rate.' },
         { title: 'Measure before you order.', body: 'Guide: /measurements.' },
       ],
     },
-    proofPoints: ['Ships to the UK, shipping included', 'Every price published', 'Lifetime warranty in the UK', `${TRAINEE_PERCENT_OFF}% off for verified trainees`],
+    proofPoints: ['Ships to the UK, shipping and import VAT included', 'Every price published', 'Lifetime warranty in the UK', `${TRAINEE_PERCENT_OFF}% off for verified trainees`],
     sections: [
       section('Delivery to the UK', `${leadTime} You receive tracking by email when it ships; see /shipping and /surgical-loupes-international-shipping.`),
       section('Returns and warranty from the UK', `${returns} The limited lifetime warranty runs from the delivery date, wherever you are.`),
@@ -676,12 +676,12 @@ export const bofuPagesNov16: SeoLandingPage[] = [
     recommendedProducts: ['Galileo', 'Apollo', 'Kepler'],
     faqs: [
       faq('Does HeliosX ship loupes to the UK?', 'Yes, with standard shipping included in the listed USD price.'),
-      faq('Do I pay VAT on loupes ordered from abroad?', 'Yes. Goods over £135 pay 20% import VAT plus any customs duty at the border, per HMRC, usually collected by the carrier.'),
+      faq('Do I pay import VAT on HeliosX loupes?', 'No. Orders ship delivered duty paid (DDP), so the 20% import VAT and any customs duty are covered by HeliosX. Nothing is due when your loupes arrive.'),
       faq('What are the best surgical loupes in the UK?', `Match the loupe to your work: Galileo (${range('galileo')} USD) for general work, Kepler for 4x–6x, Apollo or Medusa for posture. Brands compared: /best-surgical-loupe-brands.`),
       faq('Is the warranty valid in the UK?', 'Yes. The limited lifetime warranty runs from the delivery date, wherever you are.'),
     ],
     datePublished: published,
-    dateModified: published,
+    dateModified: '2026-12-10',
   },
 
   // 8. LumaDent loupes price.

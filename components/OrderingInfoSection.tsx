@@ -1,321 +1,312 @@
 'use client'
 
-import { motion, useInView } from 'framer-motion'
-import { useRef } from 'react'
-import { useCarouselDots } from '@/components/useCarouselDots'
+import React, { useState } from 'react'
+import { motion } from 'framer-motion'
 
 type OrderingStep = {
   number: string
-  kicker: string
+  spineLabel: string
+  badge: string
   title: string
   body: string
   bullets: string[]
-  note?: string
-  accent: {
-    rgb: string
-    text: string
-    border: string
-    dot: string
-    glow: string
-  }
+  footnote: string
 }
 
 const steps: OrderingStep[] = [
   {
     number: '01',
-    kicker: 'Configure',
-    title: 'Choose your system and magnification',
-    body: 'Start on the product page. Pick the HeliosX system that matches your work, choose your frame style, and select the magnification that fits the procedures you do most often.',
+    spineLabel: 'Configure',
+    badge: 'Step 01 · Configure',
+    title: 'Choose your system & magnification',
+    body: 'Pick the HeliosX system that matches your specialty, select your frame style, and choose the magnification suited to the procedures you perform most.',
     bullets: [
-      '2.5x – 3.5x for general practice and training use',
-      'Higher magnification for fine, focused work',
-      'You can always discuss changes with us before we build',
+      '2.5x – 3.5x for general practice and training',
+      '4.0x – 8.5x for fine surgical and micro work',
+      'Adjust frame or magnification anytime before build',
     ],
-    accent: {
-      rgb: '52, 211, 153',
-      text: 'text-emerald-200',
-      border: 'border-emerald-300/30',
-      dot: 'bg-emerald-300',
-      glow: 'shadow-[0_0_40px_-12px_rgba(52,211,153,0.55)]',
-    },
+    footnote: 'Direct pricing published upfront — no rep quotes required.',
   },
   {
     number: '02',
-    kicker: 'Checkout',
-    title: 'Secure checkout, then a fit request email',
-    body: 'Complete checkout on our encrypted payment page. Once your order is placed, you will receive an email with simple instructions to submit:',
+    spineLabel: 'Checkout',
+    badge: 'Step 02 · Checkout',
+    title: 'Secure checkout, then fit confirmation',
+    body: 'Complete checkout on our encrypted payment page. Immediately after your order, we email simple instructions to submit your measurements:',
     bullets: [
       'Pupillary distance (PD)',
       'Preferred working distance (approximate is okay)',
-      'Optional prescription details if you use Rx lenses',
+      'Optional prescription details for Rx lenses',
     ],
-    note: 'If you do not know your PD or working distance, we guide you through measuring it or using a phone-based tool — no special equipment required.',
-    accent: {
-      rgb: '125, 211, 252',
-      text: 'text-sky-200',
-      border: 'border-sky-300/30',
-      dot: 'bg-sky-300',
-      glow: 'shadow-[0_0_40px_-12px_rgba(125,211,252,0.55)]',
-    },
+    footnote: 'No PD or working distance yet? We guide you with a simple phone tool.',
   },
   {
     number: '03',
-    kicker: 'Build & ship',
-    title: 'We build your loupes, then ship to you',
-    body: 'Once we receive and confirm your measurements, your loupes move into production. We verify alignment, optics, and ergonomics before they leave the lab.',
+    spineLabel: 'Verification & Shipping',
+    badge: 'Step 03 · Verification & Shipping',
+    title: 'Verification, build, and shipping',
+    body: 'Once your measurements are confirmed, your loupes enter production. We verify optical alignment, clarity, and ergonomics in-lab before shipping.',
     bullets: [
-      'Your card is charged at checkout, but build starts after fit confirmation',
-      'You will receive status updates as your order progresses',
-      'If something looks off with your measurements, we reach out before shipping',
+      'Production begins only after your fit is confirmed',
+      'Status updates sent at each build milestone',
+      'We reach out immediately if any measurement looks off',
     ],
-    accent: {
-      rgb: '253, 186, 116',
-      text: 'text-amber-200',
-      border: 'border-amber-300/30',
-      dot: 'bg-amber-300',
-      glow: 'shadow-[0_0_40px_-12px_rgba(253,186,116,0.55)]',
-    },
+    footnote: 'Every pair ships lab-verified in a custom protective case.',
   },
 ]
 
-const fadeUp = {
-  hidden: { opacity: 0, y: 28 },
-  visible: { opacity: 1, y: 0 },
-}
-
-const headerContainer = {
-  hidden: {},
-  visible: {
-    transition: {
-      staggerChildren: 0.12,
-      delayChildren: 0.05,
-    },
-  },
-}
-
-const stepsContainer = {
-  hidden: {},
-  visible: {
-    transition: {
-      staggerChildren: 0.18,
-      delayChildren: 0.25,
-    },
-  },
-}
-
-function StepCard({ step, index }: { step: OrderingStep; index: number }) {
-  return (
-    <motion.article
-      variants={fadeUp}
-      transition={{ duration: 0.78, ease: [0.16, 1, 0.3, 1] }}
-      whileHover={{ y: -6 }}
-      className={`group relative flex h-full shrink-0 basis-[85%] snap-center flex-col overflow-hidden rounded-[28px] border border-white/10 bg-[#050b16]/85 p-7 backdrop-blur-sm transition-colors duration-500 hover:border-white/25 sm:basis-[62%] md:basis-auto md:shrink md:p-8 ${step.accent.glow}`}
-    >
-      {/* Ambient gradient wash, tinted to step accent */}
-      <div
-        className="pointer-events-none absolute inset-0 opacity-50 transition-opacity duration-500 group-hover:opacity-100"
-        style={{
-          background: `radial-gradient(120% 80% at 0% 0%, rgba(${step.accent.rgb}, 0.16), transparent 55%), radial-gradient(80% 80% at 100% 100%, rgba(${step.accent.rgb}, 0.08), transparent 60%)`,
-        }}
-      />
-
-      {/* Watermark step number */}
-      <motion.span
-        aria-hidden="true"
-        initial={{ opacity: 0, scale: 0.92 }}
-        whileInView={{ opacity: 1, scale: 1 }}
-        viewport={{ once: true, amount: 0.4 }}
-        transition={{ duration: 1, delay: 0.15 * index, ease: [0.16, 1, 0.3, 1] }}
-        className={`pointer-events-none absolute -right-2 -top-4 select-none text-[4rem] font-bold leading-none tracking-tight ${step.accent.text} opacity-[0.08] md:text-[5rem]`}
-      >
-        {step.number}
-      </motion.span>
-
-      <div className="relative flex flex-1 flex-col">
-        <div className="flex items-center gap-3">
-          <span
-            className={`flex h-9 w-9 items-center justify-center rounded-full border ${step.accent.border} bg-black/45 text-xs font-semibold ${step.accent.text}`}
-            style={{
-              boxShadow: `0 0 18px -6px rgba(${step.accent.rgb}, 0.6)`,
-            }}
-          >
-            {step.number}
-          </span>
-          <p className={`text-[11px] font-semibold uppercase tracking-[0.28em] ${step.accent.text}`}>
-            {step.kicker}
-          </p>
-        </div>
-
-        <h3 className="mt-6 text-xl font-semibold leading-tight text-white md:text-2xl">
-          {step.title}
-        </h3>
-
-        <p className="mt-4 text-sm leading-7 text-neutral-300 md:text-[15px]">
-          {step.body}
-        </p>
-
-        <ul className="mt-6 space-y-3 text-sm leading-6 text-neutral-300">
-          {step.bullets.map((bullet) => (
-            <li key={bullet} className="flex items-start gap-3">
-              <span
-                className={`mt-[9px] inline-block h-1.5 w-1.5 shrink-0 rounded-full ${step.accent.dot}`}
-                style={{ boxShadow: `0 0 8px rgba(${step.accent.rgb}, 0.6)` }}
-              />
-              <span>{bullet}</span>
-            </li>
-          ))}
-        </ul>
-
-        {step.note ? (
-          <p className="mt-6 border-t border-white/10 pt-5 text-xs leading-6 text-neutral-400">
-            {step.note}
-          </p>
-        ) : null}
-
-        {/* Bottom accent rail */}
-        <div className="relative mt-auto pt-8">
-          <div className="h-px w-full overflow-hidden bg-white/5">
-            <motion.div
-              initial={{ scaleX: 0 }}
-              whileInView={{ scaleX: 1 }}
-              viewport={{ once: true, amount: 0.6 }}
-              transition={{
-                duration: 1.1,
-                delay: 0.35 + 0.18 * index,
-                ease: [0.16, 1, 0.3, 1],
-              }}
-              style={{
-                transformOrigin: 'left',
-                background: `linear-gradient(90deg, rgba(${step.accent.rgb}, 0) 0%, rgba(${step.accent.rgb}, 0.85) 50%, rgba(${step.accent.rgb}, 0) 100%)`,
-              }}
-              className="h-full w-full"
-            />
-          </div>
-        </div>
-      </div>
-    </motion.article>
-  )
-}
-
-function OrderingInfoSection() {
-  const sectionRef = useRef<HTMLElement>(null)
-  const headerInView = useInView(sectionRef, { once: true, amount: 0.2 })
-  const { scrollerRef, activeIndex, scrollToIndex } =
-    useCarouselDots<HTMLDivElement>(steps.length)
+export default function OrderingInfoSection() {
+  const [activeIndex, setActiveIndex] = useState<number>(0)
 
   return (
     <section
-      ref={sectionRef}
-      className="relative overflow-hidden border-t border-white/10"
+      aria-labelledby="ordering-heading"
+      className="relative border-t border-white/10 bg-transparent"
     >
-      {/* Ambient orbs */}
-      <div className="pointer-events-none absolute -top-32 left-[12%] h-[420px] w-[420px] rounded-full bg-emerald-500/[0.06] blur-3xl" />
-      <div className="pointer-events-none absolute bottom-0 right-[8%] h-[480px] w-[480px] rounded-full bg-sky-500/[0.06] blur-3xl" />
-      <div className="pointer-events-none absolute top-1/2 left-1/2 h-[280px] w-[280px] -translate-x-1/2 -translate-y-1/2 rounded-full bg-amber-500/[0.04] blur-3xl" />
-
-      <div className="relative mx-auto max-w-[1180px] px-5 py-24 md:px-12 md:py-32">
-        {/* Header */}
+      <div className="mx-auto max-w-6xl px-4 py-16 md:px-8 md:py-24">
+        {/* Clean editorial header */}
         <motion.div
-          initial="hidden"
-          animate={headerInView ? 'visible' : 'hidden'}
-          variants={headerContainer}
-          className="mb-16 max-w-3xl md:mb-20"
-        >
-          <motion.div
-            variants={fadeUp}
-            transition={{ duration: 0.7, ease: [0.16, 1, 0.3, 1] }}
-            className="flex items-center gap-3"
-          >
-            <span className="h-px w-10 bg-gradient-to-r from-emerald-300/70 to-transparent" />
-            <p className="text-[11px] font-semibold uppercase tracking-[0.28em] text-emerald-200/80">
-              Ordering information
-            </p>
-          </motion.div>
-
-          <motion.h2
-            variants={fadeUp}
-            transition={{ duration: 0.78, ease: [0.16, 1, 0.3, 1] }}
-            className="mt-5 text-3xl font-semibold leading-[1.05] text-white md:text-5xl"
-          >
-            How HeliosX ordering works.
-          </motion.h2>
-
-          <motion.p
-            variants={fadeUp}
-            transition={{ duration: 0.78, ease: [0.16, 1, 0.3, 1] }}
-            className="mt-6 max-w-2xl text-base leading-8 text-neutral-300 md:text-[17px]"
-          >
-            We separate two things: choosing your system and magnification, and dialing in your fit
-            (PD, working distance, and optional prescription). You can place your order first — your
-            loupes do not go into production until your measurements are confirmed.
-          </motion.p>
-        </motion.div>
-
-        {/* Steps */}
-        <motion.div
-          ref={scrollerRef}
-          initial="hidden"
-          animate={headerInView ? 'visible' : 'hidden'}
-          variants={stepsContainer}
-          className="-mx-5 flex snap-x snap-mandatory gap-5 overflow-x-auto px-5 pb-4 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden md:mx-0 md:grid md:grid-cols-3 md:gap-7 md:overflow-visible md:px-0 md:pb-0"
-        >
-          {steps.map((step, index) => (
-            <StepCard key={step.number} step={step} index={index} />
-          ))}
-        </motion.div>
-
-        {/* Mobile pagination dots */}
-        <div className="mt-5 flex justify-center gap-2 md:hidden">
-          {steps.map((step, i) => (
-            <button
-              key={step.number}
-              type="button"
-              aria-label={`Go to step ${step.number}: ${step.kicker}`}
-              onClick={() => scrollToIndex(i)}
-              className={`h-1.5 rounded-full transition-all duration-300 ${
-                i === activeIndex ? 'w-5 bg-white' : 'w-1.5 bg-white/30'
-              }`}
-            />
-          ))}
-        </div>
-
-        {/* PD and Rx callout */}
-        <motion.div
-          initial={{ opacity: 0, y: 24 }}
+          initial={{ opacity: 0, y: 18 }}
           whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, amount: 0.4 }}
-          transition={{ duration: 0.9, delay: 0.2, ease: [0.16, 1, 0.3, 1] }}
-          className="relative mt-14 overflow-hidden rounded-[28px] border border-sky-300/25 bg-gradient-to-br from-sky-500/[0.08] via-emerald-500/[0.05] to-transparent p-7 backdrop-blur-sm md:mt-20 md:p-9"
+          viewport={{ once: true, amount: 0.25 }}
+          transition={{ duration: 0.65, ease: [0.16, 1, 0.3, 1] }}
+          className="flex flex-col gap-3 md:flex-row md:items-end md:justify-between"
         >
-          <div className="pointer-events-none absolute inset-0 opacity-70">
-            <div className="absolute inset-0 bg-[radial-gradient(circle_at_top_left,rgba(125,211,252,0.12),transparent_50%)]" />
-            <div className="absolute inset-0 bg-[radial-gradient(circle_at_bottom_right,rgba(52,211,153,0.08),transparent_55%)]" />
+          <div>
+            <p className="text-[11px] font-semibold uppercase tracking-[0.26em] text-emerald-200/80">
+              Ordering process
+            </p>
+            <h2
+              id="ordering-heading"
+              className="mt-3 max-w-2xl text-2xl font-semibold leading-tight text-white md:text-4xl"
+            >
+              How HeliosX ordering works.
+            </h2>
           </div>
 
-          <div className="relative flex flex-col gap-6 md:flex-row md:items-start md:gap-10">
-            <div className="md:w-[34%]">
-              <div className="flex items-center gap-3">
-                <span className="h-px w-8 bg-gradient-to-r from-sky-300/80 to-transparent" />
-                <p className="text-[11px] font-semibold uppercase tracking-[0.28em] text-sky-200">
+          <p className="max-w-md text-sm leading-6 text-neutral-400">
+            Order first, dial in your fit step by step. Your loupes never enter production until
+            your measurements are confirmed.
+          </p>
+        </motion.div>
+
+        {/* Desktop & Tablet: Clean typographic vertical accordion (no distracting images) */}
+        <motion.div
+          initial={{ opacity: 0, y: 20 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, amount: 0.15 }}
+          transition={{ duration: 0.7, delay: 0.08, ease: [0.16, 1, 0.3, 1] }}
+          className="mt-10"
+        >
+          <ol
+            className="hidden md:flex h-[390px] lg:h-[410px] w-full gap-3"
+            aria-label="HeliosX ordering steps"
+          >
+            {steps.map((step, idx) => {
+              const isActive = activeIndex === idx
+
+              return (
+                <li
+                  key={step.number}
+                  onMouseEnter={() => setActiveIndex(idx)}
+                  onClick={() => setActiveIndex(idx)}
+                  onFocus={() => setActiveIndex(idx)}
+                  tabIndex={0}
+                  onKeyDown={(e) => {
+                    if (e.key === 'Enter' || e.key === ' ') {
+                      e.preventDefault()
+                      setActiveIndex(idx)
+                    }
+                  }}
+                  aria-expanded={isActive}
+                  style={{
+                    flexGrow: isActive ? 3.2 : 1,
+                    flexBasis: '0%',
+                  }}
+                  className={`group relative h-full min-w-0 cursor-pointer overflow-hidden rounded-[24px] border backdrop-blur-md transition-[flex-grow,border-color,background-color,box-shadow] duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] focus:outline-none focus-visible:ring-2 focus-visible:ring-emerald-300/70 motion-reduce:transition-none ${
+                    isActive
+                      ? 'border-white/25 bg-[#090e17]/95 shadow-[0_24px_60px_-20px_rgba(0,0,0,0.85)]'
+                      : 'border-white/10 bg-[#06090f]/75 hover:border-white/20 hover:bg-[#080d16]/90'
+                  }`}
+                >
+                  {/* Whisper-quiet top-right glass sheen on active card */}
+                  <div
+                    aria-hidden="true"
+                    className={`pointer-events-none absolute inset-0 transition-opacity duration-500 ${
+                      isActive ? 'opacity-100' : 'opacity-0'
+                    }`}
+                    style={{
+                      background:
+                        'radial-gradient(75% 65% at 100% 0%, rgba(110,231,183,0.08), transparent 65%), radial-gradient(60% 60% at 0% 100%, rgba(148,163,184,0.05), transparent 65%)',
+                    }}
+                  />
+
+                  {/* Crisp 1px top lip highlight */}
+                  <div
+                    aria-hidden="true"
+                    className={`pointer-events-none absolute inset-x-0 top-0 h-px transition-opacity duration-500 ${
+                      isActive
+                        ? 'bg-gradient-to-r from-transparent via-emerald-300/60 to-transparent opacity-100'
+                        : 'bg-gradient-to-r from-transparent via-white/15 to-transparent opacity-60'
+                    }`}
+                  />
+
+                  {/* COLLAPSED VERTICAL BLADE (larger, clean typographic spine) */}
+                  <div
+                    aria-hidden={isActive}
+                    className={`pointer-events-none absolute inset-0 flex flex-col items-center justify-between py-7 transition-all duration-300 ${
+                      isActive ? 'opacity-0 scale-95' : 'opacity-100 scale-100 delay-150'
+                    }`}
+                  >
+                    <span className="font-mono text-xs font-medium tracking-[0.2em] text-neutral-500 transition-colors duration-300 group-hover:text-emerald-300">
+                      {step.number}
+                    </span>
+
+                    <div className="flex flex-col items-center gap-4">
+                      <span
+                        className="whitespace-nowrap text-xl font-medium tracking-[-0.01em] text-white/85 transition-colors duration-300 group-hover:text-white lg:text-[22px]"
+                        style={{
+                          writingMode: 'vertical-rl',
+                          transform: 'rotate(180deg)',
+                        }}
+                      >
+                        {step.spineLabel}
+                      </span>
+                      <span className="h-5 w-px bg-white/20 transition-colors duration-300 group-hover:bg-emerald-300/70" />
+                    </div>
+                  </div>
+
+                  {/* EXPANDED STEP PANEL (fixed min-width avoids text reflow during expansion) */}
+                  <div
+                    className={`absolute inset-0 flex flex-col justify-between p-7 lg:p-9 transition-all duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] ${
+                      isActive
+                        ? 'opacity-100 translate-y-0 delay-150'
+                        : 'pointer-events-none opacity-0 translate-y-2 duration-200'
+                    }`}
+                  >
+                    {/* Top metadata row */}
+                    <div className="flex items-center justify-between gap-3">
+                      <span className="inline-flex items-center gap-2.5 font-mono text-[11px] font-medium uppercase tracking-[0.22em] text-emerald-200/90">
+                        <span className="text-neutral-500">{step.number}</span>
+                        <span className="h-3 w-px bg-white/15" />
+                        <span>{step.spineLabel}</span>
+                      </span>
+                      <span className="font-mono text-[11px] tracking-[0.18em] text-neutral-500">
+                        {step.number} / 03
+                      </span>
+                    </div>
+
+                    {/* Core step content */}
+                    <div className="w-[min(540px,100%)] min-w-[340px] space-y-4">
+                      <h3 className="text-2xl font-semibold leading-tight tracking-[-0.02em] text-white lg:text-[28px]">
+                        {step.title}
+                      </h3>
+
+                      <p className="max-w-lg text-sm leading-6 text-neutral-300">
+                        {step.body}
+                      </p>
+
+                      <ul className="space-y-2 border-t border-white/10 pt-4 text-[13px] leading-5 text-neutral-200">
+                        {step.bullets.map((bullet) => (
+                          <li key={bullet} className="flex items-start gap-2.5">
+                            <span
+                              aria-hidden="true"
+                              className="mt-[9px] h-px w-2.5 shrink-0 bg-emerald-300/80"
+                            />
+                            <span>{bullet}</span>
+                          </li>
+                        ))}
+                      </ul>
+                    </div>
+
+                    {/* Subtle footnote */}
+                    <p className="w-[min(540px,100%)] min-w-[340px] text-xs text-neutral-500">
+                      {step.footnote}
+                    </p>
+                  </div>
+                </li>
+              )
+            })}
+          </ol>
+
+          {/* Mobile: Clean stacked tap-to-expand typographic accordion */}
+          <ol className="flex flex-col gap-3 md:hidden" aria-label="HeliosX ordering steps">
+            {steps.map((step, idx) => {
+              const isActive = activeIndex === idx
+
+              return (
+                <li
+                  key={step.number}
+                  onClick={() => setActiveIndex(idx)}
+                  className={`relative cursor-pointer overflow-hidden rounded-2xl border backdrop-blur-md transition-all duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] ${
+                    isActive
+                      ? 'border-white/25 bg-[#090e17]/95 p-6'
+                      : 'border-white/10 bg-[#06090f]/75 px-5 py-5'
+                  }`}
+                >
+                  <div className="flex items-center justify-between gap-3">
+                    <div className="flex items-baseline gap-3">
+                      <span
+                        className={`font-mono text-xs tracking-[0.18em] transition-colors ${
+                          isActive ? 'text-emerald-300' : 'text-neutral-500'
+                        }`}
+                      >
+                        {step.number}
+                      </span>
+                      <span className="text-lg font-medium tracking-[-0.01em] text-white">
+                        {step.spineLabel}
+                      </span>
+                    </div>
+                    <span className="font-mono text-[10px] uppercase tracking-[0.2em] text-neutral-500">
+                      {isActive ? '03' === step.number ? '03 / 03' : `${step.number} / 03` : '+'}
+                    </span>
+                  </div>
+
+                  {isActive && (
+                    <div className="mt-4 space-y-3 border-t border-white/10 pt-4">
+                      <h3 className="text-lg font-semibold leading-snug text-white">
+                        {step.title}
+                      </h3>
+                      <p className="text-xs leading-6 text-neutral-300">{step.body}</p>
+                      <ul className="space-y-1.5 pt-1 text-xs text-neutral-200">
+                        {step.bullets.map((bullet) => (
+                          <li key={bullet} className="flex items-start gap-2">
+                            <span
+                              aria-hidden="true"
+                              className="mt-[7px] h-px w-2 shrink-0 bg-emerald-300/80"
+                            />
+                            <span>{bullet}</span>
+                          </li>
+                        ))}
+                      </ul>
+                      <p className="pt-1 text-[11px] text-neutral-500">{step.footnote}</p>
+                    </div>
+                  )}
+                </li>
+              )
+            })}
+          </ol>
+
+          {/* Quiet PD & Rx reassurance strip underneath */}
+          <div className="mt-4 rounded-2xl border border-white/10 bg-[#06090f]/75 px-6 py-5 backdrop-blur-md md:px-7">
+            <div className="flex flex-col gap-2 md:flex-row md:items-center md:justify-between md:gap-8">
+              <div className="shrink-0">
+                <p className="font-mono text-[10px] font-medium uppercase tracking-[0.24em] text-emerald-200/80">
                   PD &amp; prescription workflow
                 </p>
+                <p className="mt-1 text-sm font-medium text-white md:text-base">
+                  Order first. We handle the fit, step by step.
+                </p>
               </div>
-              <p className="mt-4 text-lg font-semibold leading-snug text-white md:text-xl">
-                Order first. We handle the fit, step by step.
+              <p className="max-w-xl text-xs leading-6 text-neutral-400 md:text-sm">
+                You do not need your PD or Rx ready to explore frames and magnification. Place your
+                order, and we walk you through measurements via email with a final double-check
+                before your HeliosX system is built.
               </p>
             </div>
-
-            <p className="text-sm leading-8 text-neutral-200 md:flex-1 md:text-[15px]">
-              You do not need your PD or Rx ready to explore frames and magnification. Place your
-              order, and we handle the fit process step-by-step via email. No guessing, no pressure
-              — just clear instructions and a final double-check before your HeliosX system is
-              built.
-            </p>
           </div>
         </motion.div>
       </div>
     </section>
   )
 }
-
-export default OrderingInfoSection

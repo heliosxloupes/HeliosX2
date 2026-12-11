@@ -19,6 +19,8 @@ import LazyVideo from "@/components/LazyVideo";
 import MobileHomeExperience from "@/components/home/MobileHomeExperience";
 import LightsBackdrop from "@/components/lights/LightsBackdrop";
 import SpecialtySection from "@/components/home/SpecialtySection";
+import HeroDepthStage from "@/components/home/HeroDepthStage";
+import LineupAccordion from "@/components/home/LineupAccordion";
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -197,6 +199,7 @@ const lineupCards = [
     positioning: 'Ergonomic prismatic with adjustable working distance — 3.0x to 8.5x.',
     priceFrom: 1695,
     badge: 'Prismatic Ergonomics',
+    objectPosition: 'object-center',
   },
   {
     slug: 'apollo',
@@ -205,6 +208,7 @@ const lineupCards = [
     positioning: 'Ergonomic prismatic, fixed working distance — 3.0x to 6.0x.',
     priceFrom: 1695,
     badge: 'Prismatic Ergonomics',
+    objectPosition: 'object-[52%_38%]',
   },
   {
     slug: 'galileo',
@@ -213,6 +217,7 @@ const lineupCards = [
     positioning: 'Lightweight affordable daily-use Galilean — 2.5x to 3.5x.',
     priceFrom: 795,
     badge: 'Universal',
+    objectPosition: 'object-[50%_22%]',
   },
   {
     slug: 'kepler',
@@ -221,6 +226,7 @@ const lineupCards = [
     positioning: 'High-magnification surgical and microsurgery — 4.0x to 6.0x.',
     priceFrom: 1195,
     badge: 'Microsurgery',
+    objectPosition: 'object-[46%_25%]',
   },
   {
     slug: 'newton',
@@ -229,6 +235,7 @@ const lineupCards = [
     positioning: 'Ultra-light long-day comfort — 2.5x to 3.5x.',
     priceFrom: 695,
     badge: 'Everyday',
+    objectPosition: 'object-[50%_22%]',
   },
 ] as const
 
@@ -257,41 +264,7 @@ function LineupSection() {
           </p>
         </div>
 
-        <ul className="mt-10 grid gap-4 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-5">
-          {lineupCards.map((card) => (
-            <li key={card.slug}>
-              <Link
-                href={`/product/${card.slug}`}
-                className="group flex h-full flex-col overflow-hidden rounded-2xl border border-white/10 bg-neutral-950/70 transition hover:border-emerald-300/40 hover:bg-neutral-900"
-              >
-                <div className="relative aspect-[4/3] overflow-hidden">
-                  <Image
-                    src={card.image}
-                    alt={`${card.name} loupes — ${card.positioning}`}
-                    fill
-                    sizes="(min-width: 1024px) 18vw, (min-width: 640px) 45vw, 90vw"
-                    className="object-cover transition group-hover:scale-105"
-                  />
-                  <span className="absolute left-3 top-3 rounded-full border border-emerald-300/30 bg-black/55 px-2.5 py-1 text-[10px] font-semibold uppercase tracking-[0.18em] text-emerald-200 backdrop-blur">
-                    {card.badge}
-                  </span>
-                </div>
-                <div className="flex flex-1 flex-col gap-3 p-4">
-                  <div className="flex items-baseline justify-between gap-2">
-                    <h3 className="text-base font-semibold text-white">{card.name}</h3>
-                    <span className="text-sm font-semibold text-emerald-200">
-                      ${card.priceFrom}+
-                    </span>
-                  </div>
-                  <p className="text-xs leading-5 text-neutral-300">{card.positioning}</p>
-                  <span className="mt-auto text-xs font-semibold text-emerald-200 group-hover:text-white">
-                    View {card.name} →
-                  </span>
-                </div>
-              </Link>
-            </li>
-          ))}
-        </ul>
+        <LineupAccordion cards={lineupCards} />
       </div>
     </section>
   )
@@ -300,62 +273,15 @@ function LineupSection() {
 // ── Hero ──────────────────────────────────────────────────────────────────────
 
 function HeroSection() {
-  const heroWrapperRef = useRef<HTMLDivElement | null>(null);
-  const [cursorPos, setCursorPos] = useState({ x: 0, y: 0 });
-
-  const { scrollYProgress } = useScroll({
-    target: heroWrapperRef,
-    offset: ["start start", "end start"],
-  });
-
-  const heroScale = useTransform(scrollYProgress, [0, 1], [1, 0.96]);
-  const heroOpacity = useTransform(scrollYProgress, [0, 1], [1, 0.8]);
-
   return (
-    <section id="top" className="relative overflow-hidden bg-transparent">
-      <div
-        ref={heroWrapperRef}
-        className="relative flex min-h-[86svh] md:min-h-[100svh] items-end justify-center"
+    <HeroDepthStage>
+      {/* Content */}
+      <motion.div
+        className="relative z-10 flex min-h-[86svh] md:min-h-[100svh] flex-col justify-end px-5 pb-6 pt-20 md:px-12 md:pb-12 md:pt-32"
+        initial="hidden"
+        animate="visible"
+        variants={staggerChildren}
       >
-        <motion.div
-          style={{ scale: heroScale, opacity: heroOpacity }}
-          className="relative min-h-[86svh] md:min-h-[100svh] w-full overflow-hidden"
-          onMouseMove={(e) => {
-            const rect = e.currentTarget.getBoundingClientRect();
-            setCursorPos({ x: e.clientX - rect.left, y: e.clientY - rect.top });
-          }}
-        >
-          {/* Cursor-tracking light */}
-          <div
-            className="pointer-events-none absolute inset-0 z-[1]"
-            style={{
-              background: `radial-gradient(340px at ${cursorPos.x}px ${cursorPos.y}px, rgba(255,255,255,0.13), transparent 70%)`,
-              mixBlendMode: "screen",
-            }}
-          />
-
-          {/* Hero image */}
-          <div className="absolute inset-0">
-            <Image
-              src="/Apollo/Apollo3xFemale2.png"
-              alt="Surgeon wearing HeliosX loupes in the OR"
-              fill
-              priority
-              className="object-cover"
-            />
-          </div>
-
-          {/* Dark overlays */}
-          <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_top_right,rgba(53,140,127,0.22),transparent_24%),linear-gradient(110deg,rgba(0,0,0,0.9)_14%,rgba(0,0,0,0.56)_46%,rgba(0,0,0,0.2)_72%,rgba(0,0,0,0.72)_100%)]" />
-          <div className="pointer-events-none absolute inset-x-0 bottom-0 h-56 bg-gradient-to-t from-black via-black/70 to-transparent" />
-
-          {/* Content */}
-          <motion.div
-            className="relative z-10 flex min-h-[86svh] md:min-h-[100svh] flex-col justify-end px-5 pb-6 pt-20 md:px-12 md:pb-12 md:pt-32"
-            initial="hidden"
-            animate="visible"
-            variants={staggerChildren}
-          >
             <div className="grid gap-10 md:grid-cols-[minmax(0,1.1fr),minmax(260px,0.52fr)] md:items-end">
 
               {/* Left - headline block */}
@@ -484,9 +410,7 @@ function HeroSection() {
               </div>
             </div>
           </motion.div>
-        </motion.div>
-      </div>
-    </section>
+    </HeroDepthStage>
   );
 }
 

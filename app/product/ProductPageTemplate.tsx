@@ -266,27 +266,27 @@ export const newtonFrameConfigs: FrameConfig[] = [
   {
     id: 'H1Black',
     label: 'H1',
-    baseImage: '/Frames/H1Black.png',
-    colors: [{ name: 'Black', value: 'black', image: '/Frames/H1Black.png' }],
+    baseImage: '/Frames/H1Black-v2.png',
+    colors: [{ name: 'Black', value: 'black', image: '/Frames/H1Black-v2.png' }],
   },
   {
     id: 'H1Blue',
     label: 'H1',
-    baseImage: '/Frames/H1Blue.png',
-    colors: [{ name: 'Blue', value: 'blue', image: '/Frames/H1Blue.png' }],
+    baseImage: '/Frames/H1Blue-v2.png',
+    colors: [{ name: 'Blue', value: 'blue', image: '/Frames/H1Blue-v2.png' }],
   },
   {
     id: 'H1Red',
     label: 'H1',
-    baseImage: '/Frames/H1Red.png',
-    colors: [{ name: 'Red', value: 'red', image: '/Frames/H1Red.png' }],
+    baseImage: '/Frames/H1Red-v2.png',
+    colors: [{ name: 'Red', value: 'red', image: '/Frames/H1Red-v2.png' }],
   },
   {
     id: 'H1Silver',
     label: 'H1',
-    baseImage: '/Frames/H1Silver.png',
+    baseImage: '/Frames/H1Silver-v2.png',
     colors: [
-      { name: 'Silver', value: 'silver', image: '/Frames/H1Silver.png' },
+      { name: 'Silver', value: 'silver', image: '/Frames/H1Silver-v2.png' },
     ],
   },
   {

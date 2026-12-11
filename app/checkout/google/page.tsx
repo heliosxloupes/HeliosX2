@@ -20,7 +20,7 @@ const productImage: Record<string, string> = {
 }
 
 const defaultFrame: Record<string, { id: string; color: string; name: string; image: string }> = {
-  newton: { id: 'H1Black', color: 'black', name: 'H1 - Black', image: '/Frames/H1Black.png' },
+  newton: { id: 'H1Black', color: 'black', name: 'H1 - Black', image: '/Frames/H1Black-v2.png' },
   apollo: { id: 'Apollo1', color: 'red', name: 'Apollo 1 - Red', image: '/Apollo/apollof1.1.png' },
   medusa: { id: 'JJ23Grey', color: 'grey', name: 'JJ23 - Grey', image: '/Frames/JJ23Grey.png' },
   kepler: { id: 'JJ23Grey', color: 'grey', name: 'JJ23 - Grey', image: '/Frames/JJ23Grey.png' },

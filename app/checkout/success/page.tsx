@@ -24,10 +24,16 @@ function CheckoutSuccessContent() {
   const [order, setOrder] = useState<any>(null)
   // Lights-only orders skip measurements and go straight to fulfilment (lib/order-confirmation.ts).
   const lightsOnly = order?.status === 'in_production'
+  // Hold back order-specific steps until we know what was bought, so light buyers never see fitting steps.
+  const [orderLoading, setOrderLoading] = useState(true)
+  const needsFit = !orderLoading && !lightsOnly
 
   useEffect(() => {
     const sessionId = searchParams.get('session_id')
-    if (!sessionId) return
+    if (!sessionId) {
+      setOrderLoading(false)
+      return
+    }
     async function loadOrder() {
       const confirmationKey = `heliosx_confirmation_ensured_${sessionId}`
       if (window.sessionStorage.getItem(confirmationKey) !== '1') {
@@ -69,6 +75,7 @@ function CheckoutSuccessContent() {
           window.sessionStorage.setItem(purchaseKey, '1')
         })
         .catch(() => setOrder(null))
+        .finally(() => setOrderLoading(false))
     }
 
     loadOrder()
@@ -102,7 +109,11 @@ function CheckoutSuccessContent() {
                 Your new field of view is on the way.
               </h1>
               <p className="max-w-md text-sm leading-6 text-neutral-300">
-                Payment is complete. Next, we lock in your fit details and move your HeliosX system into production.
+                {orderLoading
+                  ? 'Payment is complete.'
+                  : lightsOnly
+                    ? 'Payment is complete. Your light needs no fitting.'
+                    : 'Payment is complete. Next, we lock in your fit details and move your HeliosX system into production.'}
               </p>
             </div>
           </motion.div>
@@ -129,19 +140,12 @@ function CheckoutSuccessContent() {
               </div>
 
               <p className="text-sm leading-6 text-neutral-300">
-                {lightsOnly
+                {orderLoading
+                  ? 'We’ve recorded your order and payment.'
+                  : lightsOnly
                   ? 'We’ve recorded your order and payment. Your light needs no measurements, so we’re preparing it for shipping.'
                   : 'We’ve recorded your order and payment. Your order status is pending measurements until your PD and fit details are submitted.'}
               </p>
-              {order && (
-                <div className="mt-4 rounded-2xl border border-white/10 bg-black/40 p-4 text-xs text-neutral-300 print:border-black print:bg-white print:text-black">
-                  <p className="font-semibold text-neutral-100 print:text-black">Printable receipt</p>
-                  <p className="mt-2">Order: {order.id}</p>
-                  <p>Email: {order.customer_email}</p>
-                  <p>Total: ${((order.total ?? 0) / 100).toFixed(2)} {String(order.currency ?? 'usd').toUpperCase()}</p>
-                  <p>Status: {order.status}</p>
-                </div>
-              )}
             </div>
 
             <div className="space-y-4 rounded-[32px] border border-white/10 bg-gradient-to-b from-neutral-900/80 to-black p-6 shadow-[0_0_40px_rgba(0,0,0,0.8)]">
@@ -153,16 +157,24 @@ function CheckoutSuccessContent() {
                   <span className="mt-[2px] h-[6px] w-[6px] rounded-full bg-neutral-200" />
                   <span>Check your email for your receipt and order confirmation.</span>
                 </li>
-                {lightsOnly ? null : (
+                {!needsFit ? null : (
                 <li className="flex gap-3">
                   <span className="mt-[2px] h-[6px] w-[6px] rounded-full bg-neutral-200" />
                   <span>Submit your pupillary distance, working distance, and any prescription notes from the secure link in your confirmation email.</span>
                 </li>
                 )}
+                {lightsOnly ? (
+                <li className="flex gap-3">
+                  <span className="mt-[2px] h-[6px] w-[6px] rounded-full bg-neutral-200" />
+                  <span>There is nothing you need to send us. We will email you when your order ships.</span>
+                </li>
+                ) : null}
+                {!needsFit ? null : (
                 <li className="flex gap-3">
                   <span className="mt-[2px] h-[6px] w-[6px] rounded-full bg-neutral-200" />
                   <span>Non-prescription pairs can be returned within 30 days of delivery, and prescription orders are fully refundable until custom production begins. Once your fit details are verified and production starts, we&apos;ll send order and shipping updates.</span>
                 </li>
+                )}
               </ul>
             </div>
 

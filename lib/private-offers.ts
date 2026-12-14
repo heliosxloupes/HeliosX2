@@ -192,6 +192,36 @@ const offers: Record<string, PrivateOffer> = {
       },
     ],
   },
+  // Karlen Azatyan (Armenia): Canopus XL plus a spare battery, list price, no code. $815 + $237 = $1,052. Created 2026-12-14.
+  TgpAz8lhNjbO: {
+    id: 'canopus-xl-spare-battery-azatyan',
+    greeting: 'Karlen, your Canopus XL is ready.',
+    discountNote: 'Your Canopus XL headlight with a spare battery, so you can swap batteries and keep working through long cases. We ship to Armenia.',
+    lightsOnly: true,
+    shippingCountries: ['AM'],
+    lines: [
+      {
+        name: lightPriceBySlug['canopus-xl'].name,
+        description: canopusXl ? cordlessOptionName(canopusXl) : undefined,
+        image: canopusXl?.image,
+        price: resolveLightPrice('canopus-xl', 'headband') as number,
+        percentOff: 0,
+        metadata: {
+          productSlug: 'canopus-xl',
+          isLight: 'true',
+          lightOption: 'headband',
+          battery: canopusXl ? cordlessOptionName(canopusXl) : '',
+          bundled: 'false',
+        },
+      },
+      {
+        name: 'Canopus XL Spare Battery',
+        price: 237,
+        percentOff: 0,
+        metadata: { productSlug: 'canopus-xl-spare-battery', isAddon: 'true' },
+      },
+    ],
+  },
   czqh4dx8Sie_: {
     id: 'newton-sirius-resident',
     greeting: 'Dr. Drekic, your loupes and light are ready.',

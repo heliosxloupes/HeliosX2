@@ -133,14 +133,17 @@ export function getGuide(pageSlug = 'ergonomic-loupes') {
 
   // Chart data, all read from the comparison table cells.
   const cols = page.specTable?.columns ?? []
-  const priceCol = cols.findIndex((c) => /price/i.test(c))
+  const audCol = cols.findIndex((c) => /\baud\b/i.test(c))
+  const cadCol = cols.findIndex((c) => /\bcad\b/i.test(c))
+  const priceCol = audCol > 0 ? audCol : cadCol > 0 ? cadCol : cols.findIndex((c) => /price/i.test(c))
+  const pricePrefix = audCol > 0 ? 'A$' : cadCol > 0 ? 'C$' : '$'
   const weightCol = cols.findIndex((c) => /weight/i.test(c))
   const prices = (page.specTable?.rows ?? [])
     .map(([head, ...cells]) => {
-      const cell = cells[priceCol - 1] ?? ''
+      const cell = priceCol > 0 ? (cells[priceCol - 1] ?? '') : ''
       const segs = cell.split(';').map((part) => {
         const d = dollars(part)
-        return d.length ? { lo: Math.min(...d), hi: Math.max(...d), note: part.replace(/\$[\d,]+(–\$[\d,]+)?/g, '').replace(/,\s*$/, '').trim() } : null
+        return d.length ? { lo: Math.min(...d), hi: Math.max(...d), note: part.replace(/[AC]?\$[\d,]+([–-]\s*[AC]?\$[\d,]+)?\+?/g, '').replace(/,\s*$/, '').trim() } : null
       }).filter((x): x is { lo: number; hi: number; note: string } => !!x)
       return { name: head, ours: head.startsWith('HeliosX'), cell, segs }
     })
@@ -181,6 +184,7 @@ export function getGuide(pageSlug = 'ergonomic-loupes') {
     entryAnchor,
     callouts,
     prices,
+    pricePrefix,
     pairs,
     pairBrand,
     weights,

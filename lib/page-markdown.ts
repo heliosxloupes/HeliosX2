@@ -187,7 +187,58 @@ export function renderPageMarkdown(rawPath: string): MarkdownPage {
     if (guide) body = [`# ${guide.title}`, '', guide.description, '', guide.intro, '', ...sectionsMarkdown(guide.sections), ...faqsMarkdown(guide.faqs)].join('\n')
   } else {
     const page = allSeoLandingPages.find((p) => `/${p.slug}` === path)
-    if (page) body = [`# ${page.title}`, '', page.description, '', page.intro, '', ...sectionsMarkdown(page.sections), ...faqsMarkdown(page.faqs)].join('\n')
+    if (page) {
+      const blocks: string[] = [`# ${page.title}`, '', page.description, '']
+      if (page.answer) blocks.push(`**Short answer:** ${page.answer}`, '')
+      blocks.push(page.intro, '')
+      if (page.why) blocks.push(`## ${page.why.title}`, '', ...page.why.body.flatMap((p) => [p, '']))
+      if (page.specTable?.rows.length) {
+        blocks.push(
+          `## ${page.specTable.title}`,
+          '',
+          ...(page.specTable.lead ? [page.specTable.lead, ''] : []),
+          `| ${page.specTable.columns.join(' | ')} |`,
+          `| ${page.specTable.columns.map(() => '---').join(' | ')} |`,
+          ...page.specTable.rows.map((r) => `| ${r.join(' | ')} |`),
+          ...(page.specTable.note ? ['', page.specTable.note] : []),
+          '',
+        )
+      }
+      if (page.quickPicks?.rows.length) {
+        blocks.push(
+          `## ${page.quickPicks.title}`,
+          '',
+          ...page.quickPicks.rows.map((r) => `- **${r.task}:** ${r.picks.map((p) => `[${p.label}](${siteUrl}${p.href})`).join(', ')}`),
+          '',
+        )
+      }
+      if (page.procedureRows?.length) {
+        blocks.push(
+          '## Magnification by procedure',
+          '',
+          '| Procedure | Magnification | Working distance | Starting point |',
+          '| --- | --- | --- | --- |',
+          ...page.procedureRows.map((r) => `| ${r.procedure} | ${r.magnification} | ${r.distance} | ${r.pick} |`),
+          '',
+        )
+      }
+      if (page.tips?.items.length) {
+        blocks.push(`## ${page.tips.title}`, '', ...page.tips.items.map((t) => `- **${t.title}:** ${t.body}`), '')
+      }
+      blocks.push(...sectionsMarkdown(page.sections))
+      if (page.comparisonRows?.length) {
+        blocks.push(
+          '## Comparison',
+          '',
+          `| Feature | HeliosX | ${page.competitorName ?? 'Other'} |`,
+          '| --- | --- | --- |',
+          ...page.comparisonRows.map((r) => `| ${r.feature} | ${r.heliosx} | ${r.other} |`),
+          '',
+        )
+      }
+      blocks.push(...faqsMarkdown(page.faqs))
+      body = blocks.join('\n')
+    }
   }
 
   if (body) return { status: 200, body: `${body.trimEnd()}\n\n${footer(path)}` }

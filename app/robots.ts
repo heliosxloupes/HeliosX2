@@ -41,7 +41,11 @@ export default function robots(): MetadataRoute.Robots {
         disallow: sharedDisallow,
       },
     ],
-    sitemap: [`${siteUrl}/sitemap.xml`, `${siteUrl}/image-sitemap.xml`],
+    sitemap: [
+      `${siteUrl}/sitemap.xml`,
+      `${siteUrl}/image-sitemap.xml`,
+      `${siteUrl}/sitemap_agentic_discovery.xml`,
+    ],
     host: siteUrl,
   }
 }

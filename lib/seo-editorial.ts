@@ -387,8 +387,8 @@ for (const [slug, title, context] of [
         'Moving between sitting and standing: adjustable working distance. HeliosX Medusa (3.0x–8.5x, 300–600 mm) from $1,695.',
         'Microvascular anastomosis: many services use an operating microscope; loupes do not replace one where it is required.',
       ],
-      '/which-surgical-loupes-should-i-get',
-      'Step-by-step guide to choosing surgical loupes',
+      '/education/loupe-magnification-guide',
+      'Magnification guide by surgical specialty',
     ),
     // Oct 17 2026: in the last four weeks this page ranked 11.5 for "best
     // surgical loupes for neurosurgery" and around 34 for "plastic surgery
@@ -452,35 +452,24 @@ for (const [slug, title, context] of [
       'Buying a light at the same time: compare mounts and runtime on /dental-loupes-with-light.',
     ]
   }
-  // Oct 17 2026: "best loupes for dental students" (37–42), "dental loupes"
-  // and "loupes" (46–50) land here rather than on the dedicated pages. Give
-  // each role a direct answer and a link down, near the top of the page.
+  // Keep the brand hub focused on comparing dental loupe brands; send role,
+  // ergonomic, student, and light queries straight to their dedicated guides
+  // so this page does not cannibalize them.
   dental.sections?.splice(
     1,
     0,
     section(
-      'Best dental loupes by role',
-      'Dentists, hygienists and students sit differently, see different detail and buy on different budgets. Start from your role, then compare brands below.',
+      'Dedicated guides by clinical role and setup',
+      'Once you know which brand model fits your budget, use these focused guides for specialty magnification, student discounts, ergonomics, or light pairings.',
       [
-        'Dental students: 3.0x–3.5x Galilean covers preclinical lab and clinic. Many students who start at 2.5x say they outgrow it within a year. Galileo from $795, with ' +
-          TRAINEE_PERCENT_OFF +
-          '% off for verified students. /student-loupe-comparison.',
-        'Dental hygienists: 3.0x–3.5x for scaling and calculus detection, light enough for a full day of recalls. /loupes-for-dental-hygiene.',
-        'General and restorative dentists: 3.0x–4.0x; ergonomic prismatic Apollo or Medusa from $1,695 if posture is the problem. /best-dental-loupe-brands.',
-        'Endodontics and implants: 4.0x–6.0x prismatic, Kepler from $1,195. /loupes-for-endodontics.',
-        'Dental loupes with a light: decide the light before the loupe is made, because the mount is fitted to it. /dental-loupes-with-light.',
+        'Dental hygiene scaling and kit budgets: /loupes-for-dental-hygiene.',
+        'Dental student pricing and school-fair comparisons: /student-loupe-comparison.',
+        'Ergonomic deflected loupes for seated neck posture: /ergonomic-loupes.',
+        'Endodontic 4.0x to 6.0x magnification: /loupes-for-endodontics.',
+        'Pairing a clip-on coaxial LED light with your loupes: /dental-loupes-with-light.',
       ],
     ),
   )
-  dental.faqs = [
-    faq(
-      'What are the best loupes for dental students?',
-      'A Galilean pair at 3.0x–3.5x from a supplier your program allows. It keeps a wide field for preclinical lab work and enough detail for clinic. HeliosX Galileo starts at $795 with six frame styles included in the price, and verified students get ' +
-        TRAINEE_PERCENT_OFF +
-        '% off.',
-    ),
-    ...(dental.faqs ?? []),
-  ]
 }
 
 // Nov 16 2026 push for "best dental loupes" (new H1, intro, by-type section and
@@ -488,11 +477,11 @@ for (const [slug, title, context] of [
 // of the FAQs answered searches other pages own. The page is back to its earlier version.
 
 revisions['how-much-do-surgical-loupes-cost'] = {
-  title: 'How much do surgical loupes cost?',
-  metaTitle: 'Surgical Loupe Prices: $695–$2,075 | HeliosX',
+  title: 'How Much Do Surgical Loupes Cost? Complete 2027 Price Breakdown',
+  metaTitle: 'Surgical Loupes Cost (2027): $695-$2,075 Free Shipping | HeliosX',
   description:
-    'See every HeliosX loupe price range, prescription costs, and what to compare in another brand’s quote. Galilean, prismatic, and ergonomic options.',
-  intro: `HeliosX surgical loupes cost $695–$2,075 before optional extras, shipping, and taxes. The price depends on optical design and magnification. Here is what each model costs and how to compare a complete order.`,
+    'Custom surgical and dental loupes cost $695 to $2,075 at HeliosX with free worldwide DDP shipping, duties covered, and a lifetime warranty. Compare all 5 models against $2,500-$5,000 rep quotes.',
+  intro: `HeliosX custom surgical loupes cost $695 to $2,075 USD with free worldwide Delivered Duty Paid (DDP) shipping, import duties covered, and a limited lifetime warranty included. Rep-sold hospital brands typically quote $2,000 to $5,500 for comparable optics. Here is what each model costs and how to compare a complete order.`,
   recommendedProducts: ['Newton', 'Kepler', 'Medusa'],
   comparisonRows: undefined,
   verdict: undefined,
@@ -510,7 +499,7 @@ revisions['how-much-do-surgical-loupes-cost'] = {
     ),
     section(
       'What might cost extra?',
-      `Prescription lenses add ${dollars(PRESCRIPTION_PRICE)}. Shipping and taxes depend on the order and destination and are shown at checkout. If you need illumination, price the light, battery, and compatible mounting hardware separately.`,
+      `Standard worldwide shipping, import duties, and taxes are already covered on every HeliosX order (Delivered Duty Paid). Optional add-ons are prescription carrier lenses (${dollars(PRESCRIPTION_PRICE)} per pair) and coaxial LED lights (10% off when bundled with loupes).`,
       [
         'Do not assume a loupe-only price includes a headlight.',
         'Check any optional warranty upgrade against the included limited lifetime warranty.',
@@ -534,12 +523,12 @@ revisions['how-much-do-surgical-loupes-cost'] = {
         'A first Galilean pair does not have to be a temporary purchase if it suits your work.',
         'Prismatic does not automatically mean ergonomic.',
         'Do not pay for a feature you cannot explain how you will use.',
-        'Still narrowing the field? Work through /which-surgical-loupes-should-i-get.',
+        'Still narrowing the field? Compare brands side by side on /best-surgical-loupe-brands.',
       ],
     ),
     section(
       'Price is not the same question as value',
-      'A cheap pair that you stop wearing costs more than a considered one you keep. The questions worth asking are what the optics actually do at your working distance, what happens when the fit needs correcting, and who pays for that. If you are weighing a budget pair against a premium one, /are-cheap-surgical-loupes-good sets out what separates them.',
+      'A cheap pair that you stop wearing costs more than a considered one you keep. The questions worth asking are what the optics actually do at your working distance, what happens when the fit needs correcting, and who pays for that. Compare direct-priced custom loupes on /affordable-loupes.',
       [
         'Ordering from outside the US? Duties and delivery windows are covered on /surgical-loupes-international-shipping.',
         'Ask what a fit correction costs before you buy, not after.',
@@ -550,7 +539,7 @@ revisions['how-much-do-surgical-loupes-cost'] = {
   faqs: [
     faq(
       'What is the cheapest HeliosX loupe?',
-      `Newton 2.5x starts at $695. Newton configurations range from ${range('newton')} before optional extras, shipping, and taxes.`,
+      `Newton 2.5x starts at $695 USD, ranging from ${range('newton')} with free worldwide Delivered Duty Paid (DDP) shipping and a limited lifetime warranty included. Prescription lenses (${dollars(PRESCRIPTION_PRICE)}) and LED lights are optional.`,
     ),
     faq(
       'How much do ergonomic loupes cost at HeliosX?',
@@ -581,14 +570,14 @@ revisions['best-loupes'] = {
         'Ergonomic viewing: Apollo from $1,695 for fixed working distance, or Medusa from $1,695 for adjustable working distance.',
         'Comparing brands for the operating room: see the best surgical loupes compared: /best-surgical-loupe-brands.',
         'Comparing brands for dentistry: /best-dental-loupe-brands.',
-        'Want the decision walked through step by step? /which-surgical-loupes-should-i-get.',
+        'Comparing surgical brands side by side: /best-surgical-loupe-brands.',
       ],
     ),
     section(
       'Before you decide on price alone',
       'Budget pairs and premium pairs differ in ways a spec sheet does not show: how the optics hold up at your working distance, how the frame sits after an hour, and what happens when the fit needs correcting. Two pages cover the parts buyers most often find out about late.',
       [
-        'What actually separates a cheap pair from an expensive one: /are-cheap-surgical-loupes-good.',
+        'What separates a budget custom pair from a dealer quote: /affordable-loupes.',
         'Ordering from outside the US, including duties and delivery windows: /surgical-loupes-international-shipping.',
       ],
     ),
@@ -2443,63 +2432,71 @@ function expandThinGuides(guides: EducationGuide[]) {
   const plastic = byslug('best-loupes-for-plastic-surgery')
   if (plastic)
     Object.assign(plastic, {
-      dateModified: expanded,
-      metaTitle: 'Loupes for Plastic Surgery: Magnification & Fit | HeliosX',
+      dateModified: '2026-12-14',
+      title: 'Best Loupes for Plastic Surgery: Magnification, Ergonomics, and Fit (2027)',
+      metaTitle: 'Best Loupes for Plastic Surgery: 2.5x to 5.5x Guide (2027) | HeliosX',
       description:
-        'Choosing loupes for plastic and reconstructive surgery: aesthetic, reconstructive, hand, and microsurgery-oriented work, magnification ranges, ergonomics, and HeliosX options.',
+        'Plastic and reconstructive surgery loupe guide: 2.5x to 5.5x magnification for aesthetic, facial, hand, nerve, and perforator flap cases, ergonomic posture, and HeliosX pricing.',
       intro:
-        'Plastic surgery covers very different tasks, from aesthetic procedures and skin closure to hand and reconstructive work. That range is why there is no single “best” magnification. Choose for the work you do most, and keep the operating microscope in mind for tasks where your service uses one.',
+        'Plastic and reconstructive surgery spans wide aesthetic exposures, delicate periorbital and nasal dissection, hand and peripheral nerve repair, and multi-hour free-flap harvest. No single magnification covers every procedure equally well, so match your primary pair to the cases you operate most and respect where the operating microscope takes over.',
       sections: [
         section(
-          'Match the loupe to the type of work',
-          'Aesthetic and general reconstructive work often benefits from a wider view of the operative field, while fine hand and nerve work may call for more detail. Many surgeons own one pair for most cases; others keep a second, higher-power pair for detailed tasks.',
+          'Plastic surgery magnification by procedure',
+          'Choose the lowest power that cleanly resolves the vessels, nerves, or tissue planes you dissect routinely. Stepping up too fast shrinks field width during broad flap elevation and aesthetic closures.',
           [
-            'Aesthetic and skin work: a moderate magnification with a broad field of view.',
-            'Hand and reconstructive work: higher magnification for fine structures.',
-            'Microvascular anastomosis: many services use an operating microscope; loupes do not replace one where it is required.',
-          ],
-        ),
-        ...specialtyTable(plastic),
-        section(
-          'Long cases make ergonomics a priority',
-          'Plastic surgery lists can be long, and small posture differences add up. Ergonomic prismatic loupes redirect your line of sight so you can look toward the field with less forward head tilt. Research on ergonomic loupes is promising but limited, so treat viewing angle as one part of a good setup rather than a guarantee.',
-          [
-            'Compare viewing angle together with frame balance and working distance.',
-            'Include the weight of any light you will wear.',
-          ],
-          '/education/ergonomic-loupes-neck-pain',
-          'What research says about ergonomic loupes',
-        ),
-        section(
-          'HeliosX options for plastic surgery',
-          `Galileo and Newton (2.5x–3.5x) suit general and aesthetic work on a budget. Apollo (3.0x–6.0x, from ${range('apollo').split('–')[0]}) and Medusa (3.0x–8.5x, from ${range('medusa').split('–')[0]}) are ergonomic prismatic systems; Medusa also adjusts working distance from 300–600 mm for surgeons who move between sitting and standing. Kepler offers conventional prismatic 4.0x–6.0x for detailed work.`,
-          [
-            'Compare Medusa: /product/medusa.',
-            'Compare Apollo: /product/apollo.',
-            'Compare Kepler: /product/kepler.',
+            'Aesthetic facial surgery, blepharoplasty, rhinoplasty, and facelift: 2.5x to 3.5x Galilean keeps a wide field and bright image (HeliosX Galileo from $795).',
+            'Breast reconstruction, body contouring, and layered skin closure: 2.5x to 3.5x Galilean or 3.0x ergonomic prismatic.',
+            'Hand surgery, tendon repair, and peripheral nerve coaptation: 3.5x to 4.5x prismatic gives sharper edge-to-edge clarity (HeliosX Kepler from $1,195 or Apollo from $1,695).',
+            'Perforator dissection and pedicled or free-flap elevation: 4.0x to 5.5x ergonomic prismatic (HeliosX Medusa from $1,695, adjustable 300 to 600 mm working distance).',
+            'Microvascular free-flap anastomosis: keep the operating microscope for fine vessel anastomosis wherever your service mandates it.',
           ],
         ),
         section(
-          'Working distance and position changes',
-          'Plastic surgeons often change position during a case. A fixed working distance should match the position you use most, while an adjustable design can cover a range. Measure in your usual operating setup.',
-          [],
-          '/education/working-distance-for-loupes',
-          'How to measure working distance',
+          'Seated vs standing posture in multi-hour reconstructions',
+          'Plastic surgeons often stand for breast or trunk flap harvest and sit at a hand table or head-and-neck field later the same day. Fixed working distance loupes force you to hunch or crane your neck whenever table height shifts. Deflected ergonomic prisms reduce forward cervical flexion during four- to eight-hour reconstructions, and an adjustable working distance covers both seated hand cases and standing trunk harvest in one pair.',
+          [
+            'Measure working distance standing if most of your loupe hours are trunk, breast, or aesthetic cases; measure seated if hand or facial work dominates.',
+            'Include frame weight plus light weight when comparing comfort for long free-flap days.',
+            'Read the clinical posture evidence: /education/ergonomic-loupes-neck-pain.',
+          ],
+        ),
+        section(
+          'HeliosX loupes matched to plastic surgery',
+          `Galileo (2.5x to 3.5x, 35 to 37 g, from ${range('galileo').split('–')[0]}) suits aesthetic cases, closures, and junior plastic surgery residents. Kepler (4.0x to 6.0x, from ${range('kepler').split('–')[0]}) covers hand and nerve detail at lower prismatic cost. Apollo (3.0x to 6.0x, from ${range('apollo').split('–')[0]}) gives deflected ergonomic viewing at a fixed working distance, while Medusa (3.0x to 8.5x, from ${range('medusa').split('–')[0]}) adds a 300 to 600 mm adjustable working distance for surgeons who alternate between seated hand tables and standing reconstructions.`,
+          [
+            'Compare Medusa (adjustable ergonomic): /product/medusa.',
+            'Compare Apollo (fixed ergonomic): /product/apollo.',
+            'Compare Kepler (conventional prismatic): /product/kepler.',
+            'Compare surgical loupe brands side by side: /best-surgical-loupe-brands.',
+          ],
+        ),
+        section(
+          'Plastic surgery residency: one versatile pair or two?',
+          `Integrated and independent plastic surgery residents rotate rapidly across aesthetic, craniofacial, burn, hand, and microsurgery services. Most PGY-1 to PGY-3 residents start with a versatile 3.0x or 3.5x pair, then add a 4.5x or 5.0x prismatic pair once hand or reconstructive fellowship case volume grows. Verified plastic surgery residents and fellows receive ${TRAINEE_PERCENT_OFF}% off HeliosX models.`,
+          [
+            'Check how to measure working distance before ordering: /education/working-distance-for-loupes.',
+            'Microsurgery loupe boundaries: /loupes-for-microsurgery.',
+            'Hand surgery guide: /hand-surgery-loupes.',
+          ],
         ),
         fit,
       ],
       faqs: [
         faq(
-          'What magnification do plastic surgeons use?',
-          'It depends on the task. Broad aesthetic and closure work often uses lower magnification, while hand and nerve work may need more detail. Ask colleagues in your service and compare the view at your working distance.',
+          'What magnification do most plastic surgeons use?',
+          'Most plastic surgeons use 2.5x to 3.5x for aesthetic surgery, breast reconstruction, and skin closures, and 3.5x to 5.0x prismatic loupes for hand surgery, peripheral nerves, and perforator dissection.',
         ),
         faq(
-          'Can loupes replace a microscope for microsurgery?',
-          'Not where your service requires a microscope. Loupes can help with preparation and many detailed tasks, but they are a different tool.',
+          'Should plastic surgery residents start with 2.5x or 3.5x loupes?',
+          'Most plastic surgery residents start at 3.0x or 3.5x so the pair stays sharp enough for hand, cleft, and nerve rotations without feeling cramped during aesthetic and general reconstructive exposure.',
         ),
         faq(
-          'Should I buy one pair or two?',
-          'Many surgeons start with one versatile pair for most cases. A second, higher-magnification pair can make sense if a large share of your work is fine detail.',
+          'Can plastic surgery loupes replace an operating microscope for free flaps?',
+          'Loupes are standard for flap elevation and perforator dissection, while most services still use the operating microscope for microvascular anastomosis of sub-millimeter vessels.',
+        ),
+        faq(
+          'Why do reconstructive surgeons switch to ergonomic deflected loupes?',
+          'Multi-hour reconstructions and hand cases hold your neck in forward flexion for hours. Deflected ergonomic prisms redirect the viewing axis downward so your head stays closer to neutral.',
         ),
         ...baseFaqs,
       ],

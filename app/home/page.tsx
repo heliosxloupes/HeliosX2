@@ -160,7 +160,7 @@ export default function HomePage() {
         <LightsBackdrop className="-z-10" />
         {isMobile === true ? null : (
         <main className={`space-y-20 pb-16 md:space-y-28 md:pb-24 ${isMobile === null ? "max-md:hidden" : ""}`}>
-          <HeroSection />
+          <HeroSection useH1={isMobile === false} />
           <LineupSection />
           <ManifestoSection />
           <HorizontalStorySection />
@@ -272,7 +272,7 @@ function LineupSection() {
 
 // ── Hero ──────────────────────────────────────────────────────────────────────
 
-function HeroSection() {
+function HeroSection({ useH1 }: { useH1: boolean }) {
   return (
     <HeroDepthStage>
       {/* Content */}
@@ -287,15 +287,26 @@ function HeroSection() {
               {/* Left - headline block */}
               <div className="max-w-2xl space-y-6 md:space-y-7">
 
-                {/* Badge doubles as the page's <h1>, so the heading names what the
-                    site sells; the statement below keeps its look as a <p>. */}
-                <motion.h1
-                  className="inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/8 px-3 py-1 text-[11px] font-semibold uppercase tracking-[0.26em] text-neutral-200 backdrop-blur-md"
-                  variants={fadeIn}
-                  transition={{ duration: 0.5 }}
-                >
-                  Surgical &amp; dental loupes
-                </motion.h1>
+                {/* Single-H1 guarantee: SSR renders MobileHomeExperience's <h1>
+                    (mobile-first indexing); once desktop mounts alone (isMobile === false),
+                    this badge renders as the sole <h1>. */}
+                {useH1 ? (
+                  <motion.h1
+                    className="inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/8 px-3 py-1 text-[11px] font-semibold uppercase tracking-[0.26em] text-neutral-200 backdrop-blur-md"
+                    variants={fadeIn}
+                    transition={{ duration: 0.5 }}
+                  >
+                    Surgical &amp; dental loupes
+                  </motion.h1>
+                ) : (
+                  <motion.p
+                    className="inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/8 px-3 py-1 text-[11px] font-semibold uppercase tracking-[0.26em] text-neutral-200 backdrop-blur-md"
+                    variants={fadeIn}
+                    transition={{ duration: 0.5 }}
+                  >
+                    Surgical &amp; dental loupes
+                  </motion.p>
+                )}
 
                 {/* Statement - line-by-line slide-up reveal */}
                 <p className="max-w-4xl text-[clamp(3.1rem,8vw,7rem)] font-bold leading-[0.93] tracking-[-0.03em]">

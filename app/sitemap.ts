@@ -23,7 +23,7 @@ const SITE_CONTENT_LAST_MODIFIED = '2026-05-24'
 // Per-path overrides for content that changes on its own cadence
 // (homepage, product pages, legal docs). Keep dates in ISO format.
 const staticPathLastModified: Record<string, string> = {
-  '': '2026-10-17',
+  '': '2026-12-10',
   '/product': '2026-10-17',
   '/product/medusa': '2026-10-17',
   '/product/apollo': '2026-10-17',
@@ -33,6 +33,7 @@ const staticPathLastModified: Record<string, string> = {
   '/product/lights': '2026-10-28',
   '/education': '2026-09-09',
   '/measurements': '2026-09-09',
+  '/measurements/ipd': '2026-12-14',
   '/faq': '2026-09-10',
   '/shipping': '2026-04-01',
   '/returns': '2026-09-09',

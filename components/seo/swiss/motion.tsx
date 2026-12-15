@@ -269,17 +269,26 @@ export function Reveal({ children, className, delay = 0, y = 18 }: { children: R
 
 /* ---------------- charts (aria-hidden pictures of table cells) ---------------- */
 type PriceRow = { name: string; ours: boolean; cell: string; segs: { lo: number; hi: number; note: string }[] }
-export function PriceChart({ rows, className, min = 1000, max = 3500 }: { rows: PriceRow[]; className?: string; min?: number; max?: number }) {
+export function PriceChart({ rows, className, min = 1000, max = 3500, prefix = '$' }: { rows: PriceRow[]; className?: string; min?: number; max?: number; prefix?: string }) {
   const ref = useRef<HTMLDivElement>(null)
   const inView = useInView(ref, { once: true, amount: 0.3 })
   const reduce = useReducedMotion()
-  const at = (v: number) => ((v - min) / (max - min)) * 100
-  const ticks = [1000, 1500, 2000, 2500, 3000, 3500].filter((t) => t >= min && t <= max)
+  const allVals = rows.flatMap((r) => r.segs.flatMap((sg) => [sg.lo, sg.hi]))
+  const dataMin = allVals.length ? Math.min(...allVals) : min
+  const dataMax = allVals.length ? Math.max(...allVals) : max
+  const loBound = Math.max(0, Math.min(min, Math.floor(dataMin / 500) * 500))
+  const hiBound = Math.max(max, Math.ceil(dataMax / 500) * 500)
+  const step = hiBound - loBound > 3500 ? 1000 : 500
+  const ticks: number[] = []
+  for (let t = Math.ceil(loBound / step) * step; t <= hiBound; t += step) {
+    if (t > 0) ticks.push(t)
+  }
+  const at = (v: number) => Math.max(0, Math.min(100, ((v - loBound) / Math.max(1, hiBound - loBound)) * 100))
   return (
     <div ref={ref} className={`${k.chart} ${className ?? ''}`} aria-hidden="true">
       <div className={k.chartGrid}>
         {ticks.map((t) => (
-          <span key={t} style={{ left: `${at(t)}%` }} data-t={`$${(t / 1000).toFixed(t % 1000 ? 1 : 0)}k`} />
+          <span key={t} style={{ left: `${at(t)}%` }} data-t={`${prefix}${(t / 1000).toFixed(t % 1000 ? 1 : 0)}k`} />
         ))}
       </div>
       {rows.map((r, i) => (

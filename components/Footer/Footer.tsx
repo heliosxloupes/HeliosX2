@@ -10,15 +10,16 @@ import PreferredSourceButton from './PreferredSourceButton'
 
 const exploreLinks = [
   { label: 'All loupes', href: '/product' },
+  { label: 'Ergonomic loupes', href: '/ergonomic-loupes' },
   { label: 'Best surgical loupes', href: '/best-surgical-loupe-brands' },
-  { label: 'Affordable loupes', href: '/affordable-loupes' },
   { label: 'Best dental loupes', href: '/best-dental-loupe-brands' },
+  { label: 'Affordable loupes', href: '/affordable-loupes' },
   { label: 'Loupe comparisons', href: '/loupe-comparisons' },
 ]
 
 const buyingGuideLinks = [
   { label: 'How much do loupes cost?', href: '/how-much-do-surgical-loupes-cost' },
-  { label: 'Are loupes worth it?', href: '/are-surgical-loupes-worth-it' },
+  { label: 'Dental loupes prices', href: '/dental-loupes-price' },
   { label: 'HeliosX loupes review', href: '/heliosx-loupes-review' },
   { label: 'Reddit loupe discussions', href: '/best-surgical-loupes-reddit' },
   { label: 'Affordable loupes on Reddit', href: '/affordable-surgical-loupes-reddit' },

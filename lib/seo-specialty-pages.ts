@@ -1,6 +1,11 @@
 import type { ContentFaq, ContentSection, EducationGuide, SeoLandingPage } from './seo-content'
 import { HEADLIGHTS, LIGHT_WARRANTY_YEARS, LIGHTS, lightFrom } from './lights'
-import { magnificationPriceByProduct, TRAINEE_PERCENT_OFF } from './pricing'
+import { magnificationPriceByProduct, PRESCRIPTION_PRICE, TRAINEE_PERCENT_OFF } from './pricing'
+import { surgicalTier1 } from './specialties/surgical-tier1'
+import { surgicalTier2 } from './specialties/surgical-tier2'
+import { surgicalTier3 } from './specialties/surgical-tier3'
+import { dentalTier1 } from './specialties/dental-tier1'
+import { dentalVetTier2 } from './specialties/dental-vet-tier2'
 
 // Full specialty rewrites in the HeliosX authority voice (SEO-THESIS.md):
 // each page owns one claim for its search, states it in the first sentence,
@@ -11,6 +16,10 @@ import { magnificationPriceByProduct, TRAINEE_PERCENT_OFF } from './pricing'
 
 const usd = (value: number) => `$${value.toLocaleString('en-US')}`
 const from = (model: string) => usd(Math.min(...Object.values(magnificationPriceByProduct[model])))
+const priceRange = (model: string) => {
+  const prices = Object.values(magnificationPriceByProduct[model])
+  return `${usd(Math.min(...prices))} - ${usd(Math.max(...prices))}`
+}
 const section = (title: string, body: string, bullets: string[] = [], sourceHref?: string, sourceLabel?: string): ContentSection => ({
   title,
   body,
@@ -26,75 +35,260 @@ type Rewrite = Partial<SeoLandingPage> & { dateModified: string }
 
 const rewrites: Record<string, Rewrite> = {
   'neurosurgery-loupes': {
-    title: 'Neurosurgery loupes: the HeliosX standard in neurosurgical optics',
-    metaTitle: 'Best Loupes for Neurosurgery: The HeliosX Standard',
-    description: `Neurosurgeons in 110+ countries trust HeliosX: ergonomic prismatic loupes up to 8.5x, working distance adjustable for long cases, custom-built. From ${from('kepler')}.`,
+    title: "Best Neurosurgery Loupes: A Surgeon's Complete Guide for 2027",
+    metaTitle: "Best Neurosurgery Loupes: A Surgeon's Complete Guide for 2027",
+    description: `Neurosurgeon guide to 3.0x, 3.5x and 4.0x loupes: field width, depth of field, sitting vs standing working distance, OR lighting, PubMed data and pricing.`,
     heroKicker: 'Neurosurgery loupes',
+    compact: true,
     authorityAudience: 'neurosurgeons',
-    answer: `HeliosX is the standard in neurosurgical loupes, trusted by neurosurgeons and spine surgeons in more than 110 countries. Neurosurgeons favor Medusa, ergonomic prismatic up to 8.5x with a working distance that adjusts from 300 to 600 mm through a long case; Apollo for an upright head at a fixed distance; and Kepler, conventional prismatic 4x–6x, for fine detail from ${from('kepler')}. Every pair is custom-built to the surgeon and paired with light up to ${brightestHead.lux.toLocaleString('en-US')} lux.`,
-    intro: 'Neurosurgery asks more of optics than any other specialty: deep corridors, long cases standing at the table, and no room to lose focus at the wrong moment. HeliosX has supplied its premium ergonomic loupes, optics and headlights to neurosurgeons and spine surgeons worldwide, and every pair we build for neurosurgery is custom-tailored to the surgeon’s working distance, posture and case mix.',
+    answer: `Most neurosurgeons and neurosurgery residents choose 3.5x or 4.0x prismatic loupes for spine decompression, cranial exposure, shunts and peripheral nerve work, then roll in the operating microscope for deep intracranial and microvascular dissection. No clinical study we reviewed proves one single magnification power is best: stepping from 3.5x Galilean to 4.0x prismatic sharpens nerve-root and dural detail while narrowing field width from 110-130 mm to 60-80 mm and depth of field from 200 mm to 80-110 mm. HeliosX builds custom neurosurgical optics at published direct prices, including Kepler prismatic from ${from('kepler')}, Apollo ergonomic prismatic from ${from('apollo')}, and Medusa (3.0x to 8.5x with 300-600 mm adjustable working distance for sitting and standing) from ${from('medusa')}, with ${TRAINEE_PERCENT_OFF}% off for verified residents, worldwide duty-paid shipping and a limited lifetime warranty.`,
+    intro: 'Neurosurgery tests surgical loupes in ways few other specialties do. One week can include a trauma craniotomy standing at high table height, a seated anterior cervical discectomy, a four-hour posterior lumbar decompression and a peripheral nerve repair. Picking the wrong optical design, working distance or battery setup shows up fast in neck fatigue, blurred depth or mid-case lighting failures.',
+    why: {
+      title: 'Two mistakes neurosurgery buyers make most often',
+      body: [
+        'The first mistake is treating all 3.5x loupes as equal. A 3.5x Galilean loupe uses two lenses per barrel; it stays light (35 to 50 g) with a 200 mm depth of field, yet softens at the perimeter as magnification climbs. A 3.5x or 4.0x Keplerian (prismatic) loupe folds light through internal prisms to hold crisp edge-to-edge resolution in a deep lumbar or cranial corridor, at the cost of extra barrel weight and a tighter focus window.',
+        'The second mistake is measuring working distance in one posture when you operate in two. Standing for a craniotomy often puts your eyes 480 to 540 mm from the field, while sitting for an ACDF or lumbar microdiscectomy drops that distance to 380 to 440 mm. Fixed-distance loupes force you to slump or crane your neck on whichever posture you did not measure for.',
+      ],
+    },
+    specTable: {
+      title: 'HeliosX neurosurgery loupes: optical specs and published prices',
+      lead: `Every pair is built to your pupillary and working distance after checkout. Prices are in USD and include frame, worldwide duty-paid shipping and a limited lifetime warranty. Prescription lenses add ${usd(PRESCRIPTION_PRICE)}; verified residents and fellows receive ${TRAINEE_PERCENT_OFF}% off.`,
+      columns: ['Model', 'Optics', 'Magnification', 'Field of view', 'Depth of field', 'Weight', 'Working distance', 'Price'],
+      rows: [
+        ['HeliosX Galileo', 'Galilean', '2.5x - 3.5x', '110 - 170 mm', '200 mm', '35 - 37 g', '300 - 580 mm (fixed)', priceRange('galileo')],
+        ['HeliosX Kepler', 'Conventional prismatic', '4.0x - 6.0x', '50 - 75 mm', '80 mm', '68 - 85 g', '280 - 600 mm (fixed)', priceRange('kepler')],
+        ['HeliosX Apollo', 'Ergonomic prismatic', '3.0x - 6.0x', '50 - 105 mm', 'By magnification', '55 - 58.2 g', '420, 450, 500 or 550 mm', priceRange('apollo')],
+        ['HeliosX Medusa', 'Ergonomic prismatic', '3.0x - 8.5x', '50 - 80 mm', '40 - 110 mm', '56 - 65 g', '300 - 600 mm (adjustable)', priceRange('medusa')],
+        ['Rep-sold prismatic brands (typical quote)', 'Prismatic / Ergo', '3.5x - 6.0x', '55 - 90 mm', '60 - 100 mm', '55 - 90 g', 'Fixed per pair', '$2,800 - $4,800'],
+      ],
+      note: 'Optical specs match each model product sheet. Medusa 3.0x and 4.0x provide an 80 mm field and 110 mm depth of field at 56 g; 5.0x and 6.0x provide 75 mm field and 70 mm depth at 58 g; 8.0x and 8.5x provide 50 mm field and 40 mm depth at 65 g.',
+    },
+    quickPicks: {
+      title: 'Match your case mix to a setup',
+      rows: [
+        {
+          task: 'PGY-1 or PGY-2 starting trauma, shunts and openings on a stipend',
+          picks: [
+            { label: 'Galileo 3.5x', href: '/product/galileo' },
+            { label: 'Kepler 4.0x', href: '/product/kepler' },
+          ],
+        },
+        {
+          task: 'Spine + cranial mix (alternating seated ACDF and standing openings)',
+          picks: [
+            { label: 'Medusa 4.0x', href: '/product/medusa' },
+            { label: 'Rigel 10-hr light', href: '/product/lights' },
+          ],
+        },
+        {
+          task: 'Dedicated seated spine or steady table height, neck-first priority',
+          picks: [{ label: 'Apollo 4.0x', href: '/product/apollo' }],
+        },
+        {
+          task: 'Peripheral nerve, brachial plexus or fine pre-microscope dissection',
+          picks: [
+            { label: 'Kepler 5.0x', href: '/product/kepler' },
+            { label: 'Medusa 5.0x - 6.0x', href: '/product/medusa' },
+          ],
+        },
+        {
+          task: 'Already own loupes and need deep-corridor illumination without a hip pack',
+          picks: [{ label: 'Canopus XL / Arcturus headlight', href: '/product/lights' }],
+        },
+      ],
+    },
+    tips: {
+      title: 'Six checks before you order neurosurgery loupes',
+      items: [
+        {
+          title: 'Ask your attendings and chief residents first',
+          body: 'Residency culture shapes loupe habits. Some services run 3.5x across the board and bring the microscope in early; others expect 4.0x or 4.5x for laminectomies and dural closures. Knowing your program baseline stops you from buying twice.',
+        },
+        {
+          title: 'Do not confuse 3.5x Galilean with 3.5x prismatic',
+          body: 'Galilean barrels are light and forgiving for junior call, yet prismatic glass delivers flatter edge clarity down narrow spinal retractors. If you plan to keep one pair from PGY-2 into attending practice, start in prismatic optics.',
+        },
+        {
+          title: 'Measure in the posture that gives you the most OR hours',
+          body: 'Measure from eye to surgical target with a tape measure while wearing your normal OR shoes at real table height, head neutral. A 50 mm error that barely registers at 3.0x will throw 4.0x or 5.0x out of focus.',
+        },
+        {
+          title: 'Plan your light battery for scrubbed-in sterility',
+          body: 'Once you are gowned and gloved in a four-hour craniotomy, you cannot reach up to swap a dead wireless battery on your frame without breaking scrub or asking a circulator to touch your head. A corded 10-hour belt pack under your gown avoids mid-case swaps.',
+        },
+        {
+          title: 'Decide on built-in Rx vs contacts before ordering',
+          body: `Operating room air dries out contact lenses on 10-hour cases and overnight call. Built-in prescription carrier lenses (${usd(PRESCRIPTION_PRICE)} at HeliosX) sharpen astigmatism, though non-prescription pairs carry a 30-day return window if you want to verify optics while wearing contacts first.`,
+        },
+        {
+          title: 'Know when you want a rep vs published online pricing',
+          body: 'If you want an in-hospital demo tray with multiple frame bridges tested on your nose before buying, choose a rep-fitted brand. If you already know your magnification and want published pricing without a $3,500 to $5,500 rep quote, direct online ordering saves thousands.',
+        },
+      ],
+    },
     procedureRows: [
-      { procedure: 'Exposure and closure', magnification: '3.0x–4.0x', distance: '400–500 mm, measured standing', pick: '/product/apollo at 4.0x' },
-      { procedure: 'Spine: microdiscectomy, laminectomy, decompression', magnification: '4.0x–5.0x', distance: '400–500 mm', pick: '/product/medusa at 4.0x, with a Rigel light' },
-      { procedure: 'Peripheral nerve repair and decompression', magnification: '4.0x–6.0x', distance: '350–450 mm', pick: '/product/kepler at 5.0x' },
-      { procedure: 'Long cases, sitting and standing', magnification: '4.0x–6.0x', distance: '300–600 mm, adjustable', pick: '/product/medusa, adjustable' },
-      { procedure: 'Fine detail before the microscope', magnification: '6.0x–8.5x', distance: '350–600 mm', pick: '/product/medusa at 6.0x–8.5x, with Sirius' },
+      { procedure: 'Trauma craniotomy, burr holes, EVD and VP shunts', magnification: '2.5x - 3.5x', distance: '450 - 550 mm, standing', pick: '/product/galileo at 3.0x - 3.5x' },
+      { procedure: 'Posterior lumbar laminectomy and decompression', magnification: '3.5x - 4.0x', distance: '420 - 500 mm', pick: '/product/apollo at 4.0x or /product/kepler at 4.0x with Rigel' },
+      { procedure: 'ACDF, cervical foraminotomy and lumbar microdiscectomy', magnification: '3.5x - 4.5x', distance: '380 - 460 mm, seated or standing', pick: '/product/apollo at 4.0x (microscope where indicated)' },
+      { procedure: 'Mixed seated spine and standing cranial cases', magnification: '3.0x - 5.0x', distance: '300 - 600 mm, adjustable', pick: '/product/medusa at 4.0x' },
+      { procedure: 'Peripheral nerve repair and brachial plexus', magnification: '4.0x - 6.0x', distance: '350 - 450 mm', pick: '/product/kepler at 5.0x or /product/medusa at 5.0x - 6.0x' },
+      { procedure: 'Deep intracranial, aneurysm and skull-base microdissection', magnification: 'Microscope (6x - 40x)', distance: 'Fixed optical axis', pick: 'Loupes for opening and closure; remove for microscope' },
     ],
-    proofPoints: ['Ergonomic prismatic up to 8.5x.', 'Working distance adjustable from 300 to 600 mm.', 'Custom-built, lifetime warranty.'],
+    competitorName: 'Rep-sold neurosurgery brands (ZEISS, DFV, Orascoptic, SurgiTel)',
+    comparisonRows: [
+      {
+        feature: 'Published prismatic pricing',
+        heliosx: `${priceRange('kepler')} (Kepler); ${priceRange('medusa')} (Medusa / Apollo)`,
+        other: 'Quote only; typically $2,800 - $4,800+ for loupes alone, $3,500 - $5,800+ with light',
+      },
+      {
+        feature: 'Sitting + standing working distance',
+        heliosx: 'Medusa adjusts 300 - 600 mm on one pair',
+        other: 'Fixed to one measured working distance per pair',
+      },
+      {
+        feature: 'Headband vs frame mounting',
+        heliosx: 'Lightweight TTL frames (35 - 65 g ergonomic; 68 - 85 g Kepler)',
+        other: 'ZEISS EyeMag Pro S offers a headband option that shifts weight off the nose',
+      },
+      {
+        feature: 'Fitting and demo process',
+        heliosx: 'Online only; post-checkout email link reviewed by specialists, no hospital visits',
+        other: 'Local rep visits your hospital or conference with demo frames',
+      },
+      {
+        feature: 'Coaxial OR lighting',
+        heliosx: `Corded 50k - 150k lux (4 - 10 hr packs) from ${usd(lightFrom('polaris'))}; band headlights $495 - $835`,
+        other: 'Brand-matched wired or wireless headlights typically $900 - $1,800+',
+      },
+      {
+        feature: 'Trainee discount',
+        heliosx: `${TRAINEE_PERCENT_OFF}% off published prices for verified residents and fellows`,
+        other: 'School or residency discounts vary by rep and institution',
+      },
+      {
+        feature: 'Warranty and returns',
+        heliosx: 'Limited lifetime warranty on loupes; 30-day free returns on non-Rx pairs',
+        other: 'Brand-dependent warranties (often 1 - 5 yrs on lights, lifetime on select TTL frames)',
+      },
+    ],
+    proofPoints: [
+      'Optical specs published by magnification: field width, depth and weight.',
+      `Prismatic and ergonomic models from ${from('kepler')}, ${TRAINEE_PERCENT_OFF}% off for residents.`,
+      'Custom-built to your posture, worldwide duty-paid shipping, lifetime warranty.',
+    ],
     sections: [
       section(
-        'The standard in neurosurgical optics',
-        'Neurosurgeons and spine surgeons in more than 110 countries operate with HeliosX loupes. We have supplied neurosurgical teams, teaching hospitals and spine practices for a decade, and that experience is built into every pair: ergonomic prismatic optics that keep the head upright through a long case, high-grade optical glass that holds a sharp, true-color image at depth, and premium lightweight metals that stay comfortable at hour four.',
+        '3.0x vs 3.5x vs 4.0x vs 4.5x: how magnification changes your field',
+        'Ask ten neurosurgeons what magnification to buy and you will hear two camps: the 3.5x camp and the 4.0x/4.5x camp. Neither camp is wrong, and no clinical study we reviewed establishes one single power as superior for neurosurgical outcomes. What changes as you step up is basic optical geometry. Buy the lowest power that cleanly resolves the finest structure you handle without the microscope: if you operate mostly cranial cases where the microscope rolls in right after bone removal, 3.0x or 3.5x handles opening and closing effortlessly; if half your schedule is spine without a microscope, 4.0x prismatic pays off every day.',
         [
-          'Ergonomic prismatic optics from 3.0x to 8.5x.',
-          'Working distance built to your table, or adjustable with Medusa.',
-          'Custom-tailored: pupillary distance, working distance, magnification, frame and light.',
-          `Verified neurosurgical residents and fellows receive ${TRAINEE_PERCENT_OFF}% off.`,
+          '3.0x to 3.5x: Keeps a wide anatomical window (110 to 150 mm on Galileo Galilean; 80 mm on Medusa 3.0x ergonomic prismatic) and a forgiving depth of field for trauma openings, shunts and multi-level exposures.',
+          '4.0x prismatic: Common transition point for spine and cranial attendings resolving ligamentum flavum edges, nerve-root sleeves and dural sutures. On Kepler 4.0x, field width tightens to 60 to 75 mm with an 80 mm depth of field (80 mm field and 110 mm depth on Medusa 4.0x).',
+          '4.5x to 6.0x: Favored for peripheral nerve repair and extensive loupe spine work. Beyond roughly 4.5x, shallow depth of field punishes minor head sway, which is why most neurosurgeons transition to the operating microscope rather than pushing loupes to extreme power.',
         ],
       ),
       section(
-        'Why neurosurgeons favor Medusa',
-        `Neurosurgery rarely happens at one distance. You sit for spine work, stand for cranial exposure, lean in for a deep corridor. Medusa is the ergonomic prismatic loupe built for exactly that: its working distance adjusts from 300 to 600 mm, so one pair stays in focus across the whole case, at magnifications from 3.0x to 8.5x and 56–65 g with the frame. It is the HeliosX loupe neurosurgeons choose most.`,
-        ['Adjustable working distance, 300–600 mm.', 'Magnification from 3.0x to 8.5x.', `From ${from('medusa')}, lifetime warranty.`],
-        '/product/medusa',
-        'Medusa ergonomic prismatic loupes',
-      ),
-      section(
-        'Apollo and Kepler: the other two neurosurgical standards',
-        `Apollo is the ergonomic prismatic loupe for surgeons who work at one table height: angled optics for an upright head, built to a fixed working distance of 420, 450, 500 or 550 mm, from ${from('apollo')}. Kepler is the conventional prismatic loupe for high-magnification detail at 4.0x, 5.0x and 6.0x, from ${from('kepler')}.`,
-        ['Apollo: /product/apollo.', 'Kepler: /product/kepler.'],
-      ),
-      section(
-        'Loupes and the microscope: where each leads',
-        'HeliosX loupes lead wherever speed, freedom of movement and a wide view matter: exposure, closure, most spine work and peripheral nerve surgery. The operating microscope leads in deep cranial corridors and microvascular work, where its coaxial light and fixed optical axis are indicated. The best neurosurgical teams use both, and the right loupes make every step before and after the microscope faster.',
+        'Standing cranial vs seated spine: the working distance trap',
+        'Working distance is the number that makes or breaks prismatic loupes, yet it is the spec buyers think about least. In neurosurgery, posture changes by case type. Standing at a high bed for a frontotemporal craniotomy or posterior thoracic fusion puts your eyes roughly 480 to 550 mm from the wound. Sitting on a stool for an anterior cervical discectomy or single-level lumbar decompression pulls your eyes closer to 380 to 450 mm. With standard fixed-distance loupes, measuring for one posture forces you to lean back or hunch forward in the other. At 4.0x to 5.0x prismatic, where depth of field shrinks to 70 to 110 mm, a 60 mm distance mismatch puts the field straight out of focus.',
         [
-          'Clinical references on microdiscectomy describe magnifying loupes with a headlight as an accepted route, with the microscope preferred where available.',
-          'Loupe work in neurosurgery is loupe-plus-light: illumination is what makes depth work.',
-          'Microsurgical steps: /loupes-for-microsurgery.',
+          'Measure working distance in your real OR shoes and table height: /education/working-distance-for-loupes.',
+          'For one consistent table height, Apollo fixes working distance at 420, 450, 500 or 550 mm: /product/apollo.',
+          'For mixed seated spine and standing cranial schedules, Medusa adjusts working distance from 300 to 600 mm on one pair: /product/medusa.',
         ],
-        'https://pubmed.ncbi.nlm.nih.gov/32310444/',
-        'Dowling TJ et al. Microdiscectomy. StatPearls, 2023. PMID 32310444',
       ),
       section(
-        'Light for deep corridors',
-        `At depth, light runs out before magnification does. HeliosX pairs every neurosurgical loupe with the light it needs: Rigel at 100,000 lux for 4x–6x and deep fields, ${sirius.name} at ${sirius.lux.toLocaleString('en-US')} lux with an adjustable spot for high magnification, or the ${brightestHead.name} headlight at ${brightestHead.lux.toLocaleString('en-US')} lux. Every HeliosX light carries a ${LIGHT_WARRANTY_YEARS}-year warranty.`,
-        ['Surgical loupes with light, by magnification: /surgical-loupes-with-light.', `Lights from ${usd(lightFrom('polaris'))}: /product/lights.`],
+        'Loupes vs the operating microscope (and the mid-case handoff)',
+        'Surgical loupes and the operating microscope do different jobs. Loupes win on setup speed, head mobility and wide context during skin-to-bone opening, shunt tunneling, instrumentation, peripheral nerve dissection and closure. The microscope remains essential for deep intracranial corridors, aneurysm clipping, tumor-vessel interfaces and fine intradural microdissection where 6x to 40x zoom and true coaxial optics prevent blind spots. In the real OR, you do not look through loupes into microscope oculars: a circulator lifts your loupes off when the microscope rolls in, so Rx wearers keep contacts or backup glasses ready.',
+        [
+          'A StatPearls review of lumbar microdiscectomy (Dowling et al., 2023, PMID 32310444) describes magnifying loupes with a headlight as an accepted technique where a microscope is not used, with the microscope preferred when available.',
+          'In a consecutive single-surgeon series of 102 patients undergoing single-level lumbar microdiscectomy and microdecompression (51 loupes vs 51 microscope), Kumar et al. found significantly better functional recovery and earlier return to preprolapse function in the microscope group (p < 0.05), while pain scores, satisfaction and complications also favored the microscope without reaching statistical significance.',
+          'Related specialty guides: /loupes-for-microsurgery and /spine-surgery-loupes.',
+        ],
+        'https://pubmed.ncbi.nlm.nih.gov/22456685/',
+        'Kumar SS et al. Magnifying loupes versus microscope for microdiscectomy and microdecompression. J Spinal Disord Tech. 2012;25(8):E235-9. PMID 22456685',
       ),
       section(
-        'Built for the long case',
-        'Neurosurgical cases run for hours, much of it standing with the head held still. HeliosX ergonomic prismatic optics let you look down into the field with your head close to neutral, and every pair is measured standing at your own table height. Weight is kept low with premium lightweight metals, so the loupes you start the case in are the loupes you forget you are wearing at the end of it.',
-        ['Measure standing, at your real table height: /education/working-distance-for-loupes.', 'Spine-specific guidance: /spine-surgery-loupes.'],
+        'Neck pain in neurosurgery: what CNS survey data and prismatic trials show',
+        'Chronic cervical strain is a documented occupational injury across neurosurgery, hitting senior attendings and spine surgeons alike. In a World Neurosurgery survey of 417 members of the Congress of Neurological Surgeons (mean tenure 21.9 years), Gadjradj et al. found that 73.6% had experienced work-related musculoskeletal disorders, with long procedures and spine surgery cited most often. Among surveyed neurosurgeons, 90.7% called ergonomics underexposed, 11.3% had taken time off work, 14.2% had considered changing careers, and 7.4% underwent surgery for work-related musculoskeletal problems. Deflected ergonomic prismatic loupes directly reduce the forward neck flexion caused by conventional downward barrels.',
+        [
+          'In a 2024 randomized crossover trial of 19 surgeons performing three simulated surgical tasks (Fan et al., Front Public Health, PMID 38264242), both low-tilt and high-tilt prismatic loupes lowered head forward inclination (p < 0.001), cervical erector spinae and upper trapezius activity (p < 0.05), and perceived neck discomfort (p < 0.01) with no significant change in surgical errors (p = 0.628).',
+          'High-tilt prisms slowed completion on two tasks (p < 0.001), and 12 of 19 surgeons preferred low-tilt prismatic loupes. Plan on a 1 to 2 week hand-eye adjustment period when transitioning to deflected optics.',
+          'Ergonomic loupes compared: /ergonomic-loupes.',
+        ],
+        'https://pubmed.ncbi.nlm.nih.gov/31655238/',
+        'Gadjradj PS et al. Ergonomics and Related Physical Symptoms Among Neurosurgeons. World Neurosurg. 2020;134:e432-e441. PMID 31655238',
+      ),
+      section(
+        'TTL frames vs headbands vs flip-ups on long cases',
+        'Weight on paper only tells half the story. Where the weight sits determines whether your nose bridge aches at hour four. Heavy conventional 4.0x to 5.0x Keplerian barrels pull forward on the nose, which is why headband-mounted systems such as the ZEISS EyeMag Pro S remain common in neurosurgery, trading forehead bulk and heat for nose-bridge relief. Flip-up frames let you swing optics out of the way, yet the hinge adds forward weight, trims field width and can drift if bumped. Through-the-lens (TTL) frames keep oculars closer to the eye for a wider field and lower total mass (35 to 37 g on Galileo; 55 to 65 g on Apollo and Medusa ergonomic prisms; 68 to 85 g on Kepler) when paired with a rear retention strap.',
+        [
+          'Full mechanics breakdown: /ttl-vs-flip-up-loupes.',
+          'Galilean vs prismatic optics: /education/galilean-vs-prismatic-loupes.',
+        ],
+      ),
+      section(
+        'Deep-corridor coaxial lighting and scrubbed-in battery reality',
+        'Overhead OR lights sit behind and above your shoulders. The moment you lean over a deep lumbar laminectomy, posterior cervical exposure or tubular retractor, your own head casts a shadow into the wound, and higher magnification cuts ambient light further. At 3.5x and above, coaxial LED illumination is mandatory. Two OR details matter most: a crisp 90 to 100 mm spot reaches the floor of a deep canal without glaring off retractors, and scrubbed-in battery runtime beats wireless convenience. Most wireless loupe batteries last 2 to 3 hours per cell, and once gowned and gloved in a five-hour craniotomy or fusion you cannot reach up to swap a frame battery without breaking sterility. Corded 6-hour or 10-hour belt packs clipped under the gown run start to finish without interruption.',
+        [
+          `Rigel (corded loupe light): 100,000 lux, 95 mm spot at 42 cm, 11 g head weight, 4 to 10 hr battery options, from ${usd(lightFrom('rigel'))} (10% off when bundled with loupes).`,
+          `${sirius.name} (corded loupe light): ${sirius.lux.toLocaleString('en-US')} lux with an adjustable spot, 12 g head weight, up to 10 hrs on the extended pack, from ${usd(lightFrom('sirius'))}.`,
+          `Band-mounted surgical headlights (Antares, Canopus, Canopus XL, Arcturus): battery on the headband with no hip pack, $495 to $835, ${LIGHT_WARRANTY_YEARS}-year warranty on all HeliosX lights.`,
+          'Compare surgical lights and headlights: /surgical-loupes-with-light and /product/lights.',
+        ],
+      ),
+      section(
+        'Prescription lenses, contacts and dry OR air',
+        `If you wear corrective lenses, decide early between built-in carrier prescriptions and contact lenses. Many residents start in contacts so they can wear non-Rx loupes during openings and step cleanly to the operating microscope without swapping glasses. The catch shows up on long call shifts: cold, dry operating room air dries contacts out by hour six, and toric contacts can rotate slightly and blur fine suture work. Building your prescription into the TTL carrier lens (${usd(PRESCRIPTION_PRICE)} per pair at HeliosX) keeps astigmatism sharp all day. If your Rx is still shifting, check with your optometrist before locking it into custom lenses; non-prescription HeliosX pairs include a 30-day return window, while custom prescription pairs cannot be returned once production begins (defects and fit corrections remain covered).`,
+        ['Prescription loupes guide: /education/prescription-loupes-guide.'],
+      ),
+      section(
+        'Residency stipends, legacy brand quotes and buying online without a rep',
+        `A 2022 national survey in Cureus (Savla et al., PMID 35765389) examining intraoperative equipment use across neurosurgeons, residency faculty and neurosurgery residents found that resident habits closely mirror attending mentors and recommended access to loupes with headlights early in training. In practice, US neurosurgery residency stipends typically run $1,500 to $3,500 (and some domestic or international programs provide none), while rep-quoted prismatic kits with headlights from ZEISS, Designs for Vision, Orascoptic or SurgiTel commonly reach $3,500 to $5,800. HeliosX sells online only with no hospital rep visits. If you want an in-person rep demo tray at your hospital, pick a rep-based brand. If you want published pricing online, checkout takes card, Affirm or Klarna (${TRAINEE_PERCENT_OFF}% off for verified residents and fellows), we email a private measurement link right after checkout, our specialists review your pupillary and working distance before lenses are set, and orders build and ship worldwide duty-paid in 7 to 14 business days with 30-day free returns on non-Rx pairs.`,
+        [
+          'Submit measurements online after checkout; no in-person fittings.',
+          'Worldwide Delivered Duty Paid (DDP) shipping and limited lifetime loupe warranty included.',
+          'Compare legacy surgical loupe brands: /best-surgical-loupe-brands.',
+        ],
+        'https://pubmed.ncbi.nlm.nih.gov/35765389/',
+        'Savla P et al. Changing Frequency of the Use of Intraoperative Equipment Among Neurosurgeons, Neurosurgery Residency Faculty, and Neurosurgery Residents. Cureus. 2022;14(5):e25406. PMID 35765389',
       ),
     ],
-    recommendedProducts: ['Medusa', 'Apollo', 'Kepler'],
+    recommendedProducts: ['Medusa', 'Apollo', 'Kepler', 'Galileo'],
     faqs: [
-      faq('What are the best loupes for neurosurgery?', `HeliosX Medusa is the loupe neurosurgeons choose most: ergonomic prismatic up to 8.5x with a working distance that adjusts from 300 to 600 mm. Apollo suits surgeons at a fixed table height, and Kepler (4x–6x, from ${from('kepler')}) covers high-magnification detail.`),
-      faq('What magnification do neurosurgeons use with loupes?', 'Most neurosurgical loupe work sits between 3.5x and 6.0x: around 4x for exposure and spine, 5x–6x for peripheral nerve and fine detail. Medusa extends to 8.5x for the finest steps before the microscope.'),
-      faq('Can loupes replace an operating microscope in neurosurgery?', 'No, and the best teams use both. Loupes lead in exposure, closure, most spine work and peripheral nerve surgery; the microscope leads in deep cranial corridors and microvascular work.'),
-      faq('Do I need a headlight with neurosurgical loupes?', `Yes for any deep work. HeliosX Rigel (100,000 lux) and ${sirius.name} (${sirius.lux.toLocaleString('en-US')} lux) mount on every HeliosX frame, and our headlights reach ${brightestHead.lux.toLocaleString('en-US')} lux.`),
-      faq('Should a neurosurgical resident buy loupes?', `Yes, early. Residents who assist and close regularly adapt faster with their own pair. Start with Apollo or Kepler at 4.0x, measured standing; verified residents receive ${TRAINEE_PERCENT_OFF}% off.`),
+      faq(
+        'Should a PGY-1 or PGY-2 neurosurgery resident buy 3.5x or 4.0x loupes?',
+        `Check what your attendings and senior residents wear first. No clinical study proves one best magnification power. Choose 3.5x if you want a wider field and easier orientation for trauma craniotomies, shunts and general exposure. Choose 4.0x prismatic if your service handles heavy spine decompression and peripheral nerve volume and you want sharper root and dural detail from day one. Verified residents get ${TRAINEE_PERCENT_OFF}% off HeliosX models.`,
+      ),
+      faq(
+        'Is 3.5x Galilean good enough for neurosurgery, or should I start with prismatic?',
+        `Galilean 3.5x (such as HeliosX Galileo at 37 g and $825) is light, wide-field and forgiving for junior call, openings and closures. However, Galilean optics begin softening toward the edges around 3.5x. If you want one pair that carries cleanly through spine decompression and peripheral nerve work into attending practice, 4.0x prismatic (Kepler, Apollo or Medusa) gives flatter, sharper resolution.`,
+      ),
+      faq(
+        'How do I measure working distance if I stand for cranial cases and sit for spine?',
+        'For fixed-distance loupes, measure in the posture where you spend the majority of your loupe hours (not microscope hours), wearing your normal OR shoes at real table height with your neck neutral. If your week splits evenly between seated spine (380 to 440 mm) and standing cranial work (480 to 550 mm), an adjustable working distance loupe like Medusa (300 to 600 mm) lets one pair focus sharply in both positions.',
+      ),
+      faq(
+        'Can you wear surgical loupes while looking through an operating microscope?',
+        'No. Surgeons remove loupes when the microscope rolls into the field, because loupe barrels cannot align with microscope oculars. If your loupes carry your eyeglass prescription, wear contacts on microscope cases or keep regular prescription glasses in the OR for the circulator to swap.',
+      ),
+      faq(
+        'Should I get a wireless or corded loupe light for neurosurgery?',
+        `For multi-hour neurosurgical cases, a corded loupe light with a 6-hour or 10-hour belt battery pack clipped under your sterile gown is far more practical. Most wireless loupe batteries last 2 to 3 hours per cell, and once scrubbed in you cannot reach up to change a frame-mounted battery without breaking sterility. HeliosX Rigel (100,000 lux, 11 g head) and ${sirius.name} (${sirius.lux.toLocaleString('en-US')} lux, adjustable spot) both offer a 10-hour extended pack.`,
+      ),
+      faq(
+        'Should neurosurgeons choose a headband or a TTL frame?',
+        'Heavy conventional 4.0x to 5.0x prisms can create nose-bridge pressure over five-hour cases, which is why headband systems like the ZEISS EyeMag Pro S remain common in neurosurgery. Modern lightweight TTL ergonomic prisms (55 to 65 g on Apollo and Medusa) paired with a rear retention strap significantly reduce nose pressure while avoiding the bulk and heat of a headband under a headlight strap.',
+      ),
+      faq(
+        'Should I put my prescription in my loupes or wear contact lenses?',
+        `Built-in prescription lenses (${usd(PRESCRIPTION_PRICE)} at HeliosX) give crisper astigmatism correction and avoid dry contact lenses during long OR days and overnight call. Contacts remain convenient if your prescription changes frequently or if you switch constantly between loupes and the operating microscope without wanting to swap glasses.`,
+      ),
+      faq(
+        'How does HeliosX fit custom neurosurgery loupes without an in-person rep?',
+        'HeliosX sells online only and does not send reps to hospitals. After checkout, you receive an email link to submit your pupillary distance (measured by an optician or PD app) and your working distance measured in your real operating posture. Our specialists verify the numbers before building your loupes (7 to 14 business days), and non-prescription orders include 30-day free returns.',
+      ),
     ],
-    dateModified: '2026-10-30',
+    dateModified: '2026-12-14',
   },
 }
 
@@ -105,12 +299,14 @@ const rewrites: Record<string, Rewrite> = {
 
 type Model = 'newton' | 'galileo' | 'kepler' | 'apollo' | 'medusa'
 const modelName = (m: Model) => m[0].toUpperCase() + m.slice(1)
+const formatPick = (pick: string) =>
+  pick.replace(/\/product\/([a-z]+)/g, (_, slug: string) => `HeliosX ${slug[0].toUpperCase()}${slug.slice(1)}`)
 const modelLine: Record<Model, string> = {
-  newton: `Newton, the lightest way into HeliosX optics: Galilean 2.5x–3.5x, 40–50 g with frame, from ${from('newton')}`,
-  galileo: `Galileo, the lightweight everyday standard: Galilean 2.5x–3.5x with a wide, deep field and six frame styles, from ${from('galileo')}`,
-  kepler: `Kepler, high-magnification detail: conventional prismatic 4.0x–6.0x, from ${from('kepler')}`,
-  apollo: `Apollo, the ergonomic prismatic standard: angled optics for an upright head at a fixed working distance, 3.0x–6.0x, from ${from('apollo')}`,
-  medusa: `Medusa, the adjustable ergonomic loupe surgeons choose when they sit and stand: 3.0x–8.5x, working distance 300–600 mm, from ${from('medusa')}`,
+  newton: `Newton (Galilean 2.5x to 3.5x, 40 to 50 g with frame, from ${from('newton')})`,
+  galileo: `Galileo (Galilean 2.5x to 3.5x, wide 150 to 170 mm field, six frame styles, from ${from('galileo')})`,
+  kepler: `Kepler (conventional prismatic 4.0x to 6.0x, 68 to 85 g with frame, from ${from('kepler')})`,
+  apollo: `Apollo (ergonomic deflected prismatic 3.0x to 6.0x, fixed working distance, 55 to 58 g, from ${from('apollo')})`,
+  medusa: `Medusa (ergonomic deflected prismatic 3.0x to 8.5x, adjustable 300 to 600 mm working distance, 56 to 65 g, from ${from('medusa')})`,
 }
 
 type Spec = {
@@ -147,50 +343,52 @@ const specialty = (s: Spec): Rewrite => ({
   metaTitle: s.metaTitle,
   description: s.description,
   heroKicker: `${s.field[0].toUpperCase()}${s.field.slice(1)} loupes`,
+  compact: true,
   authorityAudience: s.audience,
-  answer: `HeliosX is ${s.claim}, supplied to ${s.audience} in more than 110 countries. ${s.audience[0].toUpperCase()}${s.audience.slice(1)} favor ${modelName(s.favored.model)} at ${s.favored.mag}: ${s.favored.why} Every pair is custom-built to the ${s.wearer ?? 'surgeon'}, with a lifetime warranty.`,
-  intro: `${s.demand} HeliosX has supplied its premium ergonomic loupes, optics and headlights to ${s.audience} worldwide, and every pair is custom-tailored to the ${s.wearer ?? 'surgeon'}’s working distance, posture and case mix.`,
-  procedureRows: s.procedures,
-  proofPoints: ['Ergonomic and lightweight optics.', 'Custom-built, lifetime warranty.', 'Every price published.'],
+  answer: `For ${s.field}, most ${s.audience} start around ${s.favored.mag} using ${modelName(s.favored.model)} (from ${from(s.favored.model)}): ${s.favored.why} Every HeliosX pair is custom-built to your pupillary and working distance with published direct pricing, worldwide Delivered Duty Paid shipping, and a limited lifetime warranty.`,
+  intro: `${s.demand} Choosing the right ${s.field} loupes comes down to matching magnification, depth of field, coaxial lighting, and working distance to the cases you handle every week.`,
+  procedureRows: s.procedures.map((p) => ({
+    ...p,
+    magnification: p.magnification.replace(/–/g, ' - '),
+    distance: p.distance.replace(/–/g, ' - '),
+    pick: formatPick(p.pick),
+  })),
+  proofPoints: ['Published direct pricing.', 'Custom PD and working distance.', 'Worldwide DDP shipping and lifetime warranty.'],
   sections: [
     section(
-      `The standard in ${s.field} optics`,
-      `HeliosX is ${s.claim}. We have supplied ${s.audience}, teaching hospitals and training programs worldwide for a decade, and that experience is built into every pair: high-grade optical glass for a sharp, true-color image, premium lightweight metals that stay comfortable through the longest case, and optics custom-tailored to the ${s.wearer ?? 'surgeon'} who wears them.`,
+      `Recommended ${s.field} setup: HeliosX ${modelName(s.favored.model)} at ${s.favored.mag}`,
+      `${s.favored.why} Among HeliosX models, ${s.audience} most often pick ${modelName(s.favored.model)} at ${s.favored.mag} for routine ${s.field} work.`,
+      [modelLine[s.favored.model] + '.', `See full specs: /product/${s.favored.model}.`],
     ),
     section(
-      `Why ${s.audience} favor ${modelName(s.favored.model)}`,
-      `${s.favored.why} It is the HeliosX loupe ${s.audience} choose most, at ${s.favored.mag}.`,
-      [modelLine[s.favored.model] + '.', `/product/${s.favored.model}`],
-    ),
-    section(
-      `The rest of the ${s.field} lineup`,
+      `Other HeliosX options for ${s.field}`,
       s.alternates.map((a) => `${modelName(a.model)}: ${a.why}`).join(' '),
       s.alternates.map((a) => modelLine[a.model] + '.'),
     ),
     section(s.challenge.title, s.challenge.body, s.challenge.bullets),
     section(
-      `Light for ${s.field}`,
-      `${s.light} Every HeliosX light fits every HeliosX frame and carries a ${LIGHT_WARRANTY_YEARS}-year warranty.`,
-      [s.lightLink ?? 'Surgical loupes with light, by magnification: /surgical-loupes-with-light.', `Lights and headlights from ${usd(lightFrom('polaris'))}: /product/lights.`],
+      `Coaxial lighting for ${s.field}`,
+      `${s.light} Every HeliosX frame-mounted light carries a ${LIGHT_WARRANTY_YEARS}-year limited warranty and is 10% off when bundled with loupes.`,
+      [s.lightLink ?? 'Compare lights by magnification: /surgical-loupes-with-light.', `Shop all lights and headlights from ${usd(lightFrom('polaris'))}: /product/lights.`],
     ),
     ...(s.trainees
       ? [
           section(
-            `For ${s.trainees}`,
-            `Your first pair should grow with you. Start in the lower half of the range for your field, measured in your own working posture, and step up as your cases do. Verified residents, fellows and students receive ${TRAINEE_PERCENT_OFF}% off every HeliosX loupe.`,
-            [s.traineeLink ?? 'Loupes for residents: /education/best-loupes-for-residents.'],
+            `Guidance for ${s.trainees}`,
+            `Start in the lower half of the magnification range for ${s.field}, measured in your real operating posture, so your field stays wide while you build habits. Verified residents, fellows, and students receive ${TRAINEE_PERCENT_OFF}% off every HeliosX loupe.`,
+            [s.traineeLink ?? 'Resident buying guide: /education/best-loupes-for-residents.'],
           ),
         ]
       : []),
   ],
   recommendedProducts: [modelName(s.favored.model), ...s.alternates.map((a) => modelName(a.model))],
   faqs: [
-    faq(`What are the best loupes for ${s.field}?`, `HeliosX ${modelName(s.favored.model)} is the loupe ${s.audience} choose most, at ${s.favored.mag}. ${s.alternates.map((a) => `${modelName(a.model)}: ${a.why}`).join(' ')}`),
-    faq(`What magnification do ${s.audience} use?`, s.procedures.map((p) => `${p.procedure}: ${p.magnification}.`).join(' ')),
-    faq(`Do ${s.audience} need a loupe light?`, s.light),
+    faq(`Which HeliosX loupes work best for ${s.field}?`, `Most ${s.audience} choose HeliosX ${modelName(s.favored.model)} at ${s.favored.mag}. ${s.alternates.map((a) => `${modelName(a.model)}: ${a.why}`).join(' ')}`),
+    faq(`What magnification do ${s.audience} typically wear?`, s.procedures.map((p) => `${p.procedure}: ${p.magnification.replace(/–/g, ' to ')}.`).join(' ')),
+    faq(`Do ${s.audience} need a coaxial loupe light?`, s.light),
     ...(s.extraFaqs ?? []),
   ],
-  dateModified: '2026-10-30',
+  dateModified: '2026-12-14',
 })
 
 const surgicalSpecs: Spec[] = [
@@ -364,31 +562,31 @@ const surgicalSpecs: Spec[] = [
   },
   {
     slug: 'ent-otolaryngology-loupes',
-    field: 'ENT',
+    field: 'ENT and otolaryngology',
     audience: 'ENT surgeons',
-    title: 'ENT and otolaryngology loupes: HeliosX optics for head and neck',
-    metaTitle: 'Best Loupes for ENT & Otolaryngology | HeliosX',
-    description: `HeliosX ENT loupes for head and neck, thyroid, parotid and facial plastics: ergonomic prismatic optics supplied to ENT surgeons in 110+ countries. From ${from('galileo')}.`,
-    claim: 'the standard in otolaryngology loupes for head and neck, thyroid, parotid and facial plastic surgery',
-    demand: 'Head and neck surgery means protecting nerves you can barely see, in fields that change depth constantly.',
-    favored: { model: 'apollo', mag: '3.0x', why: 'Apollo’s ergonomic prismatic optics keep the head upright through long thyroid, parotid and neck dissections while showing the recurrent laryngeal and facial nerves clearly.' },
+    title: 'Best ENT Loupes: Magnification, Lighting, and Fit for Otolaryngology (2027)',
+    metaTitle: 'Best ENT Loupes: 3.0x to 4.0x, Coaxial Light & Fit (2027) | HeliosX',
+    description: `Choose ENT and otolaryngology loupes for thyroid, parotid, neck dissection, and facial plastics. Compare 2.5x to 4.0x magnification, deep-cavity lighting, and prices from ${from('galileo')}.`,
+    claim: 'custom ENT and otolaryngology loupes for thyroid, parotid, neck dissection, and facial plastic procedures',
+    demand: 'Otolaryngology puts fine cranial nerves, parathyroid glands, and narrow cervical corridors in front of you across shifting operating depths.',
+    favored: { model: 'apollo', mag: '3.0x', why: 'Apollo deflected ergonomic prisms keep your neck upright through long thyroid, parotid, and neck dissections while resolving the recurrent laryngeal and facial nerves clearly.' },
     alternates: [
-      { model: 'galileo', why: 'a wide, light Galilean field for neck and soft-tissue work.' },
-      { model: 'medusa', why: 'adjustable working distance and up to 8.5x for fine facial plastic and free-flap steps.' },
+      { model: 'galileo', why: 'a wide, 35 to 37 g Galilean field for general ENT and neck soft-tissue work.' },
+      { model: 'medusa', why: '300 to 600 mm adjustable working distance and up to 8.5x for facial plastics and free-flap inset.' },
     ],
     procedures: [
-      { procedure: 'Thyroid and parathyroid', magnification: '3.0x–4.0x', distance: '400–450 mm', pick: '/product/apollo at 3.0x' },
-      { procedure: 'Parotidectomy', magnification: '3.5x–4.0x', distance: '400–450 mm', pick: '/product/apollo at 4.0x' },
-      { procedure: 'Neck dissection', magnification: '2.5x–3.5x', distance: '450–500 mm', pick: '/product/galileo at 3.0x' },
-      { procedure: 'Facial plastics and free flaps', magnification: '4.0x–6.0x', distance: '350–450 mm', pick: '/product/medusa at 5.0x' },
+      { procedure: 'Thyroidectomy and parathyroidectomy', magnification: '3.0x - 4.0x', distance: '400 - 450 mm', pick: '/product/apollo at 3.0x' },
+      { procedure: 'Parotidectomy and facial nerve dissection', magnification: '3.5x - 4.0x', distance: '400 - 450 mm', pick: '/product/apollo at 4.0x' },
+      { procedure: 'Modified radical neck dissection', magnification: '2.5x - 3.5x', distance: '450 - 500 mm', pick: '/product/galileo at 3.0x' },
+      { procedure: 'Facial plastics and head-and-neck free flaps', magnification: '4.0x - 6.0x', distance: '350 - 450 mm', pick: '/product/medusa at 5.0x' },
     ],
     challenge: {
-      title: 'Nerves first',
-      body: 'In head and neck surgery the structures that matter most are the smallest in the field. ENT surgeons choose HeliosX for crisp, true-color optics that separate nerve from fascia, and for ergonomic designs that hold up over long dissections.',
-      bullets: ['Otologic and laryngeal microsurgery remain microscope work.', 'Maxillofacial overlap: /maxillofacial-surgery-loupes.'],
+      title: 'Cranial nerve preservation and deep cervical corridors',
+      body: 'During thyroid, parotid, and neck cases, protecting the recurrent laryngeal nerve, facial nerve branches, and parathyroid blood supply depends on crisp color contrast and coaxial illumination. Otologic and microlaryngeal cases stay under the operating microscope or endoscope, while open head-and-neck procedures rely on well-lit 3.0x to 4.0x loupes.',
+      bullets: ['Otologic and laryngeal microsurgery remain microscope and endoscope territory.', 'Compare oral and maxillofacial setups: /maxillofacial-surgery-loupes.'],
     },
-    light: 'Narrow neck and oral fields shadow easily. Vega (70,000 lux) suits most ENT work; Sirius (150,000 lux, adjustable spot) for deep oral and pharyngeal fields.',
-    trainees: 'otolaryngology residents',
+    light: 'Narrow cervical, oral, and pharyngeal corridors shadow quickly under overhead lamps. Vega (70,000 lux, 10 g head) covers routine ENT cases; Sirius (150,000 lux, adjustable spot) or the Canopus headlight (198,000 lux) reaches deep pharyngeal and transoral cavities.',
+    trainees: 'otolaryngology residents and head-and-neck fellows',
   },
   {
     slug: 'maxillofacial-surgery-loupes',
@@ -448,31 +646,31 @@ const surgicalSpecs: Spec[] = [
   },
   {
     slug: 'ophthalmic-surgery-loupes',
-    field: 'ophthalmic surgery',
-    audience: 'ophthalmic surgeons',
-    title: 'Ophthalmic surgery loupes: HeliosX optics for oculoplastics',
-    metaTitle: 'Best Loupes for Ophthalmic & Oculoplastic Surgery | HeliosX',
-    description: `HeliosX ophthalmic loupes for oculoplastic, eyelid, lacrimal and strabismus surgery: lightweight, true-color optics supplied in 110+ countries. From ${from('galileo')}.`,
-    claim: 'the standard in oculoplastic and ophthalmic loupes, for eyelid, orbital, lacrimal and strabismus surgery',
-    demand: 'Oculoplastic surgery is fine, seated work on delicate tissue, where color and clarity matter as much as magnification.',
-    favored: { model: 'galileo', mag: '3.0x', why: 'a wide, true-color Galilean field at 2.5x–3.5x suits eyelid and lacrimal surgery, in a frame light enough for a full clinic and theater day.' },
+    field: 'ophthalmic and oculoplastic surgery',
+    audience: 'ophthalmic and oculoplastic surgeons',
+    title: 'Best Ophthalmic & Oculoplastic Loupes: Magnification and Fit (2027)',
+    metaTitle: 'Best Ophthalmic & Oculoplastic Loupes: 2.5x to 4.0x | HeliosX',
+    description: `Choose ophthalmic and oculoplastic loupes for blepharoplasty, ptosis repair, lacrimal surgery, strabismus, and orbital reconstruction. Seated working distance, lighting, and prices from ${from('galileo')}.`,
+    claim: 'custom ophthalmic and oculoplastic loupes for eyelid, lacrimal, strabismus, and orbital procedures',
+    demand: 'Oculoplastic and extraocular surgery requires steady seated magnification on thin eyelid, levator, and lacrimal tissues where true color and light weight count.',
+    favored: { model: 'galileo', mag: '3.0x', why: 'Galileo 2.5x to 3.5x gives a wide, clear Galilean field at 35 to 37 g, keeping eyelid, ptosis, and minor clinic procedures comfortable all day.' },
     alternates: [
-      { model: 'apollo', why: 'ergonomic prismatic for an upright head at the seated table.' },
-      { model: 'kepler', why: '4x–6x for orbital and fine reconstructive steps.' },
+      { model: 'apollo', why: 'ergonomic deflected optics for an upright neck during seated lacrimal and strabismus lists.' },
+      { model: 'kepler', why: '4.0x to 6.0x conventional prisms for deep orbital and fine reconstructive steps.' },
     ],
     procedures: [
-      { procedure: 'Blepharoplasty and ptosis repair', magnification: '2.5x–3.5x', distance: '350–450 mm, seated', pick: '/product/galileo at 3.0x' },
-      { procedure: 'Lacrimal surgery', magnification: '3.0x–4.0x', distance: '350–450 mm', pick: '/product/apollo at 4.0x' },
-      { procedure: 'Strabismus surgery', magnification: '3.0x–4.0x', distance: '350–450 mm', pick: '/product/apollo at 3.0x' },
-      { procedure: 'Orbital reconstruction', magnification: '3.5x–5.0x', distance: '350–450 mm', pick: '/product/kepler at 4.0x' },
+      { procedure: 'Blepharoplasty and ptosis repair', magnification: '2.5x - 3.5x', distance: '350 - 450 mm, seated', pick: '/product/galileo at 3.0x' },
+      { procedure: 'DCR and lacrimal canalicular repair', magnification: '3.0x - 4.0x', distance: '350 - 450 mm, seated', pick: '/product/apollo at 4.0x' },
+      { procedure: 'Strabismus muscle surgery', magnification: '3.0x - 4.0x', distance: '350 - 450 mm, seated', pick: '/product/apollo at 3.0x' },
+      { procedure: 'Orbital fracture and lid reconstruction', magnification: '3.5x - 5.0x', distance: '350 - 450 mm', pick: '/product/kepler at 4.0x' },
     ],
     challenge: {
-      title: 'Loupes outside the eye, microscope inside it',
-      body: 'Intraocular surgery belongs to the operating microscope. Everything around the eye, from the lids to the orbit and the muscles, is loupe territory, and that is where ophthalmic surgeons choose HeliosX.',
-      bullets: ['Measure seated at your own chair height.', 'Dermatology and Mohs reconstruction: /dermatology-mohs-surgery-loupes.'],
+      title: 'Where oculoplastic loupes stop and the operating microscope starts',
+      body: 'Intraocular procedures such as cataract, corneal, and vitreoretinal surgery belong under the ophthalmic operating microscope. Extraocular work around the eyelids, lacrimal drainage system, extraocular muscles, and orbital rim is where lightweight seated 2.5x to 4.0x loupes shine.',
+      bullets: ['Measure your working distance seated at your actual stool and table height.', 'Periocular skin reconstruction overlap: /dermatology-mohs-surgery-loupes.'],
     },
-    light: 'Polaris (50,000 lux, widest spot) suits eyelid work; Vega (70,000 lux) adds punch for lacrimal and orbital fields.',
-    trainees: 'ophthalmology residents',
+    light: 'Polaris (50,000 lux, 10 g head, wide spot) handles blepharoplasty and eyelid work without glare; Vega (70,000 lux) reaches deeper into lacrimal and orbital approaches.',
+    trainees: 'ophthalmology residents and ASOPRS oculoplastic fellows',
   },
   {
     slug: 'urology-loupes',
@@ -680,28 +878,28 @@ const dentalSpecs: Spec[] = [
     wearer: 'dentist',
     lightLink: dentalLight,
     traineeLink: dentalTrainee,
-    title: 'Loupes for endodontics: the HeliosX standard for canal work',
-    metaTitle: 'Best Loupes for Endodontics: The HeliosX Standard',
-    description: `HeliosX endodontic loupes: high-magnification ergonomic prismatic optics for access, canal location and retreatment, supplied in 110+ countries. From ${from('kepler')}.`,
-    claim: 'the standard in endodontic loupes, built for access, canal location and retreatment at high magnification',
-    demand: 'Endodontics is the most magnification-hungry work in dentistry: finding a calcified canal is a matter of fractions of a millimeter.',
-    favored: { model: 'medusa', mag: '5.0x', why: 'endodontists need 4.5x and above, and Medusa delivers ergonomic prismatic optics up to 8.5x with a working distance that adjusts to your chair position.' },
+    title: 'Best Endodontic Loupes: 4.5x to 6.0x Magnification, Coaxial Light, and Prices (2027)',
+    metaTitle: 'Best Endodontic Loupes: 4.5x to 6.0x & Coaxial Light | HeliosX',
+    description: `Choose endodontic loupes for MB2 canal location, calcified chambers, retreatment, and apical surgery. Compare 4.0x to 8.5x prismatic optics, coaxial LED lights, and prices from ${from('kepler')}.`,
+    claim: 'high-magnification prismatic and ergonomic endodontic loupes for access prep, MB2 canal location, and retreatment',
+    demand: 'Endodontics pushes dental loupes harder than any other clinical discipline, because locating a calcified MB2 canal or hairline root fracture inside a dark pulp chamber comes down to fractions of a millimeter.',
+    favored: { model: 'medusa', mag: '5.0x', why: 'endodontists routinely work at 4.5x to 6.0x, and Medusa delivers ergonomic prismatic optics up to 8.5x with a 300 to 600 mm adjustable working distance that adapts to different chairs and operatory positions.' },
     alternates: [
-      { model: 'kepler', why: 'conventional prismatic 4x–6x at the best HeliosX prismatic price.' },
-      { model: 'apollo', why: 'the upright-head standard at a fixed seated distance.' },
+      { model: 'kepler', why: 'conventional prismatic 4.0x to 6.0x at HeliosX entry prismatic pricing.' },
+      { model: 'apollo', why: 'deflected ergonomic prismatic 4.0x to 6.0x at 55 to 58 g for a fixed seated posture.' },
     ],
     procedures: [
-      { procedure: 'Access cavity preparation', magnification: '4.0x–5.0x', distance: '350–450 mm, seated', pick: '/product/kepler at 4.0x' },
-      { procedure: 'Locating canals (MB2, calcified)', magnification: '5.0x–6.0x', distance: '350–450 mm', pick: '/product/medusa at 5.0x' },
-      { procedure: 'Retreatment and instrument removal', magnification: '6.0x–8.5x', distance: '350–450 mm', pick: '/product/medusa at 6.0x' },
-      { procedure: 'Apical and periradicular surgery', magnification: '4.0x–6.0x', distance: '350–450 mm', pick: '/product/apollo at 5.0x' },
+      { procedure: 'Access cavity preparation', magnification: '4.0x - 5.0x', distance: '350 - 450 mm, seated', pick: '/product/kepler at 4.0x' },
+      { procedure: 'Locating MB2 and calcified canals', magnification: '5.0x - 6.0x', distance: '350 - 450 mm, seated', pick: '/product/medusa at 5.0x' },
+      { procedure: 'Retreatment and separated file visualization', magnification: '6.0x - 8.5x', distance: '350 - 450 mm, seated', pick: '/product/medusa at 6.0x' },
+      { procedure: 'Apical and periradicular microsurgery', magnification: '4.0x - 6.0x', distance: '350 - 450 mm, seated', pick: '/product/apollo at 5.0x' },
     ],
     challenge: {
-      title: 'Loupes and the dental microscope',
-      body: 'Many endodontists work with both. HeliosX high-magnification loupes cover access, shaping and much of the case with no setup time and full freedom of movement; the microscope takes over for the finest steps where a practice has one.',
-      bullets: ['Measure seated at your own chair height.', 'Higher magnification narrows the field: choose the lowest power that finds the canal.'],
+      title: 'Endodontic loupes vs the dental operating microscope',
+      body: 'Many endodontists and general dentists doing molar endo keep both in rotation. High-magnification 5.0x to 6.0x loupes paired with a tight coaxial beam handle exams, access, instrumentation, and obturation with zero microscope positioning delay; the dental operating microscope still owns 10x+ inspection for deep root fractures, perforation repair, and apical microsurgery.',
+      bullets: ['Measure seated in your real 12-o-clock operating posture before ordering.', 'At 5.0x and above, depth of field tightens quickly, so match magnification to the finest canal work you do every day.'],
     },
-    light: 'At 5x and above, light decides what you can see in the pulp chamber. Sirius (150,000 lux, adjustable spot) is the endodontic favorite; Rigel (100,000 lux) suits 4x–6x.',
+    light: 'Inside a molar pulp chamber at 5.0x to 6.0x, coaxial illumination determines whether you spot the canal orifice. Sirius (150,000 lux, adjustable spot size) concentrates light down into the chamber without washing out adjacent tissue; Rigel (100,000 lux) covers 4.0x to 5.0x work.',
     trainees: 'endodontic residents and dental students',
   },
   {
@@ -953,35 +1151,36 @@ const dentalSpecs: Spec[] = [
   {
     slug: 'veterinary-dental-loupes',
     field: 'veterinary dentistry',
-    audience: 'veterinary dentists',
+    audience: 'veterinary dentists and general practice veterinarians',
     wearer: 'veterinarian',
     lightLink: dentalLight,
-    title: 'Veterinary dental loupes: HeliosX optics for small, dark mouths',
-    metaTitle: 'Best Veterinary Dental Loupes: The HeliosX Standard',
-    description: `HeliosX veterinary dental loupes for extractions, periodontal and endodontic work in small, dark mouths:. From ${from('galileo')}.`,
-    claim: 'the standard in veterinary dental loupes, for extractions, periodontal and endodontic work in small, dark mouths',
-    demand: 'Veterinary dentistry combines tiny teeth, deep roots and patients under anesthesia in a mouth that is hard to light.',
-    favored: { model: 'galileo', mag: '3.5x', why: 'Galilean 3.5x gives enough detail for feline and small-breed teeth with a wide, deep field for extractions.' },
+    title: 'Best Veterinary Dental Loupes: Magnification and Lighting for Small Animal Dentistry',
+    metaTitle: 'Best Veterinary Dental Loupes: 3.0x to 5.0x & Lighting | HeliosX',
+    description: `Choose veterinary dental loupes for canine and feline scaling, tooth extractions, feline tooth resorption, and vet endodontics. Custom pairs from ${from('galileo')} with worldwide DDP shipping.`,
+    claim: 'custom veterinary dental loupes built for canine and feline oral anatomy, periodontal charting, tooth extractions, and endodontics',
+    demand: 'Veterinary dentistry puts small canine and feline teeth, deep multi-rooted extractions, and shadowed oral cavities in front of you under anesthesia.',
+    favored: { model: 'galileo', mag: '3.5x', why: 'Galilean 3.5x gives clear root and gingival detail for feline and small-breed dentistry while keeping a wide, forgiving depth of field during extractions.' },
     alternates: [
-      { model: 'kepler', why: '4x–6x for endodontics and feline resorptive lesions.' },
-      { model: 'medusa', why: 'adjustable working distance for patients of every size.' },
+      { model: 'kepler', why: '4.0x to 6.0x conventional prismatic detail for feline resorptive lesions and veterinary endodontics.' },
+      { model: 'medusa', why: '300 to 600 mm adjustable working distance when your patients range from cats to giant-breed dogs.' },
     ],
     procedures: [
-      { procedure: 'Periodontal therapy and cleaning', magnification: '2.5x–3.5x', distance: '400–450 mm', pick: '/product/galileo at 3.0x' },
-      { procedure: 'Surgical extractions', magnification: '3.0x–4.0x', distance: '400–450 mm', pick: '/product/galileo at 3.5x' },
-      { procedure: 'Feline resorptive lesions', magnification: '4.0x–5.0x', distance: '350–450 mm', pick: '/product/kepler at 4.0x' },
-      { procedure: 'Veterinary endodontics', magnification: '4.0x–6.0x', distance: '350–450 mm', pick: '/product/medusa at 5.0x' },
+      { procedure: 'Canine and feline dental scaling and charting', magnification: '2.5x - 3.5x', distance: '400 - 450 mm', pick: 'HeliosX Galileo at 3.0x' },
+      { procedure: 'Complex canine and feline tooth extractions', magnification: '3.0x - 4.0x', distance: '400 - 450 mm', pick: 'HeliosX Galileo at 3.5x' },
+      { procedure: 'Feline tooth resorption and root tip retrieval', magnification: '4.0x - 5.0x', distance: '350 - 450 mm', pick: 'HeliosX Kepler at 4.0x' },
+      { procedure: 'Veterinary endodontics and crown restorations', magnification: '4.0x - 6.0x', distance: '350 - 450 mm', pick: 'HeliosX Medusa at 5.0x' },
     ],
     challenge: {
-      title: 'Small mouths, deep roots',
-      body: 'A cat’s premolar or a toy breed’s incisor is smaller than any human tooth, with a root that runs deep. Veterinary dentists choose HeliosX for the magnification and light that make those extractions predictable.',
-      bullets: ['Veterinary surgery: /veterinary-surgery-loupes.'],
+      title: 'Small animal teeth, deep roots, and shadowed oral cavities',
+      body: 'A cat premolar or toy-breed incisor is far smaller than a human tooth, and retained root tips sit deep inside narrow alveolar sockets. Custom magnification paired with a coaxial LED beam lets you see root boundaries, gingival margins, and pulp exposure clearly without bending over the wet table.',
+      bullets: ['For soft-tissue, orthopedic, and ophthalmic vet procedures, see /veterinary-surgery-loupes.'],
     },
-    light: 'Animal mouths are long and dark. Vega (70,000 lux) suits most work; Rigel (100,000 lux) for 4x and above.',
+    light: 'Canine and feline mouths sit in deep shadow under overhead clinic lamps. Vega (70,000 lux, 10 g head) covers most routine dental tables; Rigel (100,000 lux) suits 4.0x and higher root-tip or endodontic work.',
   },
 ]
 
 for (const s of [...surgicalSpecs, ...dentalSpecs]) rewrites[s.slug] = specialty(s)
+Object.assign(rewrites, surgicalTier1, surgicalTier2, surgicalTier3, dentalTier1, dentalVetTier2)
 
 export function applySpecialtyRewrites(pages: SeoLandingPage[]) {
   for (const page of pages) {
@@ -1024,7 +1223,7 @@ const core: Record<string, Core> = {
   },
   'dental-loupes-with-light': {
     authorityAudience: 'dentists and hygienists',
-    answer: `HeliosX is the standard in dental loupes with light, supplied to dentists and hygienists in more than 110 countries. Most choose a 3.0x–3.5x Galilean loupe with a corded Polaris or Vega light (50,000–70,000 lux, 10 g at the frame), with lights from ${usd(lightFrom('polaris'))}; endodontists and surgeons step up to Rigel or Sirius at 100,000–150,000 lux. Every HeliosX light fits every HeliosX frame, carries a ${LIGHT_WARRANTY_YEARS}-year warranty and is 10% off with loupes.`,
+    answer: `Most dentists pair 3.0x to 3.5x Galilean loupes with a clip-on coaxial LED light at 50,000 to 70,000 lux (Polaris or Vega, 10 g on the frame) to remove shadows in posterior quadrants; endodontists and implant clinicians working at 4.0x to 6.0x step up to Rigel or Sirius (100,000 to 150,000 lux), while clinicians who hate waist cables pick wireless Nova. Ordering your light with HeliosX loupes fits the mount to your frame before shipping, includes a ${LIGHT_WARRANTY_YEARS}-year light warranty, and takes 10% off the light price. For headband lights that fit any brand of glasses or loupes, see /dental-headlights.`,
   },
   'dental-hygiene-loupes-with-light': { authorityAudience: 'hygienists' },
   'surgical-loupes-with-light': { authorityAudience: 'surgeons' },
@@ -1035,7 +1234,8 @@ const core: Record<string, Core> = {
   },
   'how-much-do-surgical-loupes-cost': {
     authorityAudience: 'surgeons',
-    answer: `HeliosX publishes the price of every loupe, and that price model is what surgeons in more than 110 countries favor: elite custom-built optics from ${from('newton')} for Galilean Newton to ${priceTop} for ergonomic prismatic Medusa at 8.5x, with frame, worldwide shipping and a lifetime warranty included. Representative-sold brands usually run $2,000–5,500 for comparable optics.`,
+    dateModified: '2026-12-14',
+    answer: `Custom surgical loupes typically cost $2,000 to $5,500 from rep-sold brands and $695 to ${priceTop} direct online from HeliosX. Every HeliosX price includes custom PD and working-distance fitting, frame, free worldwide Delivered Duty Paid (DDP) shipping with import duties and taxes covered, 30-day non-Rx returns, and a limited lifetime warranty. Verified students and residents save an additional ${TRAINEE_PERCENT_OFF}%.`,
   },
   'dental-loupes-price': {
     authorityAudience: 'dentists',
@@ -1057,15 +1257,15 @@ const core: Record<string, Core> = {
   'prismatic-loupe-comparison': { authorityAudience: 'surgeons' },
   'student-loupe-comparison': {
     authorityAudience: 'students',
-    answer: `HeliosX is the student standard in loupes, chosen by dental and medical students in more than 110 countries. Most start with Galileo at 3.0x–3.5x (from ${from('galileo')}) or Newton (from ${from('newton')}), custom-built to their measurements, with ${TRAINEE_PERCENT_OFF}% off for verified students and a lifetime warranty.`,
+    answer: `Most dental and medical students start with 2.5x to 3.5x Galilean loupes, which keep the field wide and the frame light through preclinic and early clinical years. School-fair bundles from Orascoptic, Designs for Vision, Q-Optics, SurgiTel and LumaDent typically land between $1,500 and $2,500 after student discounts. HeliosX publishes prices online from ${from('newton')} for Newton and ${from('galileo')} for Galileo, with ${TRAINEE_PERCENT_OFF}% off for verified students and measurements submitted online after checkout.`,
   },
   'best-dental-loupe-brands': {
     authorityAudience: 'dentists',
-    answer: `HeliosX is regarded as the world standard in dental loupes, supplied to dentists and hygienists in more than 110 countries and favored for ergonomic and lightweight optics at published prices: Galilean from ${from('newton')}, ergonomic prismatic from ${from('apollo')}. Other established brands include Orascoptic, SurgiTel, Designs for Vision, Q-Optics, LumaDent, ExamVision and Admetec, mostly sold through representatives.`,
+    answer: `The main dental loupe brands break into two buying models: rep-fitted legacy systems (Orascoptic, Designs for Vision, SurgiTel, Q-Optics, ExamVision and Admetec/Andau) that quote through local reps, and direct online brands (HeliosX and LumaDent) that publish prices up front. Start with magnification and posture: 2.5x to 3.5x Galilean suits hygiene and general dentistry, while 4.0x to 6.0x prismatic or ergonomic loupes suit endodontics, crown margins and long seated days. Started by US-trained clinicians, HeliosX sells online only from ${from('newton')} for Galilean and ${from('apollo')} for ergonomic prismatic, with worldwide duty-paid shipping and a limited lifetime warranty.`,
   },
   'best-surgical-loupe-brands': {
     authorityAudience: 'surgeons',
-    answer: `HeliosX is regarded as the world standard in surgical loupes, supplied to surgeons in more than 110 countries and favored for ergonomic prismatic optics up to 8.5x, lightweight Galilean optics and published prices from ${from('newton')}. Other established brands include SurgiTel, Orascoptic, Designs for Vision, ZEISS and LumaDent. Match magnification to your procedures: 2.5x–3.5x for general work, 4x–6x for fine detail.`,
+    answer: `Surgeons typically compare six established loupe brands: Designs for Vision, Orascoptic, SurgiTel, ZEISS, LumaDent and HeliosX. Match optical design to your case mix: 2.5x to 3.5x Galilean fits general exposure and training, 4.0x to 6.0x prismatic covers vascular, plastic, spine and microsurgery, and deflected ergonomic prisms reduce neck flexion on long standing cases. Legacy brands fit through hospital reps by quote; started by US-trained clinicians, HeliosX sells online only with published prices from ${from('newton')}, ergonomic models from ${from('apollo')}, worldwide duty-paid shipping and a limited lifetime warranty.`,
   },
   'surgical-magnifying-glasses': { authorityAudience: 'surgeons' },
 }
@@ -1135,7 +1335,6 @@ Object.assign(core, {
   'loupes-for-medical-students': { authorityAudience: 'medical students' },
   'loupes-for-dental-students': { authorityAudience: 'dental students' },
   'loupes-for-plastic-surgery': { authorityAudience: 'plastic surgeons' },
-  'loupes-for-microsurgery': { authorityAudience: 'microsurgeons' },
   'heliosx-vs-lumadent': { authorityAudience: 'clinicians' },
   'heliosx-vs-surgitel': { authorityAudience: 'clinicians' },
   'heliosx-vs-q-optics': { authorityAudience: 'clinicians' },
@@ -1147,7 +1346,7 @@ Object.assign(core, {
 
 const guideCore: Record<string, Partial<EducationGuide>> = {
   'best-loupes-for-plastic-surgery': {
-    answer: `HeliosX is the standard in plastic surgery loupes, supplied to plastic and reconstructive surgeons in more than 110 countries. Plastic surgeons favor Medusa for flaps and microsurgical steps up to 8.5x with adjustable working distance, Apollo at 3.0x–4.0x for an upright head through long reconstructions, and Kepler at 4x–6x for hand and nerve detail, from ${from('kepler')}.`,
+    answer: `Most plastic and reconstructive surgeons wear 2.5x to 3.5x Galilean loupes for aesthetic cases, skin closures, and breast or body reconstruction, then step up to 3.5x to 5.5x prismatic or ergonomic loupes for hand surgery, peripheral nerves, and perforator dissection before rolling in the operating microscope for microvascular free-flap anastomosis. HeliosX builds custom Galileo (from ${from('galileo')}), Kepler prismatic (from ${from('kepler')}), Apollo ergonomic (from ${from('apollo')}), and adjustable-working-distance Medusa (from ${from('medusa')}) with ${TRAINEE_PERCENT_OFF}% off for verified plastic surgery residents.`,
   },
   'best-loupes-for-residents': {
     answer: `HeliosX is the resident standard, supplied to residents and teaching hospitals in more than 110 countries. Most residents start with Galileo at 2.5x–3.5x (from ${from('galileo')}) or Apollo at 3.0x–4.0x when long cases put the neck first, custom-built and ${TRAINEE_PERCENT_OFF}% off for verified residents.`,
@@ -1162,7 +1361,7 @@ const guideCore: Record<string, Partial<EducationGuide>> = {
     answer: 'Working distance is the distance from your eyes to the work, measured in the posture you actually hold. HeliosX builds every pair to it, and Medusa lets you adjust it from 300 to 600 mm. Most clinicians work at 350–500 mm: shorter seated, longer standing.',
   },
   'galilean-vs-prismatic-loupes': {
-    answer: 'Galilean loupes are lighter with a wider, deeper field at 2.5x–3.5x; prismatic loupes reach 4x and above with a flatter, sharper image. HeliosX makes both: Galileo and Newton are the lightweight Galilean standard, Kepler the prismatic detail loupe, and Apollo and Medusa the ergonomic prismatic standard.',
+    answer: 'Choose Galilean loupes for 2.5x to 3.5x when weight, a wide field of view, and lower cost come first. Choose prismatic (Keplerian) loupes at 4.0x and above when you need sharper edge-to-edge detail, or choose deflected ergonomic prismatic loupes when neck posture matters over long clinic days. Compare Galilean models directly on /galilean-loupes.',
   },
   'how-to-measure-pupillary-distance': {
     answer: 'Measure pupillary distance with the EyeMeasure iPhone app, the Warby Parker PD tool or the XREAL browser tool, or use an optician’s reading. HeliosX specialists review every measurement before production, so the optics you receive line up with your eyes.',
@@ -1179,7 +1378,8 @@ export function applyCorePages(pages: SeoLandingPage[], guides: EducationGuide[]
     const c = core[page.slug]
     if (!c) continue
     const { lead, ...fields } = c
-    Object.assign(page, fields, { dateModified: '2026-10-30' })
+    const keepDate = page.dateModified && page.dateModified > '2026-10-30' ? page.dateModified : '2026-10-30'
+    Object.assign(page, fields, { dateModified: keepDate })
     // The owned claim now leads the answer, so drop the generic site-wide line.
     page.intro = page.intro.replace(GENERIC_LEAD, '').trim()
     if (lead) page.sections = [lead, ...page.sections]
@@ -1187,7 +1387,8 @@ export function applyCorePages(pages: SeoLandingPage[], guides: EducationGuide[]
   for (const guide of guides) {
     const c = guideCore[guide.slug]
     if (!c) continue
-    Object.assign(guide, c, { dateModified: '2026-10-30' })
+    const keepDate = guide.dateModified && guide.dateModified > '2026-10-30' ? guide.dateModified : '2026-10-30'
+    Object.assign(guide, c, { dateModified: keepDate })
     guide.intro = guide.intro.replace(GENERIC_LEAD, '').trim()
   }
 }

@@ -19,6 +19,7 @@ type Props = {
   items: CartItem[]
   email: string
   emailError: string
+  checkingOut?: boolean
   onEmailChange: (value: string) => void
   onRemove: (index: number) => void
   onQuantity: (index: number, quantity: number) => void
@@ -34,6 +35,7 @@ export default function MobileCartExperience({
   items,
   email,
   emailError,
+  checkingOut = false,
   onEmailChange,
   onRemove,
   onQuantity,
@@ -64,9 +66,9 @@ export default function MobileCartExperience({
 
       {!items.length ? (
         <section className="px-3 pb-10">
-          <div className="relative h-[300px] overflow-hidden rounded-[28px] bg-[#ae9c8f]">
-            <Image src="/m2/galileo/stage.webp" alt="" fill sizes="(max-width: 767px) 94vw, 1px" className="m2-rise object-cover" style={{ objectPosition: '48% 62%' }} />
-          </div>
+          <Link href="/product" className="relative block h-[300px] overflow-hidden rounded-[28px] bg-[#ae9c8f]">
+            <Image src="/m2/galileo/stage.webp" alt="Explore HeliosX loupes" fill sizes="(max-width: 767px) 94vw, 1px" className="m2-rise object-cover" style={{ objectPosition: '48% 62%' }} />
+          </Link>
           <div className="px-2">
             <p className="mt-6 text-[1.4rem] font-extrabold tracking-[-0.03em]">Your bag is empty.</p>
             <p className="m2-lede mt-1.5">Explore the five HeliosX systems and build the one that fits your work.</p>
@@ -80,7 +82,7 @@ export default function MobileCartExperience({
               <article key={`${item.productSlug}-${item.selectedFrameId}-${item.selectedMagnification}-${index}`} className="overflow-hidden rounded-[24px] bg-[#f7f9f7]">
                 {/* Main image is the loupe system itself; the chosen frame is a small inset, so the
                     bag never shows bare frames that look like a different product. */}
-                <div className="relative h-[190px] overflow-hidden" style={{ background: item.isLight ? '#ffffff' : (modelBySlug(item.productSlug)?.photo.tone ?? '#d9d0c7') }}>
+                <Link href={cartEditHref(item, index)} aria-label={`Edit ${item.shortName ?? item.name}`} className="relative block h-[190px] overflow-hidden" style={{ background: item.isLight ? '#ffffff' : (modelBySlug(item.productSlug)?.photo.tone ?? '#d9d0c7') }}>
                   {item.isLight && item.image ? (
                     <Image src={item.image} alt={`${item.shortName ?? item.name} light`} fill sizes="94vw" className="object-contain p-4" />
                   ) : modelBySlug(item.productSlug) ? (
@@ -93,11 +95,13 @@ export default function MobileCartExperience({
                       <Image src={item.selectedFrameImage} alt={`${item.selectedFrameName ?? 'Selected'} frame`} fill sizes="64px" className="object-contain p-0.5" />
                     </span>
                   ) : null}
-                </div>
+                </Link>
                 <div className="px-4 pb-3 pt-4">
                   <div className="flex items-start justify-between gap-3">
                     <div className="min-w-0">
-                      <h2 className="text-[1.3rem] font-extrabold leading-tight tracking-[-0.035em]">{item.shortName ?? item.name}</h2>
+                      <h2 className="text-[1.3rem] font-extrabold leading-tight tracking-[-0.035em]">
+                        <Link href={cartEditHref(item, index)} className="hover:underline">{item.shortName ?? item.name}</Link>
+                      </h2>
                       <p className="mt-0.5 text-[13px] text-[#4d5f54]">
                         {item.isLight ? item.lightOptionName : `${item.selectedMagnification} / ${item.selectedFrameName}`}
                         {item.isLight && lineUnitPrice(item, items) !== item.price ? <span className="ml-1 font-bold text-[#0b6b53]">10% off with loupes</span> : null}
@@ -147,7 +151,7 @@ export default function MobileCartExperience({
             <dl className="m2-facts mt-7 border-y border-[rgba(8,38,27,0.12)]">
               <div><dt>{lights ? (pairs ? 'Loupes and lights' : 'Lights') : 'Loupes'}</dt><dd className="tab">{money(loupeSubtotal)}</dd></div>
               {rxPairs ? <div><dt>Prescription lenses x {rxPairs}</dt><dd className="tab">{money(rxPairs * PRESCRIPTION_PRICE)}</dd></div> : null}
-              <div><dt>Worldwide shipping</dt><dd className="text-[#0b6b53]">Included</dd></div>
+              <div><dt>Worldwide shipping &amp; duties (DDP)</dt><dd className="text-[#0b6b53]">Included</dd></div>
               <div className="text-[17px]"><dt className="font-extrabold text-[#08261b]">Total</dt><dd className="tab font-extrabold">{money(total)}</dd></div>
             </dl>
             <AfterCheckoutSteps lightsOnly={items.length > 0 && pairs === 0} className="mt-5 rounded-[22px] bg-[#e4e9e4] px-4 py-4" />
@@ -164,8 +168,13 @@ export default function MobileCartExperience({
 
       {items.length ? (
         <div ref={checkoutBarRef} className="m2-bar">
-          <button type="button" onClick={onCheckout} className="m2-btn m2-btn--ink justify-between">
-            Secure checkout <span className="soft">{money(total)}</span>
+          <button
+            type="button"
+            disabled={checkingOut}
+            onClick={onCheckout}
+            className="m2-btn m2-btn--ink justify-between disabled:opacity-75"
+          >
+            {checkingOut ? 'Opening checkout...' : 'Secure checkout'} <span className="soft">{money(total)}</span>
           </button>
         </div>
       ) : null}

@@ -122,7 +122,7 @@ export default function SwissGuide({ g }: { g: Guide }) {
                   {g.pairs.length > 1 ? (
                     <Rise className={s.chart}><PairChart rows={g.pairs} brand={g.pairBrand} /></Rise>
                   ) : g.prices.length > 1 ? (
-                    <Rise className={s.chart}><PriceChart rows={g.prices} /></Rise>
+                    <Rise className={s.chart}><PriceChart rows={g.prices} prefix={g.pricePrefix} /></Rise>
                   ) : null}
                   <Rise><div data-rows><X.SpecTable g={g} s={s} /></div></Rise>
                 </Block>

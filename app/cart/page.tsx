@@ -47,6 +47,7 @@ export default function CartPage() {
   const [items, setItems] = useState<CartItem[]>([])
   const [email, setEmail] = useState('')
   const [emailError, setEmailError] = useState('')
+  const [checkingOut, setCheckingOut] = useState(false)
   const router = useRouter()
 
   useEffect(() => {
@@ -145,7 +146,7 @@ export default function CartPage() {
   }
 
   const handleCheckout = async () => {
-    if (!items.length) return
+    if (!items.length || checkingOut) return
     // Email is optional here: Stripe collects it on the payment step anyway.
     // Requiring it before checkout cost shoppers a step on the page where most
     // of them left (Clarity, Sep 2026: ~1s active time on /cart).
@@ -157,32 +158,40 @@ export default function CartPage() {
     }
 
     setEmailError('')
+    setCheckingOut(true)
     if (normalizedEmail) window.localStorage.setItem('heliosx_customer_email', normalizedEmail)
     else window.localStorage.removeItem('heliosx_customer_email')
 
-    const response = !normalizedEmail ? null : await fetch('/api/cart-session', {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({
-        email: normalizedEmail,
-        cartItems: items,
-        stage: 'checkout',
-        cartSessionId: window.localStorage.getItem('heliosx_cart_session_id') ?? '',
-      }),
-    }).catch(() => null)
-
-    const payload = response ? await response.json().catch(() => null) : null
-    if (payload?.cartSessionId) {
-      window.localStorage.setItem('heliosx_cart_session_id', payload.cartSessionId)
-    }
-
-    // Persist add-on choices so /checkout can pick them up
+    // Persist add-on choices before navigation so /checkout picks them up immediately.
     if (typeof window !== 'undefined') {
-      const payload = {
+      const addonsPayload = {
         prescription: prescriptionPairCount > 0,
         prescriptionQuantity: prescriptionPairCount,
       }
-      sessionStorage.setItem('heliosx_addons', JSON.stringify(payload))
+      sessionStorage.setItem('heliosx_addons', JSON.stringify(addonsPayload))
+    }
+
+    // Fire cart-session telemetry non-blocking (keepalive) so mobile checkout
+    // responds instantly instead of hanging on slow cellular networks.
+    if (normalizedEmail) {
+      fetch('/api/cart-session', {
+        method: 'POST',
+        keepalive: true,
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          email: normalizedEmail,
+          cartItems: items,
+          stage: 'checkout',
+          cartSessionId: window.localStorage.getItem('heliosx_cart_session_id') ?? '',
+        }),
+      })
+        .then((res) => res.json().catch(() => null))
+        .then((payload) => {
+          if (payload?.cartSessionId) {
+            window.localStorage.setItem('heliosx_cart_session_id', payload.cartSessionId)
+          }
+        })
+        .catch(() => null)
     }
 
     // One id for both copies of this checkout event: browser pixel and server CAPI.
@@ -201,6 +210,7 @@ export default function CartPage() {
           items={items}
           email={email}
           emailError={emailError}
+          checkingOut={checkingOut}
           onEmailChange={setEmail}
           onRemove={handleRemoveItem}
           onQuantity={handleQuantity}

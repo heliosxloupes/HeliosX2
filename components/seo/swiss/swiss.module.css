@@ -230,7 +230,7 @@
   .stack tr.ours { background: var(--tint); padding-inline: 10px; }
 }
 @media (prefers-reduced-motion: reduce) { .btn, .link, .pickRow, .related a, .faq summary::after { transition: none; } }
-.page p :global(.text-white), .page li :global(.text-white), .page td :global(.text-white) { color: var(--ink) !important; font-weight: 700; }
+.page p :global(.text-white), .page li :global(.text-white), .page td :global(.text-white), .page th :global(.text-white) { color: var(--ink) !important; font-weight: 700; }
 
 .index[data-t]::before, .whyIndex[data-t]::before { content: attr(data-t); }
 .tips { counter-reset: tip; }

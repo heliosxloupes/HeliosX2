@@ -227,7 +227,7 @@ export const ergonomicHub: Partial<SeoLandingPage> = {
       [
         'In a 2021 study of 24 dental hygiene students hand scaling with loupes, every student exceeded 20° of forward neck flexion and half reported neck pain (Journal of Dental Hygiene). A loupe fitted to your posture stops you leaning in to find focus.',
         'Keep magnification at 3.0x–3.5x for a wide field across a full day of recalls.',
-        'Choose a light whose battery lasts your whole day: /dental-hygiene-loupes-with-light.',
+        'Choose a light whose battery lasts your whole day: /dental-loupes-with-light.',
         'The full hygiene guide: /loupes-for-dental-hygiene.',
       ],
       'https://pubmed.ncbi.nlm.nih.gov/33875531/',

@@ -55,11 +55,40 @@ const LINK_TEXT: Record<string, string> = {
   '/best-loupes': 'Loupes by specialty and budget',
   '/education/best-loupes-for-residents': 'Loupes for residents',
   '/education/best-loupes-for-plastic-surgery': 'Loupes for plastic surgery',
+  '/education/ergonomic-loupes-neck-pain': 'Ergonomic loupes and neck posture research',
+  '/education/galilean-vs-prismatic-loupes': 'Galilean vs prismatic loupes',
+  '/education/working-distance-for-loupes': 'Working distance measurement guide',
+  '/education/loupe-magnification-guide': 'Loupe magnification guide',
+  '/measurements/ipd': 'IPD measurement guide',
   '/ttl-vs-flip-up-loupes': 'TTL vs flip-up loupes',
 }
 
+const BRAND_CASING: [RegExp, string][] = [
+  [/\bheliosx\b/gi, 'HeliosX'],
+  [/\blumadent\b/gi, 'LumaDent'],
+  [/\bsurgitel\b/gi, 'SurgiTel'],
+  [/\bq optics\b/gi, 'Q-Optics'],
+  [/\borascoptic\b/gi, 'Orascoptic'],
+  [/\bexamvision\b/gi, 'ExamVision'],
+  [/\bdesigns for vision\b/gi, 'Designs for Vision'],
+  [/\bzeiss\b/gi, 'ZEISS'],
+  [/\badmetec\b/gi, 'Admetec'],
+  [/\bschultz\b/gi, 'Schultz'],
+  [/\bronin\b/gi, 'RONIN'],
+  [/\bhero loupes\b/gi, 'Hero Loupes'],
+  [/\bandau\b/gi, 'Andau'],
+  [/\billuco\b/gi, 'Illuco'],
+  [/\bbryant dental\b/gi, 'Bryant Dental'],
+  [/\buk\b/gi, 'UK'],
+  [/\bipd\b/gi, 'IPD'],
+  [/\bent\b/gi, 'ENT'],
+]
+
 function linkText(path: string) {
-  return LINK_TEXT[path] ?? path.split('/').filter(Boolean).pop()?.replaceAll('-', ' ').replace(/^[a-z]/, (letter) => letter.toUpperCase())
+  if (LINK_TEXT[path]) return LINK_TEXT[path]
+  const raw = path.split('/').filter(Boolean).pop()?.replaceAll('-', ' ').replace(/^[a-z]/, (letter) => letter.toUpperCase())
+  if (!raw) return raw
+  return BRAND_CASING.reduce((acc, [pattern, proper]) => acc.replace(pattern, proper), raw)
 }
 
 export function linkifyText(text: string): ReactNode {

@@ -1,6 +1,7 @@
 import { absoluteUrl, siteName } from '@/lib/seo'
 import { productImages, productPositioning } from '@/lib/seo-content'
-import { magnificationPriceByProduct } from '@/lib/pricing'
+import { LIGHT_BUNDLE_PERCENT_OFF, lightPriceBySlug, magnificationPriceByProduct } from '@/lib/pricing'
+import { ALL_LIGHTS, BATTERIES, LIGHT_WARRANTY_YEARS } from '@/lib/lights'
 import { modelBySlug } from '@/components/m2/models'
 
 // Titles carry the words people search ("surgical loupes", "dental loupes",
@@ -68,7 +69,7 @@ const workingDistanceByMag: Record<string, Record<string, string>> = {
 }
 
 const serviceLine =
-  'Every pair is built to your pupillary distance and working distance after you order: send your measurements online and we build and ship in 7 to 14 days. Prescription lenses are available. Includes free shipping, a limited lifetime warranty, and 30-day returns with free return shipping on non-prescription pairs.'
+  'Every pair is built to your pupillary distance and working distance after you order: send your measurements online and we build and ship in 7 to 14 days. Prescription lenses are available. Includes free worldwide Delivered Duty Paid (DDP) shipping, a limited lifetime warranty, and 30-day returns with free return shipping on non-prescription pairs.'
 
 export const dynamic = 'force-static'
 
@@ -196,12 +197,116 @@ export function GET() {
     },
   )
 
+  const batteryMap = new Map(BATTERIES.map((b) => [b.id, b]))
+  const lightItems = ALL_LIGHTS.flatMap((light) => {
+    const pricing = lightPriceBySlug[light.slug]
+    if (!pricing) return []
+    const kindLabel =
+      light.kind === 'wireless'
+        ? 'Wireless LED Loupe Light'
+        : light.kind === 'head'
+          ? 'Cordless Surgical & Dental LED Headlight'
+          : 'Corded LED Loupe Light'
+    const categoryLabel = light.kind === 'head' ? 'Surgical & Dental Headlights' : 'LED Loupe Lights'
+    const luxFormatted = `${light.lux.toLocaleString('en-US')} lux`
+    return Object.entries(pricing.prices).map(([optionId, price]) => {
+      const bat = batteryMap.get(optionId)
+      const optionLabel = bat
+        ? `${bat.label} ${bat.hours}-Hour Battery`
+        : light.kind === 'wireless'
+          ? `Wireless (${light.wireless?.batteries ?? 3} Swappable Batteries)`
+          : 'Headband Battery Integrated'
+      const title = `HeliosX ${light.name} ${luxFormatted} ${kindLabel}, ${optionLabel}`
+      const description = [
+        `HeliosX ${light.name} ${kindLabel.toLowerCase()} delivering ${luxFormatted} coaxial illumination (${light.headWeight} weight).`,
+        `${light.bestFor}`,
+        bat ? `Includes the ${bat.label.toLowerCase()} battery pack (${bat.hours} hours runtime): ${bat.detail}.` : '',
+        light.wireless
+          ? `Ships with ${light.wireless.batteries} swappable wireless batteries (${light.wireless.hoursPerBattery} hours each, ${light.wireless.chargeTime} charge time).`
+          : '',
+        light.head
+          ? `Adjustable ${light.head.spotRange[0]} to ${light.head.spotRange[1]} mm spot, ${light.head.hours[0]} to ${light.head.hours[1]} hours runtime, ${light.head.colorTemp} neutral white LED, ${light.head.band.toLowerCase()}. Works with any loupes or eyewear.`
+          : 'Mounts directly to HeliosX loupe frames.',
+        `Backed by a ${LIGHT_WARRANTY_YEARS}-year limited warranty, ${LIGHT_BUNDLE_PERCENT_OFF}% off when ordered with loupes, free worldwide Delivered Duty Paid (DDP) shipping, and 30-day free returns.`,
+      ]
+        .filter(Boolean)
+        .join(' ')
+      const highlights = [
+        `${luxFormatted} coaxial LED illumination`,
+        `Weight: ${light.headWeight}`,
+        optionLabel,
+        light.spotMm ? `${light.spotMm} mm spot diameter at 42 cm` : light.head ? `Adjustable ${light.head.spotRange[0]}-${light.head.spotRange[1]} mm spot` : '',
+        `${LIGHT_WARRANTY_YEARS}-year limited warranty`,
+        `Free worldwide DDP shipping, ${LIGHT_BUNDLE_PERCENT_OFF}% off with loupes`,
+      ].filter(Boolean)
+      const lightSpecs: [string, string, string | undefined][] = [
+        ['Lighting', 'Brightness', luxFormatted],
+        ['Lighting', 'Type', kindLabel],
+        ['Lighting', 'Battery option', optionLabel],
+        ['Lighting', 'Spot size', light.spotMm ? `${light.spotMm} mm at 42 cm` : light.head ? `${light.head.spotRange[0]} to ${light.head.spotRange[1]} mm adjustable` : undefined],
+        ['Lighting', 'Color temperature', light.head?.colorTemp],
+        ['Fit', 'Weight', light.headWeight],
+        ['Fit', 'Compatibility', light.kind === 'head' ? 'Works with any loupes, glasses, or standalone' : 'Mounts directly to all HeliosX loupe frames'],
+        ['Service', 'Build and ship time', '7 to 14 days'],
+        ['Service', 'Warranty', `${LIGHT_WARRANTY_YEARS}-year limited warranty`],
+        ['Service', 'Returns', '30 days, free return shipping'],
+      ]
+      const sku = `heliosx-light-${light.slug}-${optionId}`
+      return `
+    <item>
+      <g:id>${escapeXml(sku)}</g:id>
+      <g:item_group_id>${escapeXml(`heliosx-light-${light.slug}`)}</g:item_group_id>
+      <title>${escapeXml(title)}</title>
+      <description>${escapeXml(description)}</description>
+      <link>${escapeXml(absoluteUrl(light.kind === 'corded' ? `/product/lights?light=${light.slug}&battery=${optionId}` : `/product/lights?light=${light.slug}`))}</link>
+      <g:image_link>${escapeXml(absoluteUrl(light.image))}</g:image_link>${(light.photos ?? [])
+        .slice(0, 8)
+        .map((src) => `
+      <g:additional_image_link>${escapeXml(absoluteUrl(src))}</g:additional_image_link>`)
+        .join('')}
+      <g:availability>in_stock</g:availability>
+      <g:price>${escapeXml(`${price.toFixed(2)} USD`)}</g:price>
+      <g:condition>new</g:condition>
+      <g:brand>${escapeXml(siteName)}</g:brand>
+      <g:mpn>${escapeXml(sku)}</g:mpn>
+      <g:identifier_exists>no</g:identifier_exists>
+      <g:google_product_category>Business &amp; Industrial &gt; Medical &gt; Medical Instruments</g:google_product_category>
+      <g:product_type>Surgical and dental lighting &gt; ${escapeXml(categoryLabel)} &gt; ${escapeXml(light.name)}</g:product_type>
+      <g:product_weight>${escapeXml(`${light.grams} g`)}</g:product_weight>
+      <g:custom_label_0>${escapeXml(light.kind)}</g:custom_label_0>
+      <g:custom_label_1>${escapeXml(luxFormatted)}</g:custom_label_1>${highlights
+        .map((text) => `
+      <g:product_highlight>${escapeXml(text)}</g:product_highlight>`)
+        .join('')}${lightSpecs
+        .filter(([, , value]) => value)
+        .map(([sec, name, value]) => `
+      <g:product_detail>
+        <g:section_name>${escapeXml(sec)}</g:section_name>
+        <g:attribute_name>${escapeXml(name)}</g:attribute_name>
+        <g:attribute_value>${escapeXml(value!)}</g:attribute_value>
+      </g:product_detail>`)
+        .join('')}${shippingCountries
+        .map(
+          (country) => `
+      <g:shipping>
+        <g:country>${country}</g:country>
+        <g:service>Standard</g:service>
+        <g:price>0.00 USD</g:price>
+      </g:shipping>`,
+        )
+        .join('')}
+      <g:min_handling_time>7</g:min_handling_time>
+      <g:max_handling_time>14</g:max_handling_time>
+    </item>`
+    })
+  })
+
   const xml = `<?xml version="1.0" encoding="UTF-8"?>
 <rss xmlns:g="http://base.google.com/ns/1.0" version="2.0">
   <channel>
     <title>${escapeXml(siteName)}</title>
     <link>${escapeXml(absoluteUrl('/'))}</link>
-    <description>HeliosX surgical and dental loupes product feed</description>${products.join('')}
+    <description>HeliosX surgical and dental loupes, LED loupe lights, and headlights product feed</description>${products.join('')}${lightItems.join('')}
   </channel>
 </rss>`
 

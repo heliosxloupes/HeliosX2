@@ -480,8 +480,10 @@ export default function SeoLandingExperience({
               })}
             </div>
             <p className={styles.fineprint}>
-              Starting prices in USD. Magnification and optional prescription
-              lenses affect the total; shipping and taxes appear at checkout.{' '}
+              Starting prices in USD. Free worldwide Delivered Duty Paid (DDP)
+              shipping and import duties are included on every order;
+              magnification, optional prescription lenses ($200), and lights
+              affect the total.{' '}
               <Link href="/product">See all five models</Link>.
             </p>
           </section>

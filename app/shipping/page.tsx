@@ -69,7 +69,7 @@ export default function ShippingPage() {
               Shipping included
             </h2>
             <p className="text-neutral-300">
-              Standard worldwide shipping is included in the listed product price. Transit time varies by destination, carrier service, and customs processing.
+              Free worldwide shipping is included in every listed product price with no minimum order. Orders ship Delivered Duty Paid (DDP), meaning standard shipping, import duties, and taxes are covered by HeliosX with no surprise fees at delivery. Transit time varies by destination, carrier service, and customs processing.
             </p>
           </section>
         </article>

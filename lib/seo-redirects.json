@@ -35,7 +35,7 @@
     },
     {
       "source": "/heliosx-vs-examvision",
-      "destination": "/examvision-alternatives"
+      "destination": "/examvision-loupes-price"
     },
     {
       "source": "/heliosx-vs-orascoptic",
@@ -55,7 +55,7 @@
     },
     {
       "source": "/education/how-to-choose-surgical-loupes",
-      "destination": "/which-surgical-loupes-should-i-get"
+      "destination": "/best-surgical-loupe-brands"
     },
     {
       "source": "/ergonomic-loupes-neck-pain",
@@ -75,11 +75,11 @@
     },
     {
       "source": "/dental",
-      "destination": "/dental-loupes"
+      "destination": "/best-dental-loupe-brands"
     },
     {
       "source": "/surgical",
-      "destination": "/surgical-loupes"
+      "destination": "/best-surgical-loupe-brands"
     },
     {
       "source": "/student-loupe-comparison-0",
@@ -95,7 +95,7 @@
     },
     {
       "source": "/dental-loupes-0",
-      "destination": "/dental-loupes"
+      "destination": "/best-dental-loupe-brands"
     },
     {
       "source": "/product/galileo-1",
@@ -144,6 +144,30 @@
     {
       "source": "/custom-loupes",
       "destination": "/amazon-loupes-vs-custom-loupes"
+    },
+    {
+      "source": "/dental-hygiene-loupes-price",
+      "destination": "/loupes-for-dental-hygiene"
+    },
+    {
+      "source": "/dental-hygiene-loupes-with-light",
+      "destination": "/loupes-for-dental-hygiene"
+    },
+    {
+      "source": "/are-cheap-surgical-loupes-good",
+      "destination": "/affordable-loupes"
+    },
+    {
+      "source": "/are-surgical-loupes-worth-it",
+      "destination": "/best-surgical-loupe-brands"
+    },
+    {
+      "source": "/which-surgical-loupes-should-i-get",
+      "destination": "/best-surgical-loupe-brands"
+    },
+    {
+      "source": "/examvision-alternatives",
+      "destination": "/examvision-loupes-price"
     }
   ]
 }

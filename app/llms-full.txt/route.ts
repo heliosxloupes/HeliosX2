@@ -87,13 +87,71 @@ function renderLandingPage(page: (typeof allSeoLandingPages)[number]): string {
   lines.push(`## ${page.title}`)
   lines.push('')
   lines.push(`URL: ${url}`)
+  if (page.dateModified) lines.push(`Last updated: ${page.dateModified}`)
   lines.push(`Audience: ${page.audience}`)
   lines.push(`Primary keyword: ${page.primaryKeyword}`)
   lines.push('')
   lines.push(`> ${page.description}`)
   lines.push('')
+  if (page.answer) {
+    lines.push(`**Short answer:** ${page.answer}`)
+    lines.push('')
+  }
   lines.push(page.intro)
   lines.push('')
+  if (page.why) {
+    lines.push(`### ${page.why.title}`)
+    lines.push('')
+    for (const p of page.why.body) {
+      lines.push(p)
+      lines.push('')
+    }
+  }
+  if (page.specTable && page.specTable.rows.length > 0) {
+    lines.push(`### ${page.specTable.title}`)
+    lines.push('')
+    if (page.specTable.lead) {
+      lines.push(page.specTable.lead)
+      lines.push('')
+    }
+    lines.push(`| ${page.specTable.columns.join(' | ')} |`)
+    lines.push(`| ${page.specTable.columns.map(() => '---').join(' | ')} |`)
+    for (const row of page.specTable.rows) {
+      lines.push(`| ${row.join(' | ')} |`)
+    }
+    if (page.specTable.note) {
+      lines.push('')
+      lines.push(page.specTable.note)
+    }
+    lines.push('')
+  }
+  if (page.quickPicks && page.quickPicks.rows.length > 0) {
+    lines.push(`### ${page.quickPicks.title}`)
+    lines.push('')
+    for (const row of page.quickPicks.rows) {
+      const picks = row.picks.map((p) => `[${p.label}](${siteUrl}${p.href})`).join(', ')
+      lines.push(`- **${row.task}:** ${picks}`)
+    }
+    lines.push('')
+  }
+  if (page.procedureRows && page.procedureRows.length > 0) {
+    lines.push('### Magnification by procedure')
+    lines.push('')
+    lines.push('| Procedure | Magnification | Working distance | Starting point |')
+    lines.push('| --- | --- | --- | --- |')
+    for (const row of page.procedureRows) {
+      lines.push(`| ${row.procedure} | ${row.magnification} | ${row.distance} | ${row.pick} |`)
+    }
+    lines.push('')
+  }
+  if (page.tips && page.tips.items.length > 0) {
+    lines.push(`### ${page.tips.title}`)
+    lines.push('')
+    for (const tip of page.tips.items) {
+      lines.push(`- **${tip.title}:** ${tip.body}`)
+    }
+    lines.push('')
+  }
   if (page.proofPoints.length > 0) {
     lines.push('### Proof points')
     lines.push('')
@@ -108,7 +166,7 @@ function renderLandingPage(page: (typeof allSeoLandingPages)[number]): string {
   if (page.comparisonRows && page.comparisonRows.length > 0) {
     lines.push('### Comparison')
     lines.push('')
-    lines.push('| Feature | HeliosX | Other |')
+    lines.push(`| Feature | HeliosX | ${page.competitorName ?? 'Other'} |`)
     lines.push('| --- | --- | --- |')
     for (const row of page.comparisonRows) {
       lines.push(`| ${row.feature} | ${row.heliosx} | ${row.other} |`)

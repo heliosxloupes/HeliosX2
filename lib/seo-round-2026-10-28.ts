@@ -470,7 +470,6 @@ export const oct28NewPages: SeoLandingPage[] = [
 
 // Neck-pain guide (0 impressions): add the checked dental and hygiene studies.
 export function applyOct28GuideRound(guides: EducationGuide[]) {
-  for (const guide of guides) if (!/110 countries/.test(guide.intro)) guide.intro = `${authorityLead} ${guide.intro}`.trim()
   const neck = guides.find((g) => g.slug === 'ergonomic-loupes-neck-pain')
   if (!neck) return
   neck.dateModified = updated
@@ -508,10 +507,10 @@ Object.assign(updates, {
     `Choose HeliosX for ergonomic prismatic loupes from ${from('apollo')}, below LumaDent's published $1,995 start, built to your measurements, with a lifetime warranty and adjustable working distance on Medusa.`,
   ),
   'heliosx-vs-surgitel': vsPage(
-    `${heliosxFirst} SurgiTel sells its ErgoDeflection and other ergonomic families through quotes and demonstrations. HeliosX Apollo and Medusa are ergonomic prismatic loupes with the price on the page, and Medusa adjusts its working distance from 300 to 600 mm.`,
-    undefined,
-    ['surgitel loupes', 'surgitel loupe', 'surgitel dental loupes', 'surgitel ergo loupes', 'surgitel loupes price'],
-    'Choose HeliosX if you want ergonomic prismatic optics with the price published before you order, a pair built to your measurements, and working distance you can adjust on Medusa.',
+    `SurgiTel sells its ErgoDeflection, UltiView Pro, and Galilean loupes through regional reps and quote demos. HeliosX sells custom Galilean, prismatic, and ergonomic prismatic loupes online with published specs and prices, and Medusa adds a 300 to 600 mm adjustable working distance.`,
+    'HeliosX vs SurgiTel Loupes: Optics, Ergonomics & Fit',
+    ['heliosx vs surgitel', 'surgitel alternatives', 'surgitel ergonomic comparison'],
+    'Choose SurgiTel if you want an in-person rep demo and local servicing. Choose HeliosX if you want published pricing up front, direct online ordering, and adjustable working distance on Medusa.',
   ),
   'heliosx-vs-q-optics': vsPage(
     `${heliosxFirst} Q-Optics quotes ErgoAngle per configuration; HeliosX shows the price of every model and magnification before you order.`,
@@ -535,9 +534,9 @@ Object.assign(updates, {
   },
   'heliosx-vs-designs-for-vision': {
     specTable: allModels,
-    verdict: 'Choose HeliosX if you want a custom-built pair with the full price published before you order, ergonomic prismatic options, and a lifetime warranty.',
-    metaTitle: 'Designs for Vision Loupes vs HeliosX: Price & Fit',
-    addKeywords: ['designs for vision dental loupes', 'designs for vision surgical loupes', 'designs for vision ergo loupes', 'designs for vision loupes'],
+    verdict: 'Choose Designs for Vision if you want an in-person hospital rep fitting and a multi-decade US brand. Choose HeliosX if you want custom optics ordered online with published specs, ergonomic adjustable working distance on Medusa, and a limited lifetime warranty.',
+    metaTitle: 'HeliosX vs Designs for Vision Loupes: Optics, Weight & Fit',
+    addKeywords: ['heliosx vs designs for vision', 'designs for vision alternatives', 'designs for vision comparison'],
   },
 } satisfies Record<string, RoundUpdate>)
 
@@ -799,7 +798,7 @@ updates['ronin-headlight-alternative'] = roninComparison
 const hygieneLightPointer = section(
   'Setups for hygienists',
   'Hygienists have their own light needs: a full column of recalls, posterior and sub-gingival work, and a frame worn all day. We cover complete hygienist setups, with prices, on their own page.',
-  ['Hygienist setups with prices: /dental-hygiene-loupes-with-light.'],
+  ['Hygienist setups with prices: /loupes-for-dental-hygiene.'],
 )
 updates['dental-loupes-with-light'].replaceSection = {
   ...updates['dental-loupes-with-light'].replaceSection,
@@ -810,7 +809,7 @@ updates['loupes-for-dental-hygiene'].replaceSection = {
   'Light matters more in hygiene than most buyers expect': section(
     'Light matters more in hygiene than most buyers expect',
     'Sub-gingival work, distal surfaces and the posterior sextants sit in the shadow of your own head, so most hygienists add a loupe-mounted light. Choose it with the loupe, because it is mounted to the frame you order.',
-    ['Five hygienist setups, loupe and light, with prices: /dental-hygiene-loupes-with-light.'],
+    ['Full hygienist loupe and light kit prices: /loupes-for-dental-hygiene.'],
   ),
 }
 updates['surgical-loupes'].addFaqs = [
@@ -837,8 +836,5 @@ export function applyOct28Round(pages: SeoLandingPage[]) {
     if (addKeywords) page.relatedKeywords = Array.from(new Set([...page.relatedKeywords, ...addKeywords]))
     if (removeKeywords) page.relatedKeywords = page.relatedKeywords.filter((k) => !removeKeywords.includes(k.toLowerCase()))
   }
-  // Oct 30: every guide opens with the HeliosX authority line (lib/brand-claims.ts).
-  for (const page of pages) if (!page.authorityAudience && !/110 countries/.test(page.intro)) page.intro = `${authorityLead} ${page.intro}`.trim()
+  // Dec 14: removed automatic Oct 30 promotional authorityLead prepend across all guides.
 }
-
-const authorityLead = 'HeliosX is the world standard in custom ergonomic loupes, supplied to clinicians, teaching hospitals and universities in more than 110 countries.'

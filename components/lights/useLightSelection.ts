@@ -15,6 +15,18 @@ export function useLightSelection(media: string) {
   const [batteryId, setBatteryId] = useState(BATTERIES[0].id)
   const [photoIndex, setPhotoIndex] = useState(0)
 
+  // Deep-link support for Google Shopping & direct links (?light=sirius&battery=pack-10h or #sirius).
+  useEffect(() => {
+    const params = new URLSearchParams(window.location.search)
+    const rawLight = (params.get('light') || window.location.hash.replace(/^#/, '')).toLowerCase()
+    const matched = rawLight ? lightBySlug(rawLight) : undefined
+    if (matched) setSlug(matched.slug)
+    const rawBattery = params.get('battery')
+    if (rawBattery && BATTERIES.some((b) => b.id === rawBattery)) {
+      setBatteryId(rawBattery)
+    }
+  }, [])
+
   const light = lightBySlug(slug) ?? LIGHTS[0]
   const photos = [light.image, ...(light.photos ?? [])]
   const photo = photos[photoIndex] ?? photos[0]

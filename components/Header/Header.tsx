@@ -402,24 +402,24 @@ export default function Header() {
         className="hidden md:block fixed top-0 left-0 z-50 w-full bg-black/75 backdrop-blur-md border-b border-white/10"
         onMouseLeave={() => closeMenu()}
       >
-      <div className="mx-auto flex max-w-[1400px] items-center justify-between px-4 py-3 lg:px-10 xl:px-16">
+      <div className="mx-auto flex max-w-[1400px] items-center justify-between gap-3 px-4 py-3 lg:px-8 xl:px-16">
         {/* Left: logo + wordmark */}
-        <Link href="/" className="flex items-center gap-2">
+        <Link href="/" className="flex shrink-0 items-center gap-2">
           <Image
             src="/logominimalnowriting.png"
             alt="HeliosX logo"
             width={32}
             height={32}
-            className="h-8 w-8 object-contain brightness-0 invert"
+            className="h-8 w-8 shrink-0 object-contain brightness-0 invert"
             priority
           />
-          <span className="hidden text-sm font-semibold uppercase tracking-[0.35em] text-neutral-200 sm:inline">
+          <span className="hidden text-sm font-semibold uppercase tracking-[0.26em] text-neutral-200 lg:inline xl:tracking-[0.35em]">
             HELIOSX
           </span>
         </Link>
 
         {/* Center: nav */}
-        <nav className="hidden items-center gap-5 text-[0.7rem] font-medium uppercase tracking-[0.18em] md:flex">
+        <nav className="hidden min-w-0 items-center gap-2.5 whitespace-nowrap text-[0.65rem] font-medium uppercase tracking-[0.08em] md:flex lg:gap-4 lg:text-[0.68rem] lg:tracking-[0.14em] xl:gap-5 xl:text-[0.7rem] xl:tracking-[0.18em]">
           {desktopNavItems.map(({ href, label }) => {
             const isProduct = href === '/product'
             // Lights live under /product but have their own nav item.
@@ -434,7 +434,7 @@ export default function Header() {
                 onClick={isProduct ? () => setMenuOpen(false) : undefined}
                 aria-expanded={isProduct ? menuOpen : undefined}
                 aria-controls={isProduct ? 'product-menu' : undefined}
-                className={`relative transition-colors duration-200 ${
+                className={`relative shrink-0 transition-colors duration-200 ${
                   active || (isProduct && menuOpen)
                     ? 'text-white after:absolute after:-bottom-[2px] after:left-0 after:h-[1.5px] after:w-full after:rounded-full after:bg-emerald-400'
                     : 'text-neutral-400 hover:text-white'
@@ -445,18 +445,18 @@ export default function Header() {
             )
           })}
           {isAdmin && (
-            <Link href="/admin" className="text-neutral-400 transition-colors hover:text-white">
+            <Link href="/admin" className="shrink-0 text-neutral-400 transition-colors hover:text-white">
               Admin
             </Link>
           )}
         </nav>
 
         {/* Right: Cart + Order CTA */}
-        <div className="flex items-center gap-3">
+        <div className="flex shrink-0 items-center gap-2 xl:gap-3">
           <button
             type="button"
             onClick={() => openContact('desktop_navigation')}
-            className="hidden items-center gap-2 text-[0.7rem] font-medium uppercase tracking-[0.18em] text-neutral-300 transition-colors hover:text-white lg:inline-flex"
+            className="hidden items-center gap-1.5 whitespace-nowrap text-[0.68rem] font-medium uppercase tracking-[0.14em] text-neutral-300 transition-colors hover:text-white xl:inline-flex xl:text-[0.7rem] xl:tracking-[0.18em]"
           >
             <Mail className="h-3.5 w-3.5 text-emerald-300" aria-hidden="true" />
             Contact
@@ -465,7 +465,7 @@ export default function Header() {
 
           <Link
             href="/product"
-            className="hidden rounded-full bg-white px-4 py-2 text-[0.7rem] font-semibold uppercase tracking-[0.2em] text-black shadow-[0_4px_20px_rgba(255,255,255,0.18)] transition hover:bg-neutral-100 hover:shadow-[0_4px_28px_rgba(255,255,255,0.28)] md:inline-flex"
+            className="hidden shrink-0 whitespace-nowrap rounded-full bg-white px-3 py-2 text-[0.65rem] font-semibold uppercase tracking-[0.14em] text-black shadow-[0_4px_20px_rgba(255,255,255,0.18)] transition hover:bg-neutral-100 hover:shadow-[0_4px_28px_rgba(255,255,255,0.28)] md:inline-flex lg:px-4 lg:text-[0.7rem] lg:tracking-[0.2em]"
           >
             Order now
           </Link>

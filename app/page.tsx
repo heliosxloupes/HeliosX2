@@ -53,7 +53,7 @@ export default function RootPage() {
               'Premium ergonomic prismatic surgical and dental loupes at fair prices. HeliosX Loupes is a direct-to-clinician medical-device brand — not to be confused with the UK healthtech company also called HeliosX.',
             path: '/',
             datePublished: '2026-05-24',
-            dateModified: '2026-09-09',
+            dateModified: '2026-12-14',
           }),
           breadcrumbJsonLd([{ name: 'Home', path: '/' }]),
           catalogItemListJsonLd(homepageLineup),

@@ -417,9 +417,52 @@ async function hasPostPurchaseEvent(supabase: SupabaseClient, orderId: string, e
     .eq('related_order_id', orderId)
     .eq('recipient_email', email.toLowerCase())
     .eq('status', 'sent')
-    .maybeSingle()
+    .limit(1)
 
-  return Boolean(data)
+  // limit(1), not maybeSingle(): maybeSingle() errors (data = null) once two
+  // rows exist, which made every retry look like a first send.
+  return Boolean(data?.length)
+}
+
+/**
+ * Claims the right to send the post-purchase emails for an order. The Stripe
+ * webhook and the confirmation page both run this flow at checkout, often in
+ * the same second. Each inserts a "sending" row; only the earliest claim sends.
+ * Returns the claim row id, or null when another run already owns the send.
+ */
+async function claimPostPurchaseSend(supabase: SupabaseClient, orderId: string, email: string) {
+  const recipient = email.toLowerCase()
+  const { data: claim, error } = await supabase
+    .from('email_events')
+    .insert({
+      template_key: 'post_purchase',
+      recipient_email: recipient,
+      related_order_id: orderId,
+      status: 'sending',
+    })
+    .select('id')
+    .single()
+
+  // If the claim row can't be written, fall back to sending rather than
+  // risking a customer who never gets a confirmation.
+  if (error || !claim) return { claimId: null as string | null, owner: true }
+
+  // A "sending" row older than 10 minutes is a crashed run and no longer blocks.
+  const staleBefore = new Date(Date.now() - 10 * 60 * 1000).toISOString()
+  const { data: first } = await supabase
+    .from('email_events')
+    .select('id')
+    .eq('template_key', 'post_purchase')
+    .eq('related_order_id', orderId)
+    .eq('recipient_email', recipient)
+    .or(`status.eq.sent,and(status.eq.sending,sent_at.gt.${staleBefore})`)
+    .order('sent_at', { ascending: true })
+    .order('id', { ascending: true })
+    .limit(1)
+
+  const owner = !first?.length || first[0].id === claim.id
+  if (!owner) await supabase.from('email_events').delete().eq('id', claim.id)
+  return { claimId: claim.id as string, owner }
 }
 
 export async function processCheckoutSessionCompleted({
@@ -480,6 +523,15 @@ export async function processCheckoutSessionCompleted({
     address: session.customer_details?.address ?? null,
   }
 
+  // This flow re-runs (Stripe retries, confirmation page reloads). On a re-run,
+  // keep the original paid time and whatever status the team has moved it to.
+  const { data: existingOrder } = await supabase
+    .from('orders')
+    .select('id')
+    .eq('stripe_session_id', session.id)
+    .maybeSingle()
+  const isRerun = Boolean(existingOrder)
+
   const { data: order, error } = await upsertOrderWithFallback({
     supabase,
     orderPayload: {
@@ -497,14 +549,13 @@ export async function processCheckoutSessionCompleted({
       total: session.amount_total,
       currency: session.currency ?? 'usd',
       payment_status: session.payment_status ?? 'paid',
-      paid_at: paidAt,
-      status: initialStatus,
+      ...(isRerun ? {} : { paid_at: paidAt, status: initialStatus }),
     },
   })
 
   if (error) throw new Error(error.message)
 
-  await supabase.from('order_status_events').insert({
+  if (!isRerun) await supabase.from('order_status_events').insert({
     order_id: order.id,
     status: initialStatus,
     payment_status: session.payment_status ?? 'paid',
@@ -551,6 +602,11 @@ export async function processCheckoutSessionCompleted({
     return { stored: true, emailed: false, skippedInactiveTemplate: true, order }
   }
 
+  const claim = await claimPostPurchaseSend(supabase, order.id, email)
+  if (!claim.owner) {
+    return { stored: true, emailed: false, skippedDuplicate: true, order }
+  }
+
   const baseUrl = getSiteUrl('http://localhost:3000')
   const measurementUrl = `${baseUrl}/measurements/${order.measurement_token}`
   const receiptUrl = order.measurement_token
@@ -581,13 +637,20 @@ export async function processCheckoutSessionCompleted({
   })
 
   const status = result?.error ? 'error' : result?.skipped ? 'skipped' : 'sent'
-  await supabase.from('email_events').insert({
-    template_key: 'post_purchase',
-    recipient_email: email.toLowerCase(),
-    related_order_id: order.id,
-    status,
-    error: result?.error?.message ?? null,
-  })
+  if (claim.claimId) {
+    await supabase
+      .from('email_events')
+      .update({ status, error: result?.error?.message ?? null })
+      .eq('id', claim.claimId)
+  } else {
+    await supabase.from('email_events').insert({
+      template_key: 'post_purchase',
+      recipient_email: email.toLowerCase(),
+      related_order_id: order.id,
+      status,
+      error: result?.error?.message ?? null,
+    })
+  }
 
   // Always send the team an internal order notification (distinct from the
   // customer receipt) so fulfillment knows a new order needs measurements.
